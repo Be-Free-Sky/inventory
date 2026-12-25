@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#02457A">
-<title>Material &amp; RSN Register · SKYWORTH</title>
+<title>Inventory · SKYWORTH</title>
 <meta name="description" content="Material handovers and modified RSNs, in headings and subheadings. Everything stays on this computer; download it as Excel or PDF at any time.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2397CADB' d='M32 2 60 17 32 32 4 17z'/%3E%3Cpath fill='%23018ABE' d='M4 17 32 32V62L4 47z'/%3E%3Cpath fill='%2302457A' d='M60 17 32 32V62L60 47z'/%3E%3Cpath fill='%23fff' d='M8 25.64L12 27.79V43.29L8 41.14zM15 29.39L21 32.61V48.11L15 44.89zM24 34.21L28 36.36V51.86L24 49.71z'/%3E%3C/svg%3E">
 <style>
@@ -313,6 +313,8 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 .col-btn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border:0;background:transparent;text-align:left;font:750 13.5px/1.2 var(--font);color:#fff;transition:background .15s}
 .col-btn:hover,.col-btn[aria-expanded="true"]{background:rgba(255,255,255,.17)}
 .col-btn .col-emo{font-size:15px;line-height:1}
+.col-btn .col-name:empty::before{content:"Add a name";font-weight:500;opacity:0}
+.col-btn:hover .col-name:empty::before,.col-btn:focus-visible .col-name:empty::before{opacity:1}
 .col-btn .col-name{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow-wrap:break-word}
 .ghc.t-serial .col-ti,.ghc.t-number .col-ti,.ghc.t-text .col-ti,.ghc.t-longtext .col-ti{display:none}
 .ghc.t-serial .col-btn{justify-content:center;text-align:center;padding-inline:4px}
@@ -344,13 +346,8 @@ input.ci{height:46px;min-height:46px}
 
 .code-wrap{position:relative;min-height:46px;height:100%}
 .code-wrap:focus-within{background:#fff;box-shadow:inset 0 0 0 2px var(--ar,var(--a))}
-.code-hl,.ci.code{font:650 14.5px/1.45 var(--mono);letter-spacing:.04em;padding:12px 12px;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;font-variant-ligatures:none}
-.code-hl{position:absolute;inset:0;pointer-events:none;color:var(--text);overflow:hidden}
-.ci.code{color:transparent;caret-color:var(--text);position:relative;z-index:1;background:transparent!important;box-shadow:none!important}
-.ci.code::selection{background:color-mix(in srgb,var(--ar,var(--a)) 32%,transparent);color:transparent}
-.code-hl mark{border-radius:3px;color:inherit}
-.code-hl mark.d-add{background:color-mix(in srgb,var(--ar,var(--a)) 22%,transparent);color:var(--ad);box-shadow:0 2px 0 var(--ar,var(--a))}
-.code-hl mark.d-del{background:#ffe1e7;color:#be123c;text-decoration:line-through;text-decoration-thickness:1.5px}
+.ci.code{font:650 14.5px/1.45 var(--mono);letter-spacing:.04em;padding:12px 12px;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;font-variant-ligatures:none;color:var(--text)}
+.code-wrap.is-mod .ci.code{color:var(--num)}
 .gc.dup .code-wrap{box-shadow:inset 3px 0 0 #f59e0b}
 .gc.dup::after{content:"Repeated";position:absolute;right:6px;bottom:4px;z-index:2;padding:0 6px;border-radius:6px;background:var(--warn-bg);color:var(--warn);font:750 10.5px/17px var(--font);pointer-events:none}
 
@@ -519,6 +516,8 @@ dialog::backdrop{background:rgba(0,27,72,.44);backdrop-filter:blur(5px)}
 .imp-col{display:grid;gap:5px;align-content:start;min-width:0;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:#fff}
 .imp-cn{font-size:13px;font-weight:650;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .imp-col .sel{height:40px;border-radius:10px;font-size:13.5px}
+.imp-strays{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-3);background:var(--ice,#D6E8EE);color:var(--deep);font-weight:600}
+.imp-strays span{flex:1 1 300px}
 .imp-skipped{margin:0;font-size:13.5px;color:var(--muted)}
 .imp-into{min-width:0}
 .imp-why{margin:0;font-size:13px;color:var(--muted)}
@@ -633,7 +632,9 @@ dialog.lb::backdrop{background:#00122F}
 
 /* ---------- responsive ---------- */
 @media (max-width:1400px){body{--rail-w:236px}.rail .tab{gap:4px;font-size:13px}.save-rest{display:none}}
-@media (max-width:1240px){.brand-rule,.brand-name{display:none}.sec-foot .hint{display:none}.rail-open span{display:none}.btn.rail-open{padding:0 11px}}
+@media (max-width:700px){.brand-rule,.brand-name{display:none}}
+@media (max-width:1240px){.sec-foot .hint{display:none}.rail-open span{display:none}.btn.rail-open{padding:0 11px}}
+@media (max-width:1240px){.bar-acts .btn .w{display:none}} /* "Excel" and "PDF": room for the search box beside the name */
 @media (max-width:1160px){:root{--foot-h:40px}}
 @media (max-width:1100px){.bar-acts .btn{padding:0 11px;font-size:13.5px}.search kbd{display:none}.search input{padding-right:12px}}
 @media (max-width:980px){.bar-acts .btn span{display:none}}
@@ -709,7 +710,7 @@ dialog.lb::backdrop{background:#00122F}
 <body data-module="material">
 <!--
   =====================================================================
-  MATERIAL & RSN REGISTER · single offline page (HTML + CSS + JS)
+  INVENTORY · single offline page (HTML + CSS + JS)
   ---------------------------------------------------------------------
   - Two lists: Material List and RSN Remap (Original RSN -> Modified
     RSN). Each holds main headings; a main heading holds any number of
@@ -792,10 +793,10 @@ dialog.lb::backdrop{background:#00122F}
 
 <header class="appbar">
   <button class="btn rail-open" type="button" data-act="drawer" aria-haspopup="dialog" aria-controls="rail" aria-label="Headings: show the list" title="Show the list of headings"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>Headings</span></button>
-  <a class="brand" href="#" data-act="home" aria-label="Material &amp; RSN Register, SKYWORTH">
+  <a class="brand" href="#" data-act="home" aria-label="Inventory, SKYWORTH">
     <svg class="sky-logo" viewBox="0 0 1800 162" role="img" aria-label="SKYWORTH"><use href="#i-skyworth"/></svg>
     <span class="brand-rule" aria-hidden="true"></span>
-    <span class="brand-name">Material &amp; RSN <span class="grad-text">Register</span></span>
+    <span class="brand-name grad-text">Inventory</span>
   </a>
   <div class="search" id="searchbox">
     <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
@@ -805,8 +806,8 @@ dialog.lb::backdrop{background:#00122F}
   </div>
   <div class="bar-acts">
     <button class="btn btn-upload" type="button" data-act="upload-file" title="Upload file: add the tables from an Excel, CSV or PDF file" aria-label="Upload file"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span>Upload file</span></button>
-    <button class="btn btn-excel" type="button" data-act="export-xlsx" title="Download Excel: choose what goes in the workbook" aria-label="Download Excel"><svg class="i" aria-hidden="true"><use href="#i-xlsx"/></svg><span>Download Excel</span></button>
-    <button class="btn btn-pdf" type="button" data-act="export-pdf" title="Download PDF: choose what goes in the report" aria-label="Download PDF"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg><span>Download PDF</span></button>
+    <button class="btn btn-excel" type="button" data-act="export-xlsx" title="Download Excel: choose what goes in the workbook" aria-label="Download Excel"><svg class="i" aria-hidden="true"><use href="#i-xlsx"/></svg><span><span class="w">Download </span>Excel</span></button>
+    <button class="btn btn-pdf" type="button" data-act="export-pdf" title="Download PDF: choose what goes in the report" aria-label="Download PDF"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg><span><span class="w">Download </span>PDF</span></button>
   </div>
   <button class="save-pill" id="savepill" type="button" data-act="storage" data-state="saved" title="Where your data is kept">
     <span class="dot" aria-hidden="true"></span><span class="save-txt">Saved<span class="save-rest"> on this computer</span></span>
@@ -824,9 +825,9 @@ dialog.lb::backdrop{background:#00122F}
   <svg class="sky-logo" viewBox="0 0 1800 162" role="img" aria-label="SKYWORTH"><use href="#i-skyworth"/></svg>
   <div class="sf-copy">
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
-    <span class="sf-tm">Material &amp; RSN Register&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
+    <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>2.1.1</b></div>
+  <div class="sf-ver">Version <b>2.2.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -841,8 +842,8 @@ dialog.lb::backdrop{background:#00122F}
    01 · core: constants, helpers, formats, column types, colours, emoji
    =================================================================== */
 const APP = {
-  name: 'Material & RSN Register',
-  version: '2.1.1',
+  name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
+  version: '2.2.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
@@ -1086,6 +1087,20 @@ function secLabel(x) {
   return x.head.subs.length > 1 ? 'subheading ' + (x.head.subs.indexOf(x) + 1) + ' of ' + quote(headTitle(x.head)) : secLabel(x.head);
 }
 const colLabel = (col) => 'the column ' + quote(col.name || 'Untitled column');
+/* an uploaded table may bring its own Total row: it stays in the table as it is, and is not added up again */
+const TOTAL_ROW = /^((grand|sub)[\s-]*)?total\s*:?$/i;
+function isTotalRow(sec, row) {
+  for (const c of sec.columns) {
+    if (c.type === 'photo' || isBlank(row.c[c.id])) continue;
+    const t = TOTAL_ROW.test(String(row.c[c.id]).trim()); if (t || c.type !== 'serial') return t;
+  }
+  return false;
+}
+/* what a counting column shows beside an entry: its number; for a Total row the word it came with, or nothing */
+function serialText(sec, col, row, i) {
+  const t = String(row.c[col.id] ?? '').trim();
+  return TOTAL_ROW.test(t) ? t : isTotalRow(sec, row) ? '' : String(i + 1);
+}
 const rowHasData = (sec, row) => sec.columns.some(c => c.type !== 'serial' && !isBlank(row.c[c.id]));
 
 function linkSub(sub, head) { Object.defineProperty(sub, 'head', { value: head, enumerable: false, configurable: true, writable: true }); return sub; }
@@ -1679,7 +1694,7 @@ function secStats(sec) {
   for (const r of sec.rows) {
     if (!rowHasData(sec, r)) continue;
     rows++;
-    for (const c of qtyCols) { const n = parseNum(r.c[c.id]); if (n != null) qty += n; }
+    if (qtyCols.length && !isTotalRow(sec, r)) for (const c of qtyCols) { const n = parseNum(r.c[c.id]); if (n != null) qty += n; }
     for (const c of photoCols) { const v = r.c[c.id]; if (Array.isArray(v)) photos += v.length; }
     if (orig && mod) { const a = normCode(r.c[orig.id]), b = normCode(r.c[mod.id]); if (a && b && a !== b) changed++; }
     for (const c of sec.columns) if (c.type === 'code' && DUPS.has(sec.id + '|' + r.id + '|' + c.id)) dups++;
@@ -1964,7 +1979,7 @@ function buildHeaderRow(sec) {
     row.append(h('div', { class: 'gc ghc t-' + c.type, role: 'columnheader', 'data-col': c.id },
       h('button', { class: 'col-btn', type: 'button', 'data-act': 'col-menu', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: (c.name || 'Untitled column') + ' · ' + TYPES[c.type].short + '. Click to rename, change the type, sort, move or delete.' },
         c.emoji ? h('span', { class: 'col-emo', text: c.emoji }) : null,
-        h('span', { class: 'col-name', text: c.name || 'Untitled column' }),
+        h('span', { class: 'col-name', text: c.name }),
         ico(TYPES[c.type].icon, 'col-ti'), ico('i-chevron-down', 'col-chev')),
       h('span', { class: 'col-rs', 'data-resize': c.id, title: 'Drag to change the width. Double-click to reset it.', 'aria-hidden': 'true' })));
   }
@@ -1978,7 +1993,6 @@ function buildRow(sec, row, idx) {
     h('button', { class: 'row-btn', type: 'button', 'data-act': 'row-menu', 'aria-haspopup': 'menu', 'aria-label': 'Options for ' + M.one + ' ' + (idx + 1) }, ico('i-dots-v'))));
   for (const c of sec.columns) el.append(buildCell(sec, c, row, idx));
   el.append(h('div', { class: 'gc gend', role: 'cell' }));
-  if (sec.columns.some(c => c.type === 'code')) paintRowCodes(sec, row, el);
   return el;
 }
 function buildCell(sec, col, row, idx) {
@@ -1987,7 +2001,7 @@ function buildCell(sec, col, row, idx) {
   const label = (col.name || 'Untitled column') + ', ' + M_OF(sec).one + ' ' + (idx + 1);
   switch (col.type) {
     case 'serial':
-      cell.append(h('span', { class: 'serial', 'aria-label': label + ': ' + (idx + 1), text: String(idx + 1) }));
+      cell.append(h('span', { class: 'serial', 'aria-label': label + ': ' + (serialText(sec, col, row, idx) || 'no number'), text: serialText(sec, col, row, idx) }));
       break;
     case 'number': {
       const inp = h('input', { class: 'ci num', type: 'text', inputmode: 'decimal', value: v == null ? '' : String(v), 'data-c': col.id, 'aria-label': label, autocomplete: 'off', spellcheck: 'false' });
@@ -2000,7 +2014,7 @@ function buildCell(sec, col, row, idx) {
     case 'code': {
       const ta = h('textarea', { class: 'ci code', rows: 1, 'data-c': col.id, 'aria-label': label, spellcheck: 'false', autocomplete: 'off', autocapitalize: 'characters' });
       ta.value = v == null ? '' : String(v);
-      cell.append(h('div', { class: 'code-wrap' }, h('div', { class: 'code-hl', 'aria-hidden': 'true' }), ta));
+      cell.append(h('div', { class: 'code-wrap' + (col.role === 'mod' ? ' is-mod' : '') }, ta));
       if (DUPS.has(sec.id + '|' + row.id + '|' + col.id)) markDup(cell, DUPS.get(sec.id + '|' + row.id + '|' + col.id));
       break;
     }
@@ -2030,43 +2044,9 @@ function buildPhotoCell(sec, col, row, label) {
   return box;
 }
 
-/* ---------- code cells: changed characters and repeats ---------- */
-function diffMask(a, b) {
-  const A = Array.from(a), B = Array.from(b);
-  const ma = A.map(() => false), mb = B.map(() => false);
-  const eq = (x, y) => x.toUpperCase() === y.toUpperCase();
-  if (A.length === B.length) { for (let i = 0; i < A.length; i++) if (!eq(A[i], B[i])) ma[i] = mb[i] = true; }
-  else {
-    let p = 0; while (p < A.length && p < B.length && eq(A[p], B[p])) p++;
-    let s = 0; while (s < A.length - p && s < B.length - p && eq(A[A.length - 1 - s], B[B.length - 1 - s])) s++;
-    for (let i = p; i < A.length - s; i++) ma[i] = true;
-    for (let i = p; i < B.length - s; i++) mb[i] = true;
-  }
-  return { a: ma, b: mb };
-}
-function markedHtml(val, mask, cls) {
-  const chars = Array.from(val); let out = '', open = false;
-  chars.forEach((ch, i) => {
-    const m = mask && mask[i];
-    if (m && !open) { out += '<mark class="' + cls + '">'; open = true; }
-    if (!m && open) { out += '</mark>'; open = false; }
-    out += esc(ch);
-  });
-  if (open) out += '</mark>';
-  return out + '​';
-}
+/* ---------- code cells: repeats ---------- */
 function pairCols(sec) {
   return { o: sec.columns.find(c => c.type === 'code' && c.role === 'orig'), m: sec.columns.find(c => c.type === 'code' && c.role === 'mod') };
-}
-function paintRowCodes(sec, row, rowEl) {
-  const { o, m } = pairCols(sec);
-  let d = null;
-  if (o && m) { const a = String(row.c[o.id] ?? ''), b = String(row.c[m.id] ?? ''); if (a.trim() && b.trim()) d = diffMask(a, b); }
-  for (const ta of rowEl.querySelectorAll('textarea.code')) {
-    const id = ta.dataset.c; const hl = ta.previousElementSibling;
-    const mask = d ? (id === m.id ? d.b : id === o.id ? d.a : null) : null;
-    hl.innerHTML = markedHtml(ta.value, mask, m && id === m.id ? 'd-add' : 'd-del');
-  }
 }
 function scanDups() {
   DUPS.clear();
@@ -2307,7 +2287,7 @@ function onInput(e) {
   const { sec, row, col, rowEl } = ctxOf(t); if (!sec || !row || !col) return;
   row.c[col.id] = t.value;
   if (col.type === 'number') { const bad = !isBlank(t.value) && parseNum(t.value) == null; t.classList.toggle('bad', bad); t.title = bad ? 'Not a number, so it is left out of the total' : ''; }
-  if (col.type === 'code') { paintRowCodes(sec, row, rowEl); scheduleDups(); }
+  if (col.type === 'code') scheduleDups();
   if (!SUPPORTS_FIELD_SIZING && t.tagName === 'TEXTAREA') autosize(t);
   touch(sec);
 }
@@ -2634,7 +2614,7 @@ function colMenu(btn) {
   const updateHeader = () => {
     const el = $('#sec-' + CSS.escape(sec.id)) || secEl;
     const b = el.querySelector('.ghc[data-col="' + CSS.escape(col.id) + '"] .col-btn'); if (!b) return;
-    const n = b.querySelector('.col-name'); n.textContent = col.name || 'Untitled column';
+    const n = b.querySelector('.col-name'); n.textContent = col.name;
     b.title = (col.name || 'Untitled column') + ' · ' + TYPES[col.type].short + '. Click to rename, change the type, sort, move or delete.';
     let e = b.querySelector('.col-emo');
     if (col.emoji) { if (!e) { e = h('span', { class: 'col-emo' }); b.prepend(e); } e.textContent = col.emoji; } else if (e) e.remove();
@@ -3187,13 +3167,20 @@ function cellText(col, v, n) {
   switch (col.type) {
     case 'serial': return String(n);
     case 'date': return isIso(v) ? longDate(v) : String(v ?? '');
-    case 'number': { const x = parseNum(v); return x == null ? String(v ?? '').trim() : fmtNum(x); }
+    case 'number': return String(v ?? '').trim();
     case 'photo': return Array.isArray(v) && v.length ? plural(v.length, 'photo', 'photos') : '';
     default: return String(v ?? '');
   }
 }
 const numericCols = (it) => it.cols.filter(c => c.type === 'number');
-function columnSum(it, col) { let s = 0, any = false; for (const r of it.rows) { const n = parseNum(r.c[col.id]); if (n != null) { s += n; any = true; } } return any ? s : null; }
+function columnSum(it, col) { let s = 0, any = false; for (const r of it.rows) { const n = isTotalRow(it.sec, r) ? null : parseNum(r.c[col.id]); if (n != null) { s += n; any = true; } } return any ? s : null; }
+
+/* The last entry is a Total row that came with an upload and says what the page would: a second line under it would only repeat it. */
+function hasOwnTotal(it) {
+  const last = it.rows[it.rows.length - 1]; if (!last || !isTotalRow(it.sec, last)) return false;
+  const own = numericCols(it).map(c => [parseNum(last.c[c.id]), columnSum(it, c)]).filter(([n]) => n != null);
+  return own.length > 0 && own.every(([n, s]) => s != null && Math.abs(n - s) < 1e-6);
+}
 
 /* ---------- images used by both downloads ---------- */
 async function logoPng(color, widthPx) {
@@ -3319,6 +3306,12 @@ const fitBox = (j, [bw, bh]) => { const s = Math.min(bw / j.w, bh / j.h); return
 const goTo = (sheet, cell, text) => ({ formula: 'HYPERLINK("' + "#'" + sheet + "'!" + cell + '","' + String(text).replace(/"/g, '""') + '")', result: String(text) });
 const px2emu = (px) => Math.round(px * 9525);
 const numFmtOf = (x) => (Number.isInteger(x) ? '#,##0' : '#,##0.0##');
+/* the number format that shows a number the way it was written: 3.50, 1,200, 007 */
+function typedFmt(v, x) {
+  const m = /^[-+]?([\d,]*)(?:\.(\d*))?$/.exec(String(v).trim()); if (!m) return numFmtOf(x);
+  const whole = m[1].includes(',') ? '#,##0' : /^0\d/.test(m[1]) ? '0'.repeat(m[1].length) : '0';
+  return whole + (m[2] ? '.' + '0'.repeat(m[2].length) : '');
+}
 const colPx = (w) => Math.round(w * 7 + 5);          // Excel width (characters) to pixels, Arial 10
 function pxAnchor(pxs, x) { let s = 0; for (let i = 0; i < pxs.length; i++) { if (x < s + pxs[i]) return { col: i, off: x - s }; s += pxs[i]; } return { col: Math.max(0, pxs.length - 1), off: 0 }; }
 const utcDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); };
@@ -3372,7 +3365,7 @@ async function exportXlsx(opts, progress) {
 
   const page = (list) => ({
     pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: 0.35, right: 0.35, top: 0.45, bottom: 0.55, header: 0.2, footer: 0.25 } },
-    headerFooter: { oddFooter: '&L&8' + (list ? list + ' · ' : '') + 'Material && RSN Register · Version ' + APP.version + '&C&8&A&R&8Page &P of &N' },
+    headerFooter: { oddFooter: '&L&8' + (list ? list + ' · ' : '') + APP.name + ' · Version ' + APP.version + '&C&8&A&R&8Page &P of &N' },
   });
 
   /* ---------- Overview ---------- */
@@ -3547,7 +3540,7 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
   // column headers
   cols.forEach((c, i) => {
     const cell = ws.getCell(hr, i + 1);
-    cell.value = (c.emoji ? c.emoji + ' ' : '') + (c.name || 'Column ' + (i + 1));
+    cell.value = (c.emoji ? c.emoji + ' ' : '') + (c.name === '#' && !c.synthetic ? '# ' : c.name || '') || null; // no name: an empty cell; a space tells someone's own "#" from the counter added here
     cell.font = { name: XL.font, size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
     cell.fill = solid(acc.deep);
     cell.alignment = { vertical: 'middle', horizontal: c.type === 'number' ? 'right' : c.type === 'serial' ? 'center' : 'left', wrapText: true, indent: c.type === 'serial' ? 0 : 1 };
@@ -3560,15 +3553,13 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
     const e = ws.getCell(hr + 1, 1); e.value = 'No ' + it.M.many + ' yet.'; e.font = { name: XL.font, size: 10, italic: true, color: { argb: 'FF4A6282' } }; e.alignment = { indent: 1, vertical: 'middle' }; ws.getRow(hr + 1).height = 22;
     return hr + 2;
   }
-  const { o: oc, m: mc } = it.pair;
+  const { m: mc } = it.pair;
   rows.forEach((row, ri) => {
     const r = hr + 1 + ri;
     let lines = 1, photoH = 0;
     const tall = opts.photos && cols.some(c => c.type === 'photo' && Array.isArray(row.c[c.id]) && row.c[c.id].some(p => pics.has(p.id)));
     const at = tall ? 'middle' : 'top'; // words beside a photo stand level with its middle
     where.set(sec.id + '|' + row.id, { sheet, row: r });
-    let d = null;
-    if (oc && mc) { const a = String(row.c[oc.id] ?? ''), z = String(row.c[mc.id] ?? ''); if (a.trim() && z.trim()) d = diffMask(a, z); }
     cols.forEach((c, i) => {
       const cell = ws.getCell(r, i + 1);
       const v = c.synthetic ? null : row.c[c.id];
@@ -3578,10 +3569,10 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
       cell.alignment = { vertical: at, horizontal: 'left', wrapText: true, indent: 1 };
       switch (c.type) {
         case 'serial':
-          cell.value = ri + 1; cell.font = { ...base, bold: true, color: { argb: argb(acc.deep) } }; cell.alignment = { vertical: at, horizontal: 'center' }; break;
+          { const t = serialText(sec, c, row, ri); if (t) cell.value = t === String(ri + 1) ? ri + 1 : t; } cell.font = { ...base, bold: true, color: { argb: argb(acc.deep) } }; cell.alignment = { vertical: at, horizontal: 'center' }; break;
         case 'number': {
           const x = parseNum(v);
-          if (x != null) { cell.value = x; cell.numFmt = numFmtOf(x); cell.font = { ...base, bold: true }; }
+          if (x != null) { cell.value = x; cell.numFmt = typedFmt(v, x); cell.font = { ...base, bold: true }; }
           else if (!isBlank(v)) { cell.value = String(v); cell.font = { ...base, color: { argb: 'FF8A5300' } }; }
           cell.alignment = { vertical: at, horizontal: 'right', indent: 1 };
           break;
@@ -3592,16 +3583,7 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
           break;
         case 'code': {
           const text = String(v ?? '');
-          const mask = d ? (c.id === mc.id ? d.b : c.id === oc.id ? d.a : null) : null;
-          const f = { name: XL.mono, size: 10.5, color: { argb: 'FF001B48' } };
-          if (mask && mask.some(Boolean)) {
-            const runs = []; const ch = Array.from(text);
-            let cur = '', curM = mask[0];
-            ch.forEach((x, k) => { if (mask[k] !== curM) { runs.push([cur, curM]); cur = ''; curM = mask[k]; } cur += x; });
-            runs.push([cur, curM]);
-            const hl = c.id === mc.id ? { bold: true, color: { argb: argb(acc.deep) }, underline: true } : { bold: true, color: { argb: 'FFBE123C' }, strike: true };
-            cell.value = { richText: runs.filter(x => x[0]).map(([t, m]) => ({ text: t, font: m ? { ...f, ...hl } : f })) };
-          } else if (text) { cell.value = text; cell.font = f; }
+          if (text) { cell.value = text; cell.font = { name: XL.mono, size: 10.5, bold: !!mc && c.id === mc.id, color: { argb: mc && c.id === mc.id ? argb(acc.deep) : 'FF001B48' } }; }
           lines = Math.max(lines, estLines(text, widths[i] || 16, { mono: true }));
           break;
         }
@@ -3634,7 +3616,7 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
   let end = hr + rows.length;
   // totals
   const nums = cols.map((c, i) => [c, i]).filter(([c]) => c.type === 'number');
-  if (nums.length) {
+  if (nums.length && !hasOwnTotal(it)) {
     const tr = end + 1;
     cols.forEach((c, i) => {
       const cell = ws.getCell(tr, i + 1);
@@ -3646,7 +3628,8 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
     for (const [c, i] of nums) {
       const L = colLetter(i + 1); const sum = columnSum(it, c) || 0;
       const cell = ws.getCell(tr, i + 1);
-      cell.value = { formula: 'SUM(' + L + (hr + 1) + ':' + L + end + ')', result: sum };
+      const own = rows.map((r, k) => isTotalRow(sec, r) && parseNum(r.c[c.id]) != null ? '-' + L + (hr + 1 + k) : '').join(''); // a Total row that came with an upload
+      cell.value = { formula: 'SUM(' + L + (hr + 1) + ':' + L + end + ')' + own, result: sum };
       cell.numFmt = numFmtOf(sum);
       cell.alignment = { horizontal: 'right', vertical: 'middle', indent: 1 };
     }
@@ -3723,7 +3706,7 @@ function writeOverview(ws, groups, where, { logoW, logoB, now, opts, large, phot
   widths.forEach((w, i) => { ws.getColumn(i + 1).width = w; });
   const L = 2, last = widths.length; // B .. J
   ws.pageSetup = { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: 0.35, right: 0.35, top: 0.45, bottom: 0.55, header: 0.2, footer: 0.25 } };
-  ws.headerFooter = { oddFooter: '&L&8Material && RSN Register · Version ' + APP.version + '&R&8Page &P of &N' };
+  ws.headerFooter = { oddFooter: '&L&8' + APP.name + ' · Version ' + APP.version + '&R&8Page &P of &N' };
   // banner with the logo
   ws.mergeCells(1, L, 1, last);
   const b = ws.getCell(1, L);
@@ -3892,6 +3875,7 @@ function matchColumns(t, target, types) {
   };
   const only = (type) => (c) => c.type === type && target.columns.filter(x => x.type === type).length === 1;
   t.columns.forEach((c, i) => { const n = normName(c.name); if (n) take(i, tc => normName(tc.name) === n); });
+  t.columns.forEach((c, i) => { if (c.name.trim()) return; take(i, tc => !tc.name.trim()); if (c.letter) take(i, tc => tc.name === 'Column ' + c.letter); }); // no name: one without a name, or one an earlier version called "Column C"
   t.columns.forEach((c, i) => { if (types[i] === 'serial') take(i, tc => tc.type === 'serial'); });
   t.columns.forEach((c, i) => { if (types[i] === 'number' && (c.role === 'qty' || IMP.qtyName.test(c.name))) take(i, tc => tc.role === 'qty'); });
   t.columns.forEach((c, i) => {
@@ -3920,8 +3904,9 @@ function fileEntries(t, cols) {
     const vals = {}, pics = {};
     let any = false;
     for (const c of cols) {
-      if (c.src < 0 || c.type === 'serial') continue;
+      if (c.src < 0) continue;
       const v = raw[c.src];
+      if (c.type === 'serial') { if (typeof v === 'string' && TOTAL_ROW.test(v.trim())) vals[c.key] = v.trim(); continue; } // the page counts by itself; the word Total stays
       if (c.type === 'photo') { if (Array.isArray(v) && v.length) { pics[c.key] = v; any = true; } continue; }
       const val = importValue({ type: c.type, order: c.order }, v);
       if (val !== undefined && val !== '') { vals[c.key] = val; any = true; }
@@ -4046,26 +4031,19 @@ async function applyImport(plans) {
                against the subheading's own (duplicates inside the file are kept) */
             const used = new Set();
             const map = t.map.map((m, i) => {
-              const c = m === 'new' && mine.cols.get(normName(t.table.columns[i].name) + '|' + t.types[i]);
-              if (!c || used.has(c.id)) return m;
+              const c = m === 'new' && (mine.cols.get(normName(t.table.columns[i].name) + '|' + t.types[i]) || []).find(x => !used.has(x.id));
+              if (!c) return m;
               used.add(c.id); return c.id;
             });
             Object.assign(w, intoPreview(t.table, { ...sub, rows: sub.rows.filter(r => !mine.rows.has(r)) }, map, t.types, t.mode));
           }
-          const taken = new Set(sub.columns.map(c => c.name.trim().toLowerCase()));
-          const fresh = new Map();
-          for (const c of w.cols.filter(x => x.isNew)) {
-            let name = c.name || 'Column', k = 2;
-            while (taken.has(name.trim().toLowerCase())) name = c.name + ' (' + k++ + ')';
-            taken.add(name.trim().toLowerCase());
-            fresh.set(c.key, { id: uid('c'), name, type: c.type, emoji: c.emoji });
-          }
+          const fresh = new Map(w.cols.filter(x => x.isNew).map(c => [c.key, { id: uid('c'), name: c.name, type: c.type, emoji: c.emoji }]));
           newColumnRoles([...fresh.values()], sub);
           const rows = await makeRows(w, c => fresh.has(c.key) ? fresh.get(c.key).id : c.key);
           const change = rows.length || (t.mode === 'replace' && !w.skipped);
           if (change) { // nothing new: its columns stay as they were
             sub.columns.push(...fresh.values());
-            for (const c of w.cols) if (c.isNew) mine.cols.set(normName(c.name) + '|' + c.type, fresh.get(c.key));
+            for (const c of w.cols) if (c.isNew) { const k = normName(c.name) + '|' + c.type; mine.cols.set(k, [...(mine.cols.get(k) || []), fresh.get(c.key)]); }
           }
           if (t.mode === 'replace') { // its own entries go; what this file brought stays
             sub.rows = [...sub.rows.filter(r => mine.rows.has(r)), ...rows];
@@ -4134,16 +4112,16 @@ function undoImport(res) {
    why, into, tables: [{ on, table, types, sub, title, typed, map, mode }] } */
 function importDrafts(found, into) {
   const toHead = into ? S.sections.get(into.headId) : null, toSub = toHead && into.subId ? toHead.subs.find(b => b.id === into.subId) : null;
-  const groups = new Map();
+  /* the list that is open, or the list of the heading whose menu was used: what is in the file never moves an upload elsewhere */
+  const home = toHead ? toHead.module : UI.module, groups = new Map();
   for (const t of found.tables) { if (!groups.has(t.group)) groups.set(t.group, []); groups.get(t.group).push(t); }
   const drafts = [...groups.values()].map(list => {
     const { head: f, module, where, sheet } = list[0];
-    const d = { on: true, where: where || 'the sheet ' + quote(sheet), module, file: f, title: f.title, ddr: f.ddr, emmc: f.emmc, target: 'new', why: '', into: '',
+    const d = { on: true, where: where || 'the sheet ' + quote(sheet), module, from: found.register ? module : home, file: f, title: f.title, ddr: f.ddr, emmc: f.emmc, target: 'new', why: '', into: '',
       tables: list.map(t => ({ on: true, table: t, types: t.columns.map(c => c.type), sub: 'new', title: t.title, typed: false, map: null, mode: 'append' })) };
-    /* from a ⋯ menu: that heading, unless this is one of the register's own
-       headings from the other list; else a heading of the same name */
-    if (toHead && (!found.register || module === toHead.module)) {
-      if (module !== toHead.module) switchModule(d, toHead.module);
+    if (module !== home) switchModule(d, home);
+    /* from a ⋯ menu: that heading; else a heading of the same name */
+    if (toHead) {
       d.target = toHead.id; d.why = toSub ? 'this subheading' : 'this heading'; d.into = toSub ? toSub.id : '';
     } else pointToSame(d);
     return d;
@@ -4207,14 +4185,26 @@ async function importDialog(found, fileName, into) {
   const err = h('div', { class: 'err', role: 'alert' });
   const changed = () => { if (addBtn) addBtn.querySelector('span').textContent = importLabel(drafts); err.textContent = ''; };
   const cards = drafts.map(d => importCard(d, drafts, found, changed));
+  const listName = (m) => m === 'rsn' ? 'RSN Remap' : 'the Material List', home = into && S.sections.get(into.headId) ? S.sections.get(into.headId).module : UI.module;
+  /* the page's own download can hold both lists: say so, and offer to put each back where it was */
+  const strays = drafts.filter(d => d.from !== home); let back = false;
+  const strayText = h('span'), strayBtn = h('button', { class: 'btn', type: 'button' }), strayBox = strays.length && !into ? h('p', { class: 'imp-strays' }, strayText, strayBtn) : null;
+  const drawStrays = () => {
+    const other = listName(home === 'rsn' ? 'material' : 'rsn'), n = strays.length, one = n === 1, some = n === drafts.length ? (one ? 'The heading in this file' : 'The ' + fmtNum(n) + ' headings in this file') : fmtNum(n) + ' of the ' + fmtNum(drafts.length) + ' headings in this file';
+    strayText.textContent = some + (one ? ' was' : ' were') + ' in ' + other + '. ' + (back ? (one ? 'It goes' : 'They go') + ' back there.' : (one ? 'It goes' : 'They go') + ' into ' + listName(home) + ', the list you have open.');
+    strayBtn.textContent = 'Put ' + (one ? 'it' : 'them') + ' in ' + (back ? listName(home) : other) + ' instead';
+  };
+  strayBtn.onclick = () => { back = !back; for (const c of cards) if (strays.includes(c.d)) c.moveTo(back ? c.d.from : home); drawStrays(); };
+  drawStrays();
   const tables = plural(found.tables.length, 'table', 'tables');
   const nSheets = new Set([...found.tables.map(t => t.sheet), ...found.skipped.map(s => s.sheet)]).size;
   const foundText = 'Found ' + tables + (found.kind === 'csv' ? '' : found.kind === 'pdf' ? ' on ' + plural(found.pages || 1, 'page', 'pages') : ' in ' + plural(nSheets, 'sheet', 'sheets')) + '.';
   const ok = await openDialog({
-    title: 'Add what is in ' + quote(fileName) + '?',
+    title: 'Add what is in ' + quote(fileName) + ' to ' + listName(home) + '?',
     sub: foundText + ' Nothing is added until you press Add.',
     icon: 'i-upload', badge: found.kind === 'excel' ? 'excel' : '', size: 'wide', label: 'without adding anything',
     body: [
+      strayBox,
       h('div', { class: 'imp-cards' }, cards.map(c => c.el)),
       found.skipped.length ? h('p', { class: 'imp-skipped' }, 'Not added: ' + found.skipped.map(s => 'the sheet ' + quote(s.sheet) + ' (' + s.why + ')').join(', ') + '.') : null,
       err,
@@ -4236,7 +4226,7 @@ async function importDialog(found, fileName, into) {
   if (!ok) return null;
   return drafts.filter(d => d.on && (d.target === 'new' || draftHead(d))).map(d => ({
     module: d.target === 'new' ? d.module : draftHead(d).module, target: d.target,
-    head: { title: d.title.trim(), ddr: d.ddr.trim(), emmc: d.emmc.trim(), emoji: d.file.emoji, note: d.file.note },
+    head: { title: d.title.trim(), ddr: d.ddr.trim(), emmc: d.emmc.trim(), emoji: d.file.emoji, note: [d.target === 'new' && d.module === 'material' && comboText(d) && d.title.trim() !== comboText(d) ? comboText(d) : '', d.file.note].filter(Boolean).join(' · ') }, // the Material List has no DDR and eMMC: they stay as a note
     tables: d.tables.filter(t => t.on).map(t => ({ table: t.table, types: t.types.slice(), sub: t.sub, title: t.title.trim(), map: t.map && t.map.slice(), mode: t.mode })),
   }));
 }
@@ -4321,7 +4311,8 @@ function importCard(d, drafts, found, changed) {
     if (many) { const any = d.tables.some(x => x.on); if (d.on !== any) { d.on = tick.checked = any; el.classList.toggle('off', !any); } }
     touched();
   }));
-  modSel.onchange = () => { switchModule(d, modSel.value); pointToSame(d); placeTables(d, drafts); draw(); touched(); };
+  const moveTo = (m) => { switchModule(d, m); pointToSame(d); placeTables(d, drafts); draw(); touched(); };
+  modSel.onchange = () => moveTo(modSel.value);
   targetSel.onchange = () => { d.target = targetSel.value; d.why = d.into = ''; placeTables(d, drafts); draw(); touched(); };
   const el = h('section', { class: 'imp-card', 'aria-label': Where },
     h('div', { class: 'imp-top' }, tick, emo, h('div', { class: 'imp-head' }, h('div', { class: 'imp-where', text: Where }), goes), count, fold),
@@ -4340,7 +4331,7 @@ function importCard(d, drafts, found, changed) {
   };
   draw(); setOpen(drafts.length < 3);
   return {
-    el, d,
+    el, d, moveTo,
     clearError() { err.textContent = ''; inputs.forEach(i => i.classList.remove('invalid')); },
     check() {
       if (d.target !== 'new' || d.title.trim() || (d.module === 'rsn' && comboText(d))) return true;
@@ -4351,6 +4342,10 @@ function importCard(d, drafts, found, changed) {
     },
   };
 }
+
+/* a column without a name is called by its place in the file, here in the dialog only */
+const colWord = (c) => c.name || (c.letter ? 'Column ' + c.letter + ' (no name)' : '(no name)');
+const colSaid = (c) => c.name ? quote(c.name) : c.letter ? c.letter + ' without a name' : 'without a name';
 
 /* ---------- one table of that heading ---------- */
 function importTable(t, d, i, alone, touched) {
@@ -4387,7 +4382,7 @@ function importTable(t, d, i, alone, touched) {
     const have = b && t.mode === 'replace' ? secStats(b).photos : 0; // replacing takes the photos already there too: say so
     photos.hidden = !have;
     if (have) photos.textContent = 'If you replace, its ' + plural(have, 'photo', 'photos') + (c.pics ? (have === 1 ? ' becomes ' : ' become ') + 'the ' + plural(c.pics, 'photo', 'photos') + ' in the file.' : (have === 1 ? ' is' : ' are') + ' removed: the file holds no photos.');
-    const names = src.columns.map(x => (x.emoji ? x.emoji + ' ' : '') + x.name).join(', '), made = t.map ? t.map.filter(x => x === 'new').length : 0, out = t.map ? t.map.filter(x => x === 'leave').length : 0;
+    const names = src.columns.map(x => (x.emoji ? x.emoji + ' ' : '') + colWord(x)).join(', '), made = t.map ? t.map.filter(x => x === 'new').length : 0, out = t.map ? t.map.filter(x => x === 'leave').length : 0;
     sumText.replaceChildren(h('span', { text: names }), ...[made ? h('em', { text: plural(made, 'new column', 'new columns') }) : null, out ? h('em', { text: fmtNum(out) + ' left out' }) : null].filter(Boolean));
   };
   const refresh = () => { recount(); touched(); };
@@ -4400,20 +4395,20 @@ function importTable(t, d, i, alone, touched) {
   const drawCols = (b) => {
     if (!b) {
       colsBox.replaceChildren(...src.columns.map((c, k) => {
-        const sel = h('select', { class: 'sel', 'aria-label': 'What the column ' + quote(c.name) + ' holds' }, typeOptions(k, t.types[k]));
+        const sel = h('select', { class: 'sel', 'aria-label': 'What the column ' + colSaid(c) + ' holds' }, typeOptions(k, t.types[k]));
         sel.value = t.types[k];
         sel.onchange = () => { t.types[k] = sel.value; refresh(); };
-        return h('label', { class: 'imp-col' }, h('span', { class: 'imp-cn', title: c.name }, c.emoji ? c.emoji + ' ' : '', c.name), sel);
+        return h('label', { class: 'imp-col' }, h('span', { class: 'imp-cn', title: colWord(c) }, c.emoji ? c.emoji + ' ' : '', colWord(c)), sel);
       }));
       return;
     }
     const ui = [];
     colsBox.replaceChildren(...src.columns.map((c, k) => {
-      const map = h('select', { class: 'sel imp-map', 'aria-label': 'Where the column ' + quote(c.name) + ' goes' },
+      const map = h('select', { class: 'sel imp-map', 'aria-label': 'Where the column ' + colSaid(c) + ' goes' },
         ...b.columns.filter(tc => colFits(c.type, tc)).map(tc => h('option', { value: tc.id, text: tc.name || 'Untitled column' })),
         h('option', { value: 'new', text: 'New column' }), h('option', { value: 'leave', text: 'Leave out' }));
       map.value = t.map[k];
-      const type = h('select', { class: 'sel imp-newtype', 'aria-label': 'What the new column ' + quote(c.name) + ' holds', hidden: t.map[k] !== 'new' }, typeOptions(k, t.types[k]));
+      const type = h('select', { class: 'sel imp-newtype', 'aria-label': 'What the new column ' + colSaid(c) + ' holds', hidden: t.map[k] !== 'new' }, typeOptions(k, t.types[k]));
       type.value = t.types[k];
       ui.push({ map, type });
       map.onchange = () => {
@@ -4424,7 +4419,7 @@ function importTable(t, d, i, alone, touched) {
         t.map[k] = map.value; type.hidden = map.value !== 'new'; refresh();
       };
       type.onchange = () => { t.types[k] = type.value; refresh(); };
-      return h('div', { class: 'imp-col' }, h('span', { class: 'imp-cn', title: c.name }, c.emoji ? c.emoji + ' ' : '', c.name), map, type);
+      return h('div', { class: 'imp-col' }, h('span', { class: 'imp-cn', title: colWord(c) }, c.emoji ? c.emoji + ' ' : '', colWord(c)), map, type);
     }));
   };
   const draw = () => {
@@ -4514,12 +4509,14 @@ function csvValue(s, sep) {
   return t;
 }
 /* A grid of values seen through the same calls a worksheet gives. */
-function gridSheet(name, grid) {
+function gridSheet(name, grid, written) {
   const nRows = grid.length, nCols = grid.reduce((m, r) => Math.max(m, r.length), 0);
   const val = (r, c) => { const row = grid[r - 1]; const v = row ? row[c - 1] : null; return v == null ? null : v; };
   return {
     name, nRows, nCols, picRows: new Set(), lastPicRow: 0, lastPicCol: 0,
-    val, cell: () => null, picsAt: () => [],
+    val, cell: () => null, picsAt: () => [], mergedFrom: () => 0, wide: () => false,
+    /* a number as the file writes it: "1,200", "12.50" */
+    shown: (r, c) => { const v = val(r, c), w = written && written[r - 1] ? String(written[r - 1][c - 1] ?? '').trim() : ''; return typeof v === 'number' && w && w !== String(v) && !(/^-?\d+,\d+$/.test(w) && parseNum(w) !== v) ? w : null; },
     filled(r, upTo) { const out = []; for (let c = 1; c <= Math.min(upTo || nCols, nCols); c++) if (val(r, c) != null) out.push(c); return out; },
   };
 }
@@ -4527,7 +4524,7 @@ function readCsv(u8, fileName) {
   const { sep, rows } = parseCsv(decodeText(u8));
   const grid = rows.map(r => r.map(f => csvValue(f, sep)));
   const base = String(fileName || 'File').replace(/\.[^.]+$/, '') || 'File';
-  const tables = genericTables(gridSheet(base, grid), { firstRowHeader: true, plain: true, file: fileName || 'File' });
+  const tables = genericTables(gridSheet(base, grid, rows), { firstRowHeader: true, plain: true, file: fileName || 'File' });
   for (const t of tables) t.where = 'the file ' + quote(fileName);
   return { kind: 'csv', register: false, tables, skipped: [] };
 }
@@ -4745,7 +4742,7 @@ function embeddedTables(data) {
         if (c.type === 'photo') { photosLeft += +v || 0; return []; }
         if (v == null || v === '') return null;
         if (c.type === 'date') { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v)); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : String(v); }
-        if (c.type === 'number') { const n = parseNum(v); return n == null ? String(v) : n; }
+        if (c.type === 'number') { const n = parseNum(v); return n == null || String(n) !== String(v) ? String(v) : n; }
         return String(v);
       }));
       return { key: 'pdf#' + k + '.' + i, group: 'pdf#' + k, sheet: headTitle(head), where: 'the heading ' + quote(headTitle(head)), module, head, title: str(s.title), emoji: str(s.emoji), columns, rows, pictures: 0, photosLeft };
@@ -4841,7 +4838,7 @@ async function pdfTextTables(doc, { register, fileName }) {
   for (const f of pdfTables(pages, { register })) {
     const name = f.title || base;
     const grid = [[f.title || null], f.names, ...f.rows.map(r => f.names.map((_, k) => csvValue(r[k], ',')))];
-    const t = genericTables(gridSheet(name, grid), { single: true, plain: true, file: base })[0];
+    const t = genericTables(gridSheet(name, grid, register ? null : [[], [], ...f.rows]), { single: true, plain: true, file: base })[0];
     if (!t || !t.rows.length) continue;
     /* the register's RSN tables number their pairs in a column of their own */
     if (register && t.module === 'rsn' && t.columns.length > 2 && t.columns[0].name === '#' && t.columns[0].type === 'serial') { t.columns.shift(); t.rows.forEach(r => r.shift()); }
@@ -4975,7 +4972,7 @@ function pdfHeader(L, i, floor) {
 /* The lines of entries under the column names, until a Total line, a line
    in bigger letters, a line across the columns, the next table's names, a
    wide gap with no entry soon after it, or the end of the page (open). */
-function pdfBody(L, hd) {
+function pdfBody(L, hd, register) {
   const first = L[hd.end], n = hd.cols.length, cuts = hd.cuts;
   const sizes = pdfRuns(first).map(r => r.size).sort((p, q) => p - q), size = sizes[sizes.length >> 1], min = 0.8 * size;
   const pitch = Math.max(first.y - L[hd.end - 1].y, 1.2 * size);
@@ -4988,7 +4985,11 @@ function pdfBody(L, hd) {
   for (; k < L.length; k++) {
     const l = L[k], runs = pdfRuns(l, min); // small badges under an entry are left out
     if (!runs.length) continue;
-    if (IMP.total.test(runs[0].text)) { k++; open = false; break; }
+    if (IMP.total.test(runs[0].text)) { // the register adds up by itself; any other Total row comes too, and so do entries right under it
+      const next = L[k + 1]; if (!register) lines.push(l);
+      if (!register && next && next.y - l.y <= 2 * pitch && entry(next) && pdfRuns(next, min).every(r => r.size <= 1.15 * size)) { prev = l.y; continue; }
+      k++; open = false; break;
+    }
     if (Math.max(...runs.map(r => r.size)) > 1.15 * size) { open = false; break; }
     const pcs = pdfPieces(l, cuts, min);
     if (pcs.length === 1 && !pdfNum(pcs[0]) && pdfColAt(cuts, pcs[0].x1 - size) > pdfColAt(cuts, pcs[0].x0 + size)) { open = false; break; }
@@ -5074,6 +5075,26 @@ function pdfAbove(L, floor, start) {
   return out;
 }
 
+/* For each entry of l the entry of t printed at the same height on a later page (-1 for a Total row with nothing there);
+   null when the two are not parts of one wide table. */
+function pdfBeside(l, t) {
+  if (l.segs.length !== t.segs.length) return null;
+  const at = []; let row = 0, first = 0;
+  for (let k = 0; k < l.segs.length; k++) {
+    const s = l.segs[k], q = t.segs[k]; let j = 0;
+    if (s.n >= q.n) return null;
+    for (const y of s.ys) {
+      if (j < q.ys.length && Math.abs(y - q.ys[j]) <= 1.5) at.push(first + j++);
+      else if (IMP.total.test((l.rows[row].find(Boolean) || '').trim())) at.push(-1);
+      else return null;
+      row++;
+    }
+    if (j !== q.ys.length) return null;
+    first += j;
+  }
+  return at;
+}
+
 /* Tables page by page. A page's first table carries on an earlier one that
    ran to the end of its page with the same column names; a part printed
    beside an earlier table (a wide sheet split over pages) joins it. */
@@ -5087,7 +5108,7 @@ function pdfTables(pages, { register }) {
     for (let i = 0; i < L.length;) {
       const hd = pdfHeader(L, i, floor);
       if (!hd) { i++; continue; }
-      const body = pdfBody(L, hd), top = pdfAbove(L, floor, hd.start);
+      const body = pdfBody(L, hd, register), top = pdfAbove(L, floor, hd.start);
       i = floor = body.end;
       const names = hd.cols.map(c => c.name);
       const cont = first ? [...found].reverse().find(t => t.open && t.last < pg.n && same(t.names, names) && (!top.title || bare(top.title) === bare(t.title))) : null;
@@ -5111,9 +5132,9 @@ function pdfTables(pages, { register }) {
   }
   const out = [];
   for (const t of found) {
-    const left = !register && out.find(l => (!t.title || bare(t.title) === bare(l.title)) && l.segs.length === t.segs.length &&
-      l.segs.every((s, k) => s.n < t.segs[k].n && s.ys.length === t.segs[k].ys.length && s.ys.every((y, j) => Math.abs(y - t.segs[k].ys[j]) <= 1.5)));
-    if (left) { left.names.push(...t.names); left.rows.forEach((r, j) => r.push(...t.rows[j])); continue; }
+    let at = null;
+    const left = !register && out.find(l => (!t.title || bare(t.title) === bare(l.title)) && (at = pdfBeside(l, t)));
+    if (left) { left.names.push(...t.names); left.rows.forEach((r, j) => r.push(...(at[j] < 0 ? t.names.map(() => '') : t.rows[at[j]]))); continue; }
     out.push(t);
   }
   return out;
@@ -5130,7 +5151,7 @@ function pdfTables(pages, { register }) {
         the subheading's name, '' for a table without one.
    =================================================================== */
 const IMP = {
-  creator: /^Material & RSN Register\b/,
+  creator: /^(Material & RSN Register\b|Inventory \d+\.\d+\.\d+$)/, // the first is its name before 2.2.0
   photoText: /^\d[\d,]*\s+photos?\b/i,
   counter: /^(#|no\.?|s\.?\s*no\.?|sr\.?\s*no\.?|sl\.?\s*no\.?|serial\s*(no|number)\.?)$/i,
   longName: /detail|comment|remark|note|description/i,
@@ -5139,9 +5160,9 @@ const IMP = {
   qtyName: /qty|quantity/i,
   codeName: /rsn|code/i,
   origName: /\borig(inal)?\b|\bold\b/i,
-  modName: /\bmod(ified)?\b|\bnew\b/i,
+  modName: /\bmod(ified)?\b|\bnew\b|\breplace(d|ment)\b/i,
   month: /\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b/i,
-  total: /^(grand\s+)?total\s*:?$/i,
+  total: TOTAL_ROW,
   clock: /^\d{1,2}:\d{2}(:\d{2})?( [AP]M)?$/i,
   plainSheet: /^(sheet|tabelle|feuil(le)?|hoja|foglio|planilha|blad|工作表|лист)\s*\d*$/i,
   usual: /^(item|name|part|material|model|batch|lot|board|cable|status|result|place|location|vendor|supplier|unit|handover|sent|received|original|modified)\b/i,
@@ -5198,11 +5219,43 @@ function plainValue(v, fmt) {
   if (typeof v === 'object') {
     if (Array.isArray(v.richText)) return plainValue(v.richText.map(x => x.text || '').join(''));
     if ('formula' in v || 'sharedFormula' in v) return v.result === undefined ? null : plainValue(v.result, fmt);
-    if ('error' in v) return null;
+    if ('error' in v) return String(v.error); // #N/A stays #N/A
     if ('text' in v) return plainValue(v.text);
   }
   return null;
 }
+/* A number the way its cell shows it: 0.15 as "15%", 123 as "00123", 1200 as "1,200.00" or "₹1,200.00". Null when that
+   is no more than the plain number, when the format is one not known here, or when showing it so would round it. */
+function shownNumber(n, fmt) {
+  if (typeof fmt !== 'string' || !fmt || /^(general|@)$/i.test(fmt) || !isFinite(n)) return null;
+  const part = (fmt.match(/(?:"[^"]*"|\\.|[^;"\\])+/g) || [])[0] || '';
+  let body = '', pre = '', post = '', pct = false;
+  for (const [tok] of part.matchAll(/"[^"]*"|\\.|_.|\*.|\[[^\]]*\]|./gs)) {
+    let lit = null;
+    if (tok[0] === '"') lit = tok.slice(1, -1); else if (tok[0] === '\\' && tok.length > 1) lit = tok[1];
+    else if (tok[0] === '_' || (tok[0] === '*' && tok.length > 1)) lit = '';
+    else if (tok[0] === '[') { const m = /^\[\$([^-\]]*)/.exec(tok); if (!m && !/^\[(black|blue|cyan|green|magenta|red|white|yellow|color\s?\d+)\]$/i.test(tok)) return null; lit = m ? m[1] : ''; }
+    else if (/[#0.,]/.test(tok)) { if (post) return null; body += tok; continue; }
+    else if (tok === '%') { pct = true; lit = '%'; }
+    else if (/[a-z?\/@]/i.test(tok)) return null; // dates, fractions, powers of ten
+    else lit = tok;
+    if (body) post += lit; else pre += lit;
+  }
+  const m = /^([#0,]*)(?:\.([0#]*))?$/.exec(body); if (!m || !body || /,$/.test(m[1])) return null;
+  const x = Math.abs(pct ? n * 100 : n), dec = m[2] || '', most = dec.length, least = dec.replace(/#+$/, '').length;
+  if (most > 15 || Math.abs(+x.toFixed(most) - x) > 1e-9 * Math.max(1, x)) return null;
+  let [a, b = ''] = x.toFixed(most).split('.');
+  while (b.length > least && b.endsWith('0')) b = b.slice(0, -1);
+  a = a.padStart((m[1].match(/0/g) || []).length, '0'); if (m[1].includes(',')) a = a.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const s = (n < 0 ? '-' : '') + (pre + a + (b ? '.' + b : '') + post).trim();
+  return s === String(n) ? null : s;
+}
+/* still a number to add up, or only text that looks like one (a code with zeros in front, a percentage, a price) */
+const plainShown = (s) => parseNum(s) != null && !/^-?0\d/.test(s);
+const oneLine = (v) => String(v).replace(/\s*\n\s*/g, ' ').trim();
+/* any value as a line of text, for a heading's name or note */
+const asText = (sh, r, c) => { const v = sh.val(r, c); return v instanceof Date ? importValue({ type: 'text' }, v) : typeof v === 'number' ? sh.shown(r, c) || importValue({ type: 'text' }, v) : v == null ? '' : oneLine(v); };
+
 function readSheet(wb, ws) {
   const nRows = ws.rowCount || 0, nCols = ws.columnCount || 0;
   const vals = [], cells = [];
@@ -5232,6 +5285,12 @@ function readSheet(wb, ws) {
     val: (r, c) => (vals[r] && vals[r][c] != null ? vals[r][c] : null),
     cell: (r, c) => (cells[r] && cells[r][c]) || null,
     picsAt: (r, c) => pics.get(r + ',' + c) || [],
+    shown: (r, c) => { const v = vals[r] && vals[r][c]; return typeof v === 'number' && cells[r][c] ? shownNumber(v, cells[r][c].numFmt) : null; },
+    /* a cell merged downwards shows its value once, beside every entry it covers: the row that holds it, or 0 */
+    mergedFrom: (r, c) => { const q = cells[r] && cells[r][c], m = q && q.isMerged && q.master; return m && m !== q && m.col === c && m.row < r ? m.row : 0; },
+    wide: (r, c) => { const q = cells[r] && cells[r][c + 1]; return !!(q && q.isMerged && q.master !== q && q.master.row === r && q.master.col === c); },
+    /* bold on a plain colour, with or without a text in it: a column name of the register's own download */
+    named: (r, c) => { const row = ws.findRow(r), q = row && row.findCell(c); return !!(q && q.font && q.font.bold && q.fill && q.fill.type === 'pattern' && q.fill.pattern === 'solid'); },
     filled(r, upTo) { const out = []; for (let c = 1; c <= Math.min(upTo || nCols, nCols); c++) if (this.val(r, c) != null) out.push(c); return out; },
   };
 }
@@ -5292,9 +5351,8 @@ function isBand(sh, r) {
 }
 function isTotalsRow(sh, r, width) {
   const first = sh.val(r, 1);
-  if (typeof first === 'string' && /^total$/i.test(first)) return true;
   for (let c = 1; c <= width; c++) { const v = (sh.cell(r, c) || {}).value; if (v && typeof v === 'object' && /^SUM\(/i.test(String(v.formula || v.sharedFormula || ''))) return true; }
-  return false;
+  return typeof first === 'string' && /^total$/i.test(first) && !sh.filled(r + 1, width).length && (((sh.cell(r, 1) || {}).border || {}).top || {}).style === 'medium'; // the page's own total has a thick line over it, an entry called Total has not
 }
 /* The Photos sheet (2.0.0 on) holds every photo at full detail, two to a
    line, under a caption that leads to its entry and the photo's name. */
@@ -5357,16 +5415,17 @@ function registerHead(sh, r0, large) {
      every heading of RSN Remap was called "DDR a + eMMC b" */
   const own = parseCombo(head.title), listed = /RSN Remap · /.test(sh.foot) ? 'rsn' : /Material List · /.test(sh.foot) ? 'material' : '';
   const paired = tables.some(t => [IMP.origName, IMP.modName].every(re => t.columns.some(c => c.type === 'code' && re.test(c.name))));
-  const module = listed || (own && own.ddr && own.emmc || combo || (!/RSN Register/.test(sh.foot) && paired) ? 'rsn' : 'material');
+  const module = listed || (own && own.ddr && own.emmc || combo || (!/RSN Register|Inventory · Version/.test(sh.foot) && paired) ? 'rsn' : 'material');
   if (module === 'rsn') { if (own) Object.assign(head, own, { title: '' }); else if (combo) Object.assign(head, combo); }
   if (head.title === 'Untitled heading') head.title = '';
   for (const t of tables) { Object.assign(t, { module, head, group: sh.name + '#' + r0 }); rolesFor(t.columns, module); }
   return { tables, next: Math.max(r, r0 + 1) };
 }
 function registerTable(sh, hr, large) {
-  const head = sh.filled(hr), top = sh.cell(hr, 1) || {};
-  if (!head.length || head[0] !== 1 || !(top.font && top.font.bold) || !(top.fill && top.fill.type === 'pattern')) return null;
-  const width = head[head.length - 1];
+  if (!sh.named(hr, 1)) return null;
+  const head = sh.filled(hr); let width = 1; while (sh.named(hr, width + 1)) width++;
+  if (!head.length && width < 2) return null;
+  width = Math.max(width, head[head.length - 1] || 0);
   const rowNums = [];
   let r = hr + 1;
   const first = sh.val(r, 1);
@@ -5379,12 +5438,19 @@ function registerTable(sh, hr, large) {
   const cols = [];
   for (let c = 1; c <= width; c++) {
     const { emoji: ce, text: name } = splitLeadEmoji(sh.val(hr, c) == null ? '' : String(sh.val(hr, c)), ' ');
-    cols.push({ c, name: name || 'Column ' + c, emoji: ce, type: registerType(sh, c, rowNums, name, hr) });
+    cols.push({ c, name, emoji: ce, type: registerType(sh, c, rowNums, name, hr) });
   }
-  // the export adds a "#" counter to a table without a Serial No column
-  if (cols.length > 1 && cols[0].name === '#' && !cols[0].emoji && rowNums.every((rr, k) => sh.val(rr, 1) === k + 1)) cols.shift();
+  const totalAt = (rr) => { const f = sh.filled(rr, width); return f.length > 0 && IMP.total.test(String(sh.val(rr, f[0]))); };
+  for (const col of cols) { // counts, but for a Total row
+    const v = rowNums.map(rr => sh.val(rr, col.c)); if (col.type === 'serial' || !v.includes(1)) continue;
+    if (v.every((x, k) => (x === k + 1 && ((sh.cell(rowNums[k], col.c) || {}).alignment || {}).horizontal === 'center') || (totalAt(rowNums[k]) && (x == null || IMP.total.test(String(x)))))) col.type = 'serial';
+  }
+  // the export adds a "#" counter to a table without a Serial No column; a column that someone called "#" has a space after it
+  if (cols.length > 1 && cols[0].name === '#' && !cols[0].emoji && (sh.cell(hr, 1) || {}).value === '#' && rowNums.every((rr, k) => { const v = sh.val(rr, 1); return v === k + 1 || (v == null && totalAt(rr)); })) cols.shift();
   let pictures = 0, photosLeft = 0;
+  const asWritten = /\bInventory · Version/.test(sh.foot); // up to 2.1.1 every number was written with commas
   const rows = rowNums.map(rr => cols.map(col => {
+    if (col.type === 'number' && asWritten) { const s = sh.shown(rr, col.c); return s && plainShown(s) ? s : sh.val(rr, col.c); }
     if (col.type !== 'photo') return sh.val(rr, col.c);
     const { pics, n } = photosOfCell(sh, rr, col.c, large); pictures += pics.length; photosLeft += n - pics.length; return pics;
   }));
@@ -5447,7 +5513,17 @@ function genericTables(sh, { firstRowHeader = false, single = false, file = '', 
     const f = sh.filled(r);
     if (f.length >= 2 && f.length * 2 >= widest && f.every(c => typeof sh.val(r, c) === 'string')) hr = r;
   }
-  if (!hr && firstRowHeader) {
+  /* A title with a text beside it can pass for names. The next filled row is the names when it holds words known as names
+     and the first does not, and the first is merged across or stands over other columns. */
+  if (hr) {
+    let n = hr + 1; while (n <= lastR && !sh.filled(n).length) n++;
+    const f = sh.filled(hr), g = n <= lastR ? sh.filled(n) : [];
+    if (g.length >= 2 && g.every(c => typeof sh.val(n, c) === 'string') && knownNames(sh, n) * 2 >= g.length && knownNames(sh, hr) * 2 < f.length && (sh.wide(hr, f[0]) || f.some(c => !g.includes(c)))) hr = n;
+  }
+  /* rows of long codes only are entries: a sheet without names */
+  const codes = (r) => sh.filled(r).every(c => /^\S*\d\S*$/.test(sh.val(r, c)) && String(sh.val(r, c)).length >= 8);
+  const bare = !!hr && codes(hr); if (bare) hr = 0;
+  if (!hr && firstRowHeader && !bare) {
     let r = 1; while (r <= lastR && !sh.filled(r).length) r++;
     const f = r <= lastR ? sh.filled(r) : [];
     if (f.length && f.every(c => typeof sh.val(r, c) === 'string')) hr = r;
@@ -5461,17 +5537,21 @@ function genericTables(sh, { firstRowHeader = false, single = false, file = '', 
     for (; r > floor; r--) {
       const f = sh.filled(r);
       if (!f.length) { if (out.length || ++gap > 1) break; continue; }
-      if (f.length > 1 || typeof sh.val(r, f[0]) !== 'string') break;
-      out.unshift({ r, text: sh.val(r, f[0]).split('\n')[0].trim() });
+      if (typeof sh.val(r, f[0]) !== 'string' || (f.length > 1 && !sh.wide(r, f[0]))) break;
+      out.unshift({ r, text: oneLine(sh.val(r, f[0])), rest: f.slice(1).map(c => asText(sh, r, c)).filter(Boolean) });
     }
     return out.length > 1 && r > floor && sh.filled(r).length ? out.slice(-1) : out;
   };
   const lines = names.map((h, k) => h ? above(h, k ? names[k - 1] : 0) : []);
-  const list = names.map((h, k) => genericTable(sh, h, k + 1 < names.length ? (lines[k + 1][0] ? lines[k + 1][0].r : names[k + 1]) - 1 : lastR, lastC)).map((t, k) => t && Object.assign(t, { over: lines[k].map(l => l.text) })).filter(Boolean);
+  const list = names.map((h, k) => genericTable(sh, h, k + 1 < names.length ? (lines[k + 1][0] ? lines[k + 1][0].r : names[k + 1]) - 1 : lastR, lastC)).map((t, k) => t && Object.assign(t, { over: lines[k].map(l => l.text), rest: k ? lines[k].flatMap(l => l.rest) : [] })).filter(Boolean);
   if (!list.length) return [];
   /* every text above the first table, in order */
   const top = [];
-  for (let r = 1; r < hr; r++) { const f = sh.filled(r), v = f.map(c => sh.val(r, c)).find(q => typeof q === 'string'); if (v) top.push({ text: v.split('\n')[0].trim(), lone: f.length === 1 }); }
+  for (let r = 1; r < hr; r++) {
+    const f = sh.filled(r); if (!f.length) continue;
+    const k = f.find(c => typeof sh.val(r, c) === 'string') || f[0];
+    top.push({ text: asText(sh, r, k), rest: f.filter(c => c !== k).map(c => asText(sh, r, c)).join(' '), all: f.map(c => asText(sh, r, c)).join(' '), lone: f.length === 1 || sh.wide(r, f[0]) });
+  }
   const paired = list.some(t => [/\borig(inal)?\b/i, /\bmod(ified)?\b/i].every(re => t.columns.some(c => c.type === 'code' && re.test(c.name))));
   const module = paired || /\bRSN\b/i.test(sh.name) ? 'rsn' : 'material';
   /* Names. A sheet somebody named is the heading, and the line above a table
@@ -5479,10 +5559,10 @@ function genericTables(sh, { firstRowHeader = false, single = false, file = '', 
      above a single table is the heading; with several, the file is. */
   const base = String(file).replace(/\.[^.]+$/, '').trim(), head = newHead({}), extra = [];
   let first = '';
-  if (list.length === 1) { first = top.length ? top[0].text : ''; extra.push(...top.slice(1).filter(l => l.lone).map(l => l.text)); }
+  if (list.length === 1) { first = top.length ? top[0].text : ''; if (top.length && top[0].rest) extra.push(top[0].rest); extra.push(...top.slice(1).map(l => l.all)); }
   else {
     list.forEach(t => { t.title = t.over.join(' · '); });
-    const own = new Set(list[0].over); for (const l of top) if (l.lone && !own.has(l.text)) extra.push(l.text);
+    const own = new Set(list[0].over); for (const l of top) if (!own.has(l.text)) extra.push(l.all); else if (l.rest) extra.push(l.rest);
   }
   if (plain) head.title = list.length === 1 ? first || base || sh.name : extra.shift() || base || sh.name;
   else {
@@ -5494,10 +5574,11 @@ function genericTables(sh, { firstRowHeader = false, single = false, file = '', 
       else if (list.length === 1 && b.length >= 27 && a.startsWith(b)) { head.title = t.title; t.title = ''; } // Excel cuts a sheet's name at 31 letters
     }
   }
+  for (const t of list) extra.push(...t.rest, ...t.under); // texts beside a title, and lines under a table
   if (extra.length) head.note = extra.join(' · ');
   { const s = splitLeadEmoji(head.title, ' '); head.title = s.text; head.emoji = s.emoji; }
   if (module === 'rsn') { const c = parseCombo(head.title); if (c && c.ddr && c.emmc) Object.assign(head, c, { title: '' }); }
-  return list.map(({ over, ...t }) => {
+  return list.map(({ over, rest, under, ...t }) => {
     const s = splitLeadEmoji(t.title || '', ' ');
     rolesFor(t.columns, module);
     return { ...t, module, head, group: sh.name, title: s.text, emoji: s.emoji };
@@ -5518,30 +5599,40 @@ function isNamesRow(sh, r, before) {
   const look = (k, c) => { const q = sh.cell(k, c) || {}, fill = q.fill || {}; return (q.font && q.font.bold ? 'bold' : '') + (fill.type === 'pattern' && fill.pattern === 'solid' ? JSON.stringify(fill.fgColor || '') : ''); };
   const h = before[0], style = look(h, sh.filled(h)[0]), under = sh.filled(h + 1);
   if (style && under.length && look(h + 1, under[0]) !== style && f.every(c => look(r, c) === style) && look(r + 1, sh.filled(r + 1)[0]) !== style) return true;
-  const known = f.filter(c => { const t = String(sh.val(r, c)).trim(); return typeByName(t) || IMP.counter.test(t) || IMP.usual.test(t); }).length;
-  return known * 2 >= f.length;
+  return knownNames(sh, r) * 2 >= f.length;
 }
+const knownNames = (sh, r) => sh.filled(r).filter(c => { const t = String(sh.val(r, c)).trim(); return typeByName(t) || IMP.counter.test(t) || IMP.usual.test(t); }).length;
 /* The table whose names are in row hr (0: none), with entries down to row to. */
 function genericTable(sh, hr, to, lastC) {
-  // entries: the rows below, skipping Total rows, until three empty rows in a row
-  const rowNums = [];
-  for (let r = hr + 1, gap = 0; r <= to; r++) {
-    const f = sh.filled(r);
-    if (!f.length && !sh.picRows.has(r)) { if (++gap >= 3 && rowNums.length) break; continue; }
-    gap = 0;
-    const first = f.length ? sh.val(r, f[0]) : null;
-    if (typeof first === 'string' && IMP.total.test(first)) continue;
-    rowNums.push(r);
-  }
+  // entries: every row below with something in it, however far down
+  let rowNums = [];
+  for (let r = hr + 1; r <= to; r++) if (sh.filled(r).length || sh.picRows.has(r)) rowNums.push(r);
+  /* lines of text at the end that do not fit their column (a sentence under a column of codes, numbers or dates) are notes */
+  const lone = (r) => { const f = sh.filled(r); return f.length === 1 && typeof sh.val(r, f[0]) === 'string' && !sh.picRows.has(r) ? f[0] : 0; };
+  let cutAt = rowNums.length; while (cutAt > 0 && lone(rowNums[cutAt - 1])) cutAt--;
+  const tail = rowNums.slice(cutAt), body = rowNums.slice(0, cutAt), kind = new Map();
+  const fits = (r) => {
+    const c = lone(r), v = sh.val(r, c);
+    if (!kind.has(c)) { const vals = body.map(q => sh.val(q, c)); kind.set(c, genericType(hr && sh.val(hr, c) != null ? oneLine(sh.val(hr, c)) : '', vals, vals.map(() => []), dateOrder(vals))); }
+    const k = kind.get(c); return k === 'code' ? /^\S{1,40}$/.test(v) : k === 'number' || k === 'serial' ? parseNum(v) != null || IMP.total.test(v) : k === 'date' ? !!textDate(v) : true;
+  };
+  let under = [];
+  if (tail.length && body.some(r => sh.filled(r).length > 1) && !tail.some(fits)) { under = tail.map(r => oneLine(sh.val(r, lone(r)))); rowNums = body; }
   // columns: every named one, and unnamed ones with something under them
   const cols = [];
+  const isTotal = (r) => { const f = sh.filled(r); return f.length > 0 && IMP.total.test(String(sh.val(r, f[0]))); };
   for (let c = 1; c <= lastC; c++) {
     const head = hr ? sh.val(hr, c) : null;
     if (head == null && !rowNums.some(r => sh.val(r, c) != null || sh.picsAt(r, c).length)) continue;
-    const { emoji, text } = splitLeadEmoji(head == null ? '' : String(head).split('\n')[0], ' ');
-    const vals = rowNums.map(r => sh.val(r, c)), pics = rowNums.map(r => sh.picsAt(r, c));
-    const order = dateOrder(vals);
-    const col = { c, name: text || 'Column ' + colLetter(c), emoji, type: genericType(text, vals, pics, order) };
+    const { emoji, text } = splitLeadEmoji(head == null ? '' : typeof head === 'string' ? oneLine(head) : asText(sh, hr, c), ' ');
+    const raw = rowNums.map(r => sh.val(r, c)), seen = rowNums.map((r, i) => typeof raw[i] === 'number' && sh.shown(r, c) || raw[i]);
+    const vals = raw.map((v, i) => typeof v === 'number' && typeof seen[i] === 'string' && !plainShown(seen[i]) ? seen[i] : v), pics = rowNums.map(r => sh.picsAt(r, c));
+    const order = dateOrder(vals), blankTotal = (v, i) => v == null && isTotal(rowNums[i]) ? 'Total' : v; // a counting column is one still where a Total row has no number
+    const col = { c, name: text, emoji, type: genericType(text, IMP.counter.test(text) ? vals.map(blankTotal) : vals, pics, order) };
+    if (!text) col.letter = colLetter(c);
+    col.out = col.type === 'date' ? raw : seen;
+    /* merged down over several entries: on each of them, but a number only once or it would be added up again */
+    if (col.type !== 'number' && col.type !== 'serial' && col.type !== 'photo') rowNums.forEach((r, i) => { const m = sh.mergedFrom && sh.mergedFrom(r, c), k = m > hr ? rowNums.indexOf(m) : -1; if (k >= 0 && k < i && typeof raw[k] !== 'number') col.out[i] = col.out[k]; });
     if (order === 'mdy') col.order = order;
     if (col.type !== 'photo' && pics.some(p => p.length)) col.spill = pics; // pictures over text
     cols.push(col);
@@ -5549,32 +5640,27 @@ function genericTable(sh, hr, to, lastC) {
   if (!cols.length) return null;
   const spill = cols.filter(col => col.spill);
   if (spill.length) cols.push({ c: 0, name: 'Photos', emoji: '', type: 'photo', pics: rowNums.map((_, i) => spill.flatMap(col => col.spill[i])) });
-  const used = new Set();
-  for (const col of cols) {
-    let name = col.name, k = 2;
-    while (used.has(name.toLowerCase())) name = col.name + ' (' + k++ + ')';
-    used.add(name.toLowerCase()); col.name = name;
-  }
   let pictures = 0;
   const rows = rowNums.map((r, i) => cols.map(col => {
     if (col.pics) { pictures += col.pics[i].length; return col.pics[i]; }
-    if (col.type !== 'photo') return sh.val(r, col.c);
+    if (col.type !== 'photo') return col.out[i];
     const p = sh.picsAt(r, col.c); pictures += p.length; return p;
   }));
-  return { key: sh.name + '#' + (hr || 1), sheet: sh.name, title: '', columns: cols.map(({ c, spill: _s, pics, ...rest }) => rest), rows, pictures, photosLeft: 0 };
+  return { key: sh.name + '#' + (hr || 1), sheet: sh.name, title: '', under, columns: cols.map(({ c, spill: _s, pics, out, ...rest }) => rest), rows, pictures, photosLeft: 0 };
 }
 function genericType(name, vals, pics, order) {
   const filled = vals.filter(v => v != null), n = filled.length;
   const share = (f) => filled.filter(f).length / n;
   if (pics.some(p => p.length) && filled.every(v => typeof v === 'string' && IMP.photoText.test(v))) return 'photo';
   if (!n) return IMP.counter.test(name) ? 'serial' : (typeByName(name) || 'text');
-  if (IMP.counter.test(name) && vals.every((v, k) => v === k + 1)) return 'serial';
+  if (IMP.counter.test(name) && vals.some(v => v === 1) && vals.every((v, k) => v === k + 1 || (typeof v === 'string' && IMP.total.test(v)))) return 'serial';
+  if (filled.some(v => v instanceof Date && v.getTime() % 86400000)) return 'text'; // a date with a time: a date column would drop the time
   const dated = share(v => v instanceof Date || !!textDate(v, order));
   if (dated >= 0.8 || (IMP.dateName.test(name) && (dated >= 0.5 || share(v => typeof v === 'number' && v >= 20000 && v <= 80000) >= 0.8))) return 'date';
   if (/\brsn\b/i.test(name) && share(v => Number.isInteger(v) || (typeof v === 'string' && /^\S{1,40}$/.test(v))) >= 0.8) return 'code'; // named RSN: short or number-only ones too
-  if (share(v => typeof v === 'number') >= 0.8) return 'number';
+  if (share(v => typeof v === 'number') >= 0.8) return IMP.counter.test(name) ? 'text' : 'number'; // numbers that name entries are never added up
   if (share(v => typeof v === 'string' && IMP.clock.test(v)) >= 0.8) return 'text'; // times of day, not codes
-  if (share(v => typeof v === 'string' && /^\S{4,40}$/.test(v) && /\d/.test(v)) >= 0.8) return 'code';
+  if (share(v => typeof v === 'string' && /^\S{4,40}$/.test(v) && /\d/.test(v) && !/[%₹$€£¥]/.test(v)) >= 0.8) return 'code';
   if (filled.some(isLong) || IMP.longName.test(name)) return 'longtext';
   return 'text';
 }
@@ -5587,7 +5673,7 @@ function genericType(name, vals, pics, order) {
    =================================================================== */
 const PDFC = {
   ink: '#001b48', ink2: '#263d63', muted: '#4a6282', faint: '#8094ad', line: '#e2e6ee', vline: '#edf0f5',
-  brand: '#0069c8', warn: '#8a5300', warnBg: '#fff4dc', warnTag: '#ffe2a6', del: '#be123c', delBg: '#ffe1e7', ok: '#0a7a3d',
+  brand: '#0069c8', warn: '#8a5300', warnBg: '#fff4dc', warnTag: '#ffe2a6', ok: '#0a7a3d',
   /* the palette's blues; every band ends no lighter than #016e98, where small white text still reads at 5.7:1 */
   grad: { brand: ['#001b48', '#02457a', '#016e98'], material: ['#001b48', '#02457a'], rsn: ['#02457a', '#016e98'] },
   mod: { material: '#02457a', rsn: '#016e98' },
@@ -5723,33 +5809,25 @@ function makePen(doc) {
     }
     return lines;
   }
-  /* Fixed-width code (RSNs): letter by letter, keeping each letter's
-     "changed" flag from diffMask (which counts code points). */
-  function codeLines(text, mask, st, maxW) {
-    const lines = [[]]; let lw = 0, cp = 0; const cw = 0.6 * st.z;
+  /* Fixed-width code (RSNs): letter by letter. */
+  function codeLines(text, st, maxW) {
+    const lines = [[]]; let lw = 0; const cw = 0.6 * st.z;
     for (const g0 of graphemes(String(text ?? '').normalize('NFC'))) {
-      const n = Array.from(g0).length;
-      if (g0 === '\n' || g0 === '\r\n' || g0 === '\r') { lines.push([]); lw = 0; cp += n; continue; }
-      let m = false; if (mask) for (let k = 0; k < n; k++) if (mask[cp + k]) m = true;
-      cp += n;
+      if (g0 === '\n' || g0 === '\r\n' || g0 === '\r') { lines.push([]); lw = 0; continue; }
       const g = g0 === '\t' ? ' ' : g0;
       const r = !isNativeG(g); const w = r ? rasterW(g, st) : cw;
       if (lw + w > maxW + 0.01 && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
-      lines[lines.length - 1].push({ g, m, r, w }); lw += w;
+      lines[lines.length - 1].push({ g, r, w }); lw += w;
     }
     while (lines.length > 1 && !lines[lines.length - 1].length) lines.pop();
     return lines;
   }
-  function drawCode(line, x, y, st, hl) {
+  function drawCode(line, x, y, st) {
     let i = 0;
     while (i < line.length) {
-      const m = line[i].m, r = line[i].r; let t = '', w = 0, j = i;
-      while (j < line.length && line[j].m === m && line[j].r === r) { t += line[j].g; w += line[j].w; j++; }
-      const on = m && hl;
-      if (on) { doc.setFillColor(hl.bg); doc.rect(x - 0.3, y - st.z * 0.84, w + 0.6, st.z * 1.14, 'F'); }
-      const s2 = on ? { ...st, s: 'bold', c: hl.color } : st;
-      if (r) drawSegs([{ t, r: true }], x, y, s2); else { setNative(s2); doc.setTextColor(s2.c); doc.text(t, x, y); }
-      if (on) { doc.setDrawColor(hl.line); doc.setLineWidth(hl.deco === 'strike' ? 0.7 : 1.1); const ly = hl.deco === 'strike' ? y - st.z * 0.3 : y + 1.7; doc.line(x, ly, x + w, ly); }
+      const r = line[i].r; let t = '', w = 0, j = i;
+      while (j < line.length && line[j].r === r) { t += line[j].g; w += line[j].w; j++; }
+      if (r) drawSegs([{ t, r: true }], x, y, st); else { setNative(st); doc.setTextColor(st.c); doc.text(t, x, y); }
       x += w; i = j;
     }
   }
@@ -5885,7 +5963,7 @@ async function exportPdf(opts, progress) {
   }
 
   /* ---------- tables ---------- */
-  const colHead = (c, i) => (c.emoji ? c.emoji + ' ' : '') + (c.name || (c.synthetic ? '#' : 'Column ' + (i + 1)));
+  const colHead = (c, i) => (c.emoji ? c.emoji + ' ' : '') + (c.name || (c.synthetic ? '#' : ''));
   const words = (s) => pdfClean(s).split(/\s+/).filter(Boolean);
   const bodyStyle = (c, z) => (c.type === 'code' ? ST({ f: 'courier', z: z - 0.2 }) : ST({ z }));
   const across = (n) => n * PDF_PHOTO.w + (n - 1) * PDF_PHOTO.gap;
@@ -5899,7 +5977,7 @@ async function exportPdf(opts, progress) {
       const bs = bodyStyle(c, z);
       let nat = 0, min = 0;
       if (c.type === 'serial') {
-        const dw = pen.width(String(Math.max(1, it.rows.length)), { ...bs, s: 'bold' });
+        const dw = Math.max(...[String(Math.max(1, it.rows.length)), ...it.rows.map((r, k) => serialText(it.sec, c, r, k)).filter(t => !/^\d*$/.test(t))].map(t => pen.width(t, { ...bs, s: 'bold' })));
         nat = Math.max(dw, Math.min(hNat, 46)); min = Math.max(dw, Math.min(hMin, 46));
       } else if (c.type === 'photo') {
         const n = opts.photos ? Math.min(side, mostPhotos(it, c)) : 0;
@@ -5956,16 +6034,16 @@ async function exportPdf(opts, progress) {
     const held = ms.reduce((a, m) => a + (m.type === 'photo' ? m.min : 0), 0), k = (CW - held) / Math.max(1, sMin - held);
     return buildTable(it, z, ms.map(m => k >= 0.5 ? (m.type === 'photo' ? m.min : m.min * k) : m.min * CW / sMin));
   }
-  function cellBlocks(it, c, row, ri, w, z, lh, d) {
+  function cellBlocks(it, c, row, ri, w, z, lh) {
     const v = c.synthetic ? null : row.c[c.id];
     const base = ST({ z });
     const lines = (t, st, al) => pen.wrap(t, st, w).map(x => ({ k: 't', t: x, st, h: lh, al }));
     switch (c.type) {
-      case 'serial': return { kind: 'serial', blocks: [{ k: 't', t: String(ri + 1), st: ST({ s: 'bold', z, c: it.acc.deep }), h: lh, al: 'c' }] };
+      case 'serial': return { kind: 'serial', blocks: [{ k: 't', t: serialText(it.sec, c, row, ri), st: ST({ s: 'bold', z, c: it.acc.deep }), h: lh, al: 'c' }] };
       case 'number': {
         if (isBlank(v)) return { blocks: [] };
         const x = parseNum(v);
-        return { blocks: lines(x == null ? String(v) : fmtNum(x), x == null ? ST({ z, c: PDFC.warn }) : base, 'r') };
+        return { blocks: lines(String(v).trim(), x == null ? ST({ z, c: PDFC.warn }) : base, 'r') };
       }
       case 'date': {
         if (isBlank(v)) return { blocks: [] };
@@ -5995,11 +6073,8 @@ async function exportPdf(opts, progress) {
       case 'code': {
         const text = String(v ?? '');
         if (!text.trim()) return { blocks: [] };
-        const st = ST({ f: 'courier', z: z - 0.2 });
-        const isM = it.pair.m && c.id === it.pair.m.id, isO = it.pair.o && c.id === it.pair.o.id;
-        const mask = d ? (isM ? d.b : isO ? d.a : null) : null;
-        const hl = mask ? (isM ? { color: it.acc.deep, bg: mixHex(it.acc.ring, '#ffffff', 0.78), line: it.acc.ring, deco: 'under' } : { color: PDFC.del, bg: PDFC.delBg, line: PDFC.del, deco: 'strike' }) : null;
-        const blocks = pen.codeLines(text, mask, st, w).map(line => ({ k: 'code', line, st, hl, h: lh }));
+        const isM = it.pair.m && c.id === it.pair.m.id, st = ST({ f: 'courier', z: z - 0.2, ...(isM ? { s: 'bold', c: it.acc.deep } : {}) });
+        const blocks = pen.codeLines(text, st, w).map(line => ({ k: 'code', line, st, h: lh }));
         const dup = DUPS.has(it.sec.id + '|' + row.id + '|' + c.id);
         if (dup) blocks.push({ k: 'tag', t: 'Repeated', h: 13 });
         return { blocks, fill: dup ? PDFC.warnBg : null };
@@ -6017,18 +6092,15 @@ async function exportPdf(opts, progress) {
     const head = it.cols.map((c, i) => ({ blocks: pen.wrap(colHead(c, i), hst, widths[i] - 2 * PH).map(t => ({ k: 't', t, st: hst, h: hlh, al: c.type === 'number' ? 'r' : c.type === 'serial' ? 'c' : 'l' })) }));
     const headH = Math.max(...head.map(c => c.blocks.length)) * hlh + 2 * PV + 2;
     const band = mixHex(it.acc.tint, '#ffffff', 0.3);
-    const { o: oc, m: mc } = it.pair;
     const rows = it.rows.map((row, ri) => {
-      let d = null;
-      if (oc && mc) { const a = String(row.c[oc.id] ?? ''), b = String(row.c[mc.id] ?? ''); if (a.trim() && b.trim()) d = diffMask(a, b); }
-      const cells = it.cols.map((c, i) => cellBlocks(it, c, row, ri, widths[i] - 2 * PH, z, lh, d));
+      const cells = it.cols.map((c, i) => cellBlocks(it, c, row, ri, widths[i] - 2 * PH, z, lh));
       const photo = cells.some(cl => cl.kind === 'photo');
       const pad = photo ? PH : PV;
       const h = Math.max(lh, ...cells.map(cl => cl.blocks.reduce((a, b) => a + b.h, 0))) + 2 * pad;
       return { h, pad, photo, id: row.id, fill: ri % 2 ? band : null, cells };
     });
     let totals = null;
-    if (rows.length && it.cols.some(c => c.type === 'number')) {
+    if (rows.length && it.cols.some(c => c.type === 'number') && !hasOwnTotal(it)) {
       const tst = ST({ s: 'bold', z, c: it.acc.deep });
       const cells = it.cols.map((c) => { if (c.type !== 'number') return { blocks: [] }; const s = columnSum(it, c); return { blocks: s == null ? [] : [{ k: 't', t: fmtNum(s), st: tst, h: lh, al: 'r' }] }; });
       const tw = pen.width('Total', tst);
@@ -6048,7 +6120,7 @@ async function exportPdf(opts, progress) {
       const bx = b.al === 'r' ? x + w - tw : b.al === 'c' ? x + (w - tw) / 2 : x;
       pen.draw(b.t, bx, top + b.h / 2 + b.st.z * 0.35, b.st);
     } else if (b.k === 'code') {
-      pen.drawCode(b.line, x, top + b.h / 2 + b.st.z * 0.35, b.st, b.hl);
+      pen.drawCode(b.line, x, top + b.h / 2 + b.st.z * 0.35, b.st);
     } else if (b.k === 'tag') {
       const st = ST({ s: 'bold', z: 6.5, c: PDFC.warn }); const tw = pen.width(b.t, st);
       doc.setFillColor(PDFC.warnTag); doc.roundedRect(x, top + 2, tw + 8, 9.5, 2.5, 2.5, 'F');
