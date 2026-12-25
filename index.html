@@ -131,56 +131,64 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 .scrim{display:none}
 .rail{position:fixed;left:0;top:var(--bar-h);bottom:var(--foot-h);width:var(--rail-w);z-index:35;display:flex;flex-direction:column;gap:9px;padding:10px 10px 6px;color:#fff;background:var(--traces-sky) 0 0/220px 220px,linear-gradient(178deg,#001B48 0%,#01295A 48%,#02457A 100%);transition:width .22s var(--ease)}
 .rail :focus-visible{outline-color:var(--sky);outline-offset:2px}
-/* the main blocks: the open one in sky blue, the opened heading below it in white */
-.rail .rl-cap{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;margin:-2px 0 -5px;padding:0;font-size:13.5px;font-weight:750;color:#fff}
-.cap-btn,.cap-t{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 8px;border:0;border-radius:11px;background:transparent;color:inherit;font:750 14px/1.2 var(--font-display);text-align:left}
-.cap-btn .i{width:17px;height:17px;color:var(--sky)}
+/* the open main block: one row in sky blue, always there, with all the others behind it */
+.bk-now{flex:none;display:flex;align-items:stretch;border-radius:14px;color:var(--navy);background:linear-gradient(100deg,#97CADB,#D6E8EE);box-shadow:0 10px 22px -14px rgba(0,0,0,.8)}
+.bk-sw{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:62px;padding:5px 2px 6px 8px;border:0;border-radius:14px;background:transparent;color:inherit;text-align:left}
+.bk-sw:hover,.bk-now .icon-btn:hover{background:rgba(255,255,255,.4)}
+.bk-now .icon-btn{align-self:center;color:var(--navy);margin-right:2px}
+.bk-now :focus-visible{outline-color:var(--navy);outline-offset:-3px}
+.bk-em{display:grid;place-items:center;font-size:20px;line-height:1}
+.bk-tt{min-width:0;display:grid;justify-items:start;gap:1px}
+.bk-t{font:750 14px/1.22 var(--font);overflow-wrap:anywhere}
+.bk-sw .bk-t{font:800 15.5px/1.2 var(--font-display)}
+.bk-tt small{font-size:12px;font-weight:600;line-height:1.3;color:var(--deep);font-variant-numeric:tabular-nums}
+.bk-tt small span{white-space:nowrap}
+.bk-cap{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:650;line-height:1.3;color:var(--deep);white-space:nowrap}
+.bk-cap .i{width:15px;height:15px;stroke-width:2.8;transition:rotate .18s var(--ease)}
+.bk-sw[aria-expanded="true"] .bk-cap .i{rotate:180deg}
+.bk-line{display:flex;flex-wrap:wrap;align-items:center;gap:1px 6px} /* on the line that is there, so nothing below moves */
+.bk-rep{display:inline-flex;align-items:center;gap:3px;padding:0 6px 0 5px;border-radius:6px;background:#FFF3D6;color:#6B3D00;font-size:12px;font-weight:750;line-height:15.6px;white-space:nowrap}
+.bk-rep .i{width:13px;height:13px}
+/* a main block in a list of them: on the left while none is open, and in the panel */
+.bk{flex:none;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:46px;padding:3px 10px 4px 8px;border:0;border-radius:12px;background:transparent;color:#fff;text-align:left;transition:background .15s}
+.bk .bk-tt{gap:0}
+.bk .i{width:18px;height:18px;stroke-width:2.8}
+.rail .bk small{color:var(--ice)}
+.rail .bk:hover{background:rgba(151,202,219,.13)}
+.pop.blocks{max-width:calc(100vw - 16px);padding:8px}
+.bk-panel{display:flex;flex-direction:column;gap:8px;width:calc(var(--cols)*250px + (var(--cols) - 1)*6px);min-width:min(312px,calc(100vw - 34px));box-sizing:border-box}
+.pop.blocks .bk-grid{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--down),max-content);grid-auto-columns:minmax(0,1fr);align-content:start;gap:2px 6px;scrollbar-width:thin}
+.bk-panel>.emo-top,.bk-foot{flex:none}
+.bk-panel .emo-top input{height:40px}
+.pop.blocks .bk{color:var(--navy)}
+.pop.blocks .bk:hover{background:#E9F3F7}
+.pop.blocks .bk:focus-visible{outline:2.5px solid var(--ocean);outline-offset:-2.5px}
+.pop.blocks .bk.on{background:linear-gradient(100deg,#97CADB,#D6E8EE)}
+.pop.blocks .bk.on .bk-t{font-weight:800}
+.bk-none{margin:10px 8px;color:var(--deep);font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.bk-foot{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line-2)}
+.bk-foot .btn{flex:0 1 auto;height:40px;padding:0 12px 0 10px;font-size:13.5px}
+.bk-foot .btn-primary{background:linear-gradient(100deg,#001B48,#02578A)} /* small white letters need the deeper end */
+.rail .rl-cap{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;margin:-1px 0 -4px;font-size:13.5px;font-weight:750;color:#fff}
+.cap-t{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 8px;font:750 14px/1.2 var(--font-display)}
 .cap-w{white-space:nowrap}
-.cap-btn:hover{background:rgba(151,202,219,.14)}
-.cap-btn[aria-current]{background:rgba(151,202,219,.2)}
 .rl-cap-n{min-width:22px;padding:0 6px;border-radius:7px;background:rgba(151,202,219,.2);font:700 12px/20px var(--font);text-align:center;font-variant-numeric:tabular-nums}
-.rail .cap-fold{width:auto;min-width:40px;padding:0 5px;gap:3px;display:inline-flex;align-items:center;justify-content:center;color:var(--ice)}
-.rail .cap-fold:hover{background:rgba(151,202,219,.16);color:#fff}
-.cap-fold .i{transition:rotate .18s var(--ease)}
-.cap-fold[aria-expanded="true"] .i{rotate:180deg}
-.rail .btn-add{flex:none;height:40px;padding:0 12px 0 9px;border:1.5px solid rgba(151,202,219,.6);border-radius:11px;background:rgba(0,14,40,.3);color:#fff;font-size:13.5px;gap:5px}
-.rail .btn-add:hover{background:rgba(151,202,219,.2);border-color:var(--sky)}
-.rail .btn-add .i,.rail .btn-new .i{width:16px;height:16px;stroke-width:2.6}
-.bk-list{flex:0 1 auto;min-height:44px;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px 0 0;padding:2px 8px 2px 0;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:rgba(151,202,219,.4) transparent}
-.bk{flex:none;display:flex;align-items:center;border-radius:12px;transition:background .15s}
-.bk-btn{flex:1;min-width:0;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:40px;padding:3px 8px 3px 6px;border:0;border-radius:12px;background:transparent;color:#fff;text-align:left}
-.bk-btn:hover{background:rgba(151,202,219,.13)}
-.bk-em{display:grid;place-items:center;font-size:18px;line-height:1}
-.bk-t{font:700 14px/1.22 var(--font);overflow-wrap:anywhere}
-.bk-n{min-width:24px;padding:0 7px;height:22px;border-radius:7px;background:rgba(0,14,40,.45);color:#fff;font:700 12px/22px var(--font);text-align:center;font-variant-numeric:tabular-nums}
-.bk.on{background:linear-gradient(100deg,#97CADB,#D6E8EE);color:var(--navy);box-shadow:0 10px 22px -14px rgba(0,0,0,.8)}
-.bk.on .bk-btn{color:var(--navy);padding-right:4px}
-.bk.on .bk-btn:hover{background:transparent}
-.bk.on .bk-t{font-weight:800}
-.bk.on .bk-n{background:var(--navy)}
-.bk.on .icon-btn{color:var(--navy)}
-.bk.on .icon-btn:hover{background:rgba(0,27,72,.12)}
-.bk.on :focus-visible{outline-color:var(--navy);outline-offset:-3px}
 .rl-group{flex:none;margin:8px 2px 2px;padding-bottom:3px;border-bottom:1px solid rgba(151,202,219,.35);color:var(--sky);font:750 13px/1.3 var(--font);overflow-wrap:anywhere}
 .rl-group:first-child{margin-top:0}
-.stats{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:0 8px}
-.stat{white-space:nowrap;font-size:12.5px;line-height:1.5;color:var(--ice)}
-.stat .i{display:none}
-.stat .val{font:750 14.5px/1.4 var(--font-display);color:#fff;font-variant-numeric:tabular-nums}
-.stat .lbl{color:inherit}
-.stat.warn .val,.stat.warn .lbl{color:#FFD88A}
 .rail .btn-new{flex:none;height:40px;padding:0 12px 0 9px;gap:5px;border:0;border-radius:11px;background:#fff;color:var(--navy);font-weight:750;font-size:13.5px;box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
 .rail .btn-new:hover{background:var(--ice)}
+.rail .btn-new .i{width:16px;height:16px;stroke-width:2.6}
 .rl-list{flex:1 1 0;min-height:96px;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px 0 -4px;padding:2px 8px 6px 4px;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin;scrollbar-color:rgba(151,202,219,.4) transparent}
 .rl-none{margin:8px 4px;color:var(--sky);font-size:13.5px}
 .rl-item{flex:none;border-radius:14px;transition:background .15s}
-.rl-head{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;min-height:46px;padding:4px 8px 4px 6px;border:0;border-radius:14px;background:transparent;color:#fff;text-align:left;transition:background .15s}
+.rl-head{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:0 9px;width:100%;min-height:46px;padding:4px 8px 4px 6px;border:0;border-radius:14px;background:transparent;color:#fff;text-align:left;transition:background .15s}
 .rl-head:hover{background:rgba(151,202,219,.13)}
-.rl-em{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(151,202,219,.18);font-size:17px;line-height:1}
-.rl-t{min-width:0}
+.rl-em{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(151,202,219,.18);font-size:17px;line-height:1}
+.rl-t{display:contents}
+.rl-t b{grid-column:2/4}
 .rl-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;overflow-wrap:anywhere;font:700 14.5px/1.25 var(--font)}
-.rl-t small{margin-top:1px;font-size:12px;line-height:1.3;color:var(--ice);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
-.rl-n{min-width:26px;padding:0 8px;height:24px;border-radius:8px;background:rgba(0,14,40,.45);color:#fff;font:700 12.5px/24px var(--font);text-align:center;font-variant-numeric:tabular-nums}
+.rl-t small{grid-column:2;font-size:12px;line-height:1.3;color:var(--ice);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.rl-n{grid-column:3;min-width:26px;padding:0 7px;height:20px;border-radius:7px;background:rgba(0,14,40,.45);color:#fff;font:700 12.5px/20px var(--font);text-align:center;font-variant-numeric:tabular-nums}
 .rl-item.on{background:rgba(151,202,219,.16);box-shadow:inset 0 0 0 1px rgba(151,202,219,.28)}
 .rl-item.on .rl-head{background:#fff;color:var(--navy);box-shadow:inset 5px 0 0 var(--a),0 10px 22px -14px rgba(0,0,0,.8);padding-left:12px}
 .rl-item.on .rl-em{background:#E3F0F5}
@@ -568,6 +576,10 @@ dialog::backdrop{background:rgba(0,27,72,.44);backdrop-filter:blur(5px)}
 .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .kind-em{font-size:22px;line-height:1.1}
 .choice{display:grid;gap:8px}
+.choice.many{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:6px}
+.choice.many .opt{gap:9px;padding:5px 10px 6px;border-radius:11px}
+.choice.many .opt b{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.choice.many .opt small{font-size:12px;margin:0}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:has(input:checked){border-color:var(--m2);background:var(--m-soft)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--m2);flex:none}
@@ -664,7 +676,7 @@ dialog::backdrop{background:rgba(0,27,72,.44);backdrop-filter:blur(5px)}
 .progress>i{display:block;height:100%;width:0;background:var(--m-grad);transition:width .25s var(--ease)}
 
 /* ---------- popovers, menus, emoji picker ---------- */
-.pop{position:fixed;z-index:1000;min-width:230px;max-width:min(380px,calc(100vw - 16px));background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow-3);padding:6px;transform-origin:var(--origin,top left);animation:pop-in .16s var(--ease)}
+.pop{position:fixed;z-index:2100;min-width:230px;max-width:min(380px,calc(100vw - 16px));background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow-3);padding:6px;transform-origin:var(--origin,top left);animation:pop-in .16s var(--ease)}
 @keyframes pop-in{from{opacity:0;transform:scale(.95)}}
 .menu{display:grid}
 .mi{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 11px;border:0;background:transparent;border-radius:9px;text-align:left;font-size:14px;font-weight:550;color:var(--text)}
@@ -781,7 +793,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
 .sf-ver{flex:none;white-space:nowrap}
 
 /* ---------- responsive ---------- */
-@media (max-width:1400px){body{--rail-w:244px}.save-rest{display:none}.cap-btn,.cap-t{padding:0 6px}.cap-btn .i{display:none}.rail .btn-add,.rail .btn-new{padding:0 10px 0 7px}}
+@media (max-width:1400px){body{--rail-w:244px}.save-rest{display:none}.cap-t{padding:0 6px}.rail .btn-new{padding:0 10px 0 7px}}
 @media (max-width:700px){.brand-rule,.brand-name{display:none}}
 @media (max-width:1240px){.sec-foot .hint{display:none}.rail-open span{display:none}.btn.rail-open{padding:0 11px}}
 @media (max-width:1240px){.selbar .w{display:none}.sel-in .sb{padding:0}}
@@ -866,7 +878,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
 @media (max-width:560px){.colour-btn{width:40px;padding:0}.colour-btn span{display:none}.sky-logo{width:112px;height:11px}.appbar .search input{padding-left:36px}
   :root{--foot-h:52px}.site-foot{font-size:10.5px}}
 /* a phone on its side: every row of height counts */
-@media (max-height:480px){:root{--foot-h:36px;--bar-h:48px}.rail{overflow-y:auto}.rl-list,.bk-list{flex:none;overflow:visible}.lb-bot{gap:8px;padding:8px 14px 10px}.lb-top{padding:6px 14px}.lb-strip{display:none}}
+@media (max-height:480px){:root{--foot-h:36px;--bar-h:48px}.rail{overflow-y:auto}.rl-list{flex:none;overflow:visible}.lb-bot{gap:8px;padding:8px 14px 10px}.lb-top{padding:6px 14px}.lb-strip{display:none}}
 @media (hover:none){.sec .row-btn{opacity:1}.sec .date-clear{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.selbar,.appbar,.rail,.site-foot,.toasts,.hb-tools,.sec-tools,.sec-foot,.add-sub{display:none!important}main{margin:0}body{padding:0;background:#fff}body::before{display:none}.gwrap{overflow:visible}}
@@ -994,7 +1006,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
     <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>3.2.0</b></div>
+  <div class="sf-ver">Version <b>3.3.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -1010,7 +1022,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
    =================================================================== */
 const APP = {
   name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
-  version: '3.2.0',
+  version: '3.3.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
@@ -1247,7 +1259,7 @@ const EMOJI = EMOJI_CATS.map(([name, icon, list]) => ({
                 its heading (not enumerable, so it is never saved or copied)
    In the code below "sec" is always one table, that is, a subheading. */
 const S = { meta: freshMeta(), sections: new Map() }; // sections: the headings, by id
-const UI = { module: '', open: {}, rail: 'full', blocksOpen: null, // module: the main block that is open, '' for the page with all of them
+const UI = { module: '', open: {}, rail: 'full', // module: the main block that is open, '' for the page with all of them
   q: '', collapsed: new Set(), limit: new Map(), storageOk: true, multiTab: false, dismissed: new Set(),
   shown: new Set() }; // rows added during a search stay in view until the search changes
 function freshMeta() { const now = Date.now(); return { v: 1, blocks: [], order: {}, accentCursor: 0, created: now, updated: now }; }
@@ -1726,6 +1738,7 @@ function showPop(anchor, content, { align = 'start', cls = '', onClose, at } = {
   if (anchor && anchor.setAttribute) anchor.setAttribute('aria-expanded', 'true');
   POP = {
     el: pop, anchor,
+    moveTo(el) { anchor = POP.anchor = el; el.setAttribute('aria-expanded', 'true'); },
     cleanup() {
       if (raf) cancelAnimationFrame(raf);
       clearTimeout(arm);
@@ -2020,41 +2033,35 @@ function cellSearchText(col, v, idx) {
   return String(v ?? '');
 }
 
-/* ---------- the left side: main blocks, totals, headings ---------- */
-const FOLD_FROM = 6; // that many main blocks fold to the open one, so its headings keep their room
-const blocksFolded = () => S.meta.blocks.length >= FOLD_FROM && !UI.blocksOpen && !!blockOf(UI.module);
+/* ---------- the left side: the open main block, then its headings ---------- */
 const blockMenuBtn = (b) => h('button', { class: 'icon-btn', type: 'button', 'data-act': 'block-menu', 'data-id': b.id, 'aria-haspopup': 'menu', 'aria-label': 'More for the main block ' + quote(infoOf(b).label), title: 'Name, columns, order, downloads, upload, delete' }, ico('i-dots'));
-function buildBlocks() {
-  const all = S.meta.blocks, folded = blocksFolded(), home = !blockOf(UI.module) && !UI.q, foldable = all.length >= FOLD_FROM && !home;
-  const count = h('span', { class: 'rl-cap-n', text: fmtNum(all.length) });
-  const row = (b) => {
-    const M = infoOf(b), on = b.id === UI.module, n = sectionsOf(b.id).length;
-    return h('div', { class: 'bk' + (on ? ' on' : '') },
-      h('button', { class: 'bk-btn', type: 'button', 'data-act': 'tab', 'data-m': b.id, 'aria-current': on ? 'true' : null, title: M.label + ' · ' + plural(n, 'heading', 'headings') },
-        h('span', { class: 'bk-em', 'aria-hidden': 'true', text: M.emoji }), h('span', { class: 'bk-t', text: M.label }), h('span', { class: 'bk-n', text: fmtNum(n) })),
-      on ? blockMenuBtn(b) : null);
-  };
-  return [
-    h('div', { class: 'rl-cap' },
-      h('button', { class: 'cap-btn', type: 'button', 'data-act': 'home', 'aria-current': home ? 'page' : null, title: 'See all main blocks' }, ico('i-layers'), h('span', { class: 'cap-w', text: 'Main blocks' }), foldable ? null : count),
-      foldable ? h('button', { class: 'icon-btn cap-fold', type: 'button', 'data-act': 'fold-blocks', 'aria-expanded': String(!folded), 'aria-controls': 'rail-blocks', 'aria-label': folded ? 'Show all ' + all.length + ' main blocks' : 'Show only the open main block', title: folded ? 'Show all ' + all.length + ' main blocks' : 'Show only the open one' }, count, ico('i-chevron-down')) : null,
-      h('button', { class: 'btn btn-add', type: 'button', 'data-act': 'new-block', 'aria-label': 'New main block', title: 'Create a main block' }, ico('i-plus'), h('span', { text: 'New' }))),
-    h('nav', { class: 'bk-list', id: 'rail-blocks', 'aria-label': 'Main blocks' }, all.length ? (folded ? all.filter(b => b.id === UI.module) : all).map(row) : h('p', { class: 'rl-none', text: 'No main blocks yet.' })),
-  ];
+/* What a main block holds: in short on the left, in full on its card. */
+function blockHolds(b, st = moduleStats(b.id)) {
+  const M = infoOf(b); if (!st.headings) return ['No headings yet'];
+  return [plural(st.headings, 'heading', 'headings'), M.rsn ? plural(st.rows, 'pair', 'pairs') : plural(st.rows, M.one, M.many)];
 }
-function buildStats() {
-  const st = moduleStats(UI.module);
-  const tile = (label, icon, value, title, warn) => h('div', { class: 'stat' + (warn ? ' warn' : ''), title }, ico(icon), h('b', { class: 'val', text: value }), ' ', h('span', { class: 'lbl', text: label }));
-  if (!blockInfo(UI.module).rsn) return [
-    tile(st.rows === 1 ? 'entry' : 'entries', 'i-list-plus', compact(st.rows), 'Rows with something filled in'),
-    tile('quantity', 'i-num', compact(st.qty), st.qtyCols ? 'Total quantity, added up from the Quantity columns' : 'Total quantity: no Quantity column yet'),
-    tile(st.photos === 1 ? 'photo' : 'photos', 'i-camera', compact(st.photos), 'Kept on this computer'),
-  ];
-  return [
-    tile(st.rows === 1 ? 'pair' : 'pairs', 'i-swap', compact(st.rows), 'Rows with an RSN filled in'),
-    tile('changed', 'i-sparkles', compact(st.changed), 'Original and Modified RSN differ'),
-    tile('repeated', st.dups ? 'i-alert' : 'i-check-circle', compact(st.dups), st.dups ? 'The same RSN appears more than once' : 'Every RSN appears once', st.dups > 0),
-  ];
+function blockCounts(b, st = moduleStats(b.id)) {
+  const M = infoOf(b); if (!st.headings) return ['No headings yet'];
+  return [plural(st.headings, 'heading', 'headings'), plural(st.rows, M.one, M.many), M.rsn && st.changed ? fmtNum(st.changed) + ' changed' : '', st.dups ? fmtNum(st.dups) + ' repeated' : '', st.qtyCols && st.qty ? 'quantity ' + fmtNum(st.qty) : '', st.photos ? plural(st.photos, 'photo', 'photos') : ''].filter(Boolean);
+}
+const holdsLine = (parts) => h('small', {}, parts.flatMap((t, i) => [i ? ' · ' : null, h('span', { text: t })]).filter(Boolean));
+/* One main block in a list of them: in the panel, and on the left while none is open. */
+function blockRow(b) {
+  const M = infoOf(b), on = b.id === UI.module;
+  return h('button', { class: 'bk' + (on ? ' on' : ''), type: 'button', 'data-act': 'tab', 'data-m': b.id, 'aria-current': on ? 'true' : null },
+    h('span', { class: 'bk-em', 'aria-hidden': 'true', text: M.emoji }), h('span', { class: 'bk-tt' }, h('span', { class: 'bk-t', text: M.label }), ' ', holdsLine(blockHolds(b))), on ? ico('i-check') : null);
+}
+/* The one row for the main blocks. It is as tall with thirty as with one, so the headings below keep their room. */
+function buildSwitch() {
+  const all = S.meta.blocks, b = blockOf(UI.module), M = infoOf(b), st = b ? moduleStats(b.id) : null;
+  return h('div', { class: 'bk-now' },
+    h('button', { class: 'bk-sw', type: 'button', 'data-act': 'blocks', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', title: b ? blockCounts(b, st).join(' · ') + '. Click to see every main block.' : 'See every main block' },
+      h('span', { class: 'bk-em', 'aria-hidden': 'true', text: b ? M.emoji : '🗂️' }),
+      h('span', { class: 'bk-tt' },
+        h('span', { class: 'bk-cap' }, h('span', { text: !b ? plural(all.length, 'main block', 'main blocks') : all.length > 1 ? 'Main block ' + (all.indexOf(b) + 1) + ' of ' + all.length : 'Main block' }), ico('i-chevron-down')), ' ',
+        h('b', { class: 'bk-t', text: b ? M.label : 'Choose one to open' }), ' ',
+        !b ? null : st.dups ? h('span', { class: 'bk-line' }, holdsLine(blockHolds(b, st).slice(1)), ' ', h('span', { class: 'bk-rep' }, ico('i-alert'), fmtNum(st.dups) + ' repeated')) : holdsLine(blockHolds(b, st)))),
+    b ? blockMenuBtn(b) : null);
 }
 function railItem(head, n, subs) {
   const M = M_OF(head), a = accentOf(head), on = !UI.q && openedHead() === head;
@@ -2071,27 +2078,28 @@ function railItem(head, n, subs) {
 const entriesIn = (sec) => sec.rows.filter(r => rowHasData(sec, r)).length;
 function renderRail() {
   const rail = $('#rail'); if (!rail) return;
-  const block = blockOf(UI.module), M = infoOf(block), heads = sectionsOf(UI.module);
-  const old = $('.rl-list', rail), y = old ? old.scrollTop : 0, oldBk = $('.bk-list', rail), by = oldBk ? oldBk.scrollTop : 0;
-  const at = rail.contains(document.activeElement) ? document.activeElement : null;
-  const key = at && at.dataset.act ? '[data-act="' + at.dataset.act + '"]' + (at.dataset.id ? '[data-id="' + CSS.escape(at.dataset.id) + '"]' : '') + (at.dataset.m ? '[data-m="' + CSS.escape(at.dataset.m) + '"]' : '') : '';
-  const found = UI.q ? searchBlocks() : null, many = S.meta.blocks.length > 1;
+  const block = blockOf(UI.module), M = infoOf(block), heads = sectionsOf(UI.module), all = S.meta.blocks;
+  const old = $('.rl-list', rail), y = old ? old.scrollTop : 0;
+  const keyOf = (el) => el.dataset.act ? '[data-act="' + el.dataset.act + '"]' + ['id', 'm'].map(k => el.dataset[k] ? '[data-' + k + '="' + CSS.escape(el.dataset[k]) + '"]' : '').join('') : '';
+  const key = rail.contains(document.activeElement) ? keyOf(document.activeElement) : '';
+  const held = POP && POP.anchor && rail.contains(POP.anchor) ? keyOf(POP.anchor) : ''; // a menu or the panel hangs from a button here
+  const found = UI.q ? searchBlocks() : null, choose = !block && !found; // with no main block open, the left side lists them
   const items = found
-    ? found.flatMap(({ block: b, view }) => [many ? h('div', { class: 'rl-group', text: infoOf(b).emoji + ' ' + infoOf(b).label }) : null, ...view.map(({ head, subs }) => railItem(head, subs.reduce((n, x) => n + x.rows.filter(r => rowHasData(x.sec, r.row)).length, 0)))]).filter(Boolean)
-    : heads.map(head => railItem(head, head.subs.reduce((n, b) => n + entriesIn(b), 0)));
-  const count = found ? found.reduce((n, x) => n + x.view.length, 0) : heads.length;
-  const list = h('nav', { class: 'rl-list', 'aria-label': found ? 'Headings that match' : block ? 'Headings in ' + M.label : 'Headings' }, items.length ? items : h('p', { class: 'rl-none', text: found ? 'No heading matches the search.' : block ? 'No headings yet.' : S.meta.blocks.length ? 'Choose a main block to see its headings.' : 'Headings go inside a main block, so start with one.' }));
+    ? found.flatMap(({ block: b, view }) => [all.length > 1 ? h('div', { class: 'rl-group', text: infoOf(b).emoji + ' ' + infoOf(b).label }) : null, ...view.map(({ head, subs }) => railItem(head, subs.reduce((n, x) => n + x.rows.filter(r => rowHasData(x.sec, r.row)).length, 0)))]).filter(Boolean)
+    : choose ? all.map(blockRow) : heads.map(head => railItem(head, head.subs.reduce((n, b) => n + entriesIn(b), 0)));
+  const count = found ? found.reduce((n, x) => n + x.view.length, 0) : choose && all.length ? all.length : 0;
+  const list = h('nav', { class: 'rl-list', 'aria-label': found ? 'Headings that match' : block ? 'Headings in ' + M.label : 'Main blocks' }, items.length ? items : h('p', { class: 'rl-none', text: found ? 'No heading matches the search.' : block ? 'No headings yet.' : 'No main blocks yet. Headings go inside one, so start there.' }));
   const mini = UI.rail === 'mini';
   rail.replaceChildren(...[
-    ...buildBlocks(),
-    block && !found ? h('div', { class: 'stats', id: 'stats' }, buildStats()) : null,
-    block || found ? h('div', { class: 'rl-cap heads' }, h('span', { class: 'cap-t' }, h('span', { class: 'cap-w', text: found ? 'Headings that match' : 'Headings' }), found ? h('span', { class: 'rl-cap-n', text: fmtNum(count) }) : null),
-      block && !found ? h('button', { class: 'btn btn-new', type: 'button', 'data-act': 'new-sec', title: 'Create a new heading in ' + quote(M.label) }, ico('i-plus'), h('span', { text: 'New heading' })) : null) : null,
+    all.length && !choose ? buildSwitch() : null,
+    h('div', { class: 'rl-cap' }, h('span', { class: 'cap-t' }, h('span', { class: 'cap-w', text: found ? 'Headings that match' : block ? 'Headings' : 'Main blocks' }), found || count ? h('span', { class: 'rl-cap-n', text: fmtNum(count) }) : null),
+      found ? null : block ? h('button', { class: 'btn btn-new', type: 'button', 'data-act': 'new-sec', title: 'Create a new heading in ' + quote(M.label) }, ico('i-plus'), h('span', { text: 'New heading' }))
+        : h('button', { class: 'btn btn-new', type: 'button', 'data-act': 'new-block', 'aria-label': 'New main block', title: 'Create a main block' }, ico('i-plus'), h('span', { text: 'New' }))),
     list,
     h('button', { class: 'rail-toggle', type: 'button', 'data-act': 'rail-toggle', 'aria-expanded': String(!mini), title: mini ? 'Keep this list beside the table' : 'Hide this list. The button at the top left brings it back.' }, ico(mini ? 'i-chevron-right' : 'i-chevron-left'), h('span', { text: mini ? 'Keep the list open' : 'More room for the table' }))].filter(Boolean));
-  { const bl = $('.bk-list', rail), on = $('.bk.on', bl); bl.scrollTop = by; const now = UI.module + (blocksFolded() ? '' : '+'); if (on && now !== renderRail.block) { const a = on.offsetTop - bl.offsetTop, b = a + on.offsetHeight; if (a < bl.scrollTop) bl.scrollTop = a; else if (b > bl.scrollTop + bl.clientHeight) bl.scrollTop = b - bl.clientHeight; } renderRail.block = now; }
-  list.scrollTop = y;
+  list.scrollTop = renderRail.block === UI.module ? y : 0; renderRail.block = UI.module;
   if (key) { const el = rail.querySelector(key); if (el) el.focus({ preventScroll: true }); }
+  if (held) { const el = rail.querySelector(held); if (el) POP.moveTo(el); else closePop(); }
   const on = $('.rl-item.on', list);
   if (on && on.dataset.rail !== renderRail.last) { // keep the opened heading in sight, moving only the list
     const a = on.offsetTop - list.offsetTop, b = a + on.offsetHeight;
@@ -2137,7 +2145,7 @@ function buildHome() {
       h('header', { class: 'bc-top' },
         h('button', { class: 'bc-open', type: 'button', 'data-act': 'tab', 'data-m': b.id, title: 'Open ' + quote(M.label) },
           h('span', { class: 'bc-em', 'aria-hidden': 'true', text: M.emoji }),
-          h('span', { class: 'bc-t' }, h('b', { class: 'bc-name', text: M.label }), h('small', { text: plural(heads.length, 'heading', 'headings') + ' · ' + plural(st.rows, M.one, M.many) + (st.photos ? ' · ' + plural(st.photos, 'photo', 'photos') : '') }))),
+          h('span', { class: 'bc-t' }, h('b', { class: 'bc-name', text: M.label }), h('small', { text: blockCounts(b, st).join(' · ') }))),
         blockMenuBtn(b)),
       heads.length
         ? h('div', { class: 'bc-heads' }, heads.slice(0, more > 1 ? CARD_HEADS : heads.length).map(s => h('button', { class: 'bc-head', type: 'button', 'data-act': 'open-head', 'data-id': s.id, title: 'Open ' + quote(headFull(s)) }, h('span', { 'aria-hidden': 'true', text: s.emoji || M.emoji }), h('span', { class: 'bc-ht', text: headTitle(s) }), h('span', { class: 'bc-hn', text: fmtNum(s.subs.reduce((n, x) => n + entriesIn(x), 0)) }))),
@@ -2458,7 +2466,7 @@ function ctxOf(el) {
   const col = sec && colId ? sec.columns.find(c => c.id === colId) : null;
   return { head, sec, secEl, row, rowEl, col, idx: sec && row ? sec.rows.indexOf(row) : -1 };
 }
-function saveUi() { try { localStorage.setItem(LS.ui, JSON.stringify({ module: UI.module, open: UI.open, rail: UI.rail, blocksOpen: UI.blocksOpen, collapsed: [...UI.collapsed] })); } catch (e) {} }
+function saveUi() { try { localStorage.setItem(LS.ui, JSON.stringify({ module: UI.module, open: UI.open, rail: UI.rail, collapsed: [...UI.collapsed] })); } catch (e) {} }
 function loadUi() { try { const u = JSON.parse(localStorage.getItem(LS.ui) || '{}'); if (typeof u.module === 'string') UI.module = u.module; if (u.open) for (const m in u.open) if (typeof u.open[m] === 'string') UI.open[m] = u.open[m]; if (typeof u.blocksOpen === 'boolean') UI.blocksOpen = u.blocksOpen; if (u.rail === 'mini') UI.rail = 'mini'; (u.collapsed || []).forEach(id => UI.collapsed.add(id)); } catch (e) {} }
 function nextAccent() { return ACCENT_CYCLE[(S.meta.accentCursor || 0) % ACCENT_CYCLE.length]; }
 
@@ -3071,11 +3079,11 @@ function moveSub(sec, d) {
 async function moveSubDialog(sec) {
   const from = sec.head, M = M_OF(sec);
   const heads = [...sectionsOf(from.module), ...allHeads().filter(s => s.module !== from.module)].filter(s => s !== from), many = S.meta.blocks.length > 1;
-  const box = h('div', { class: 'choice' }, heads.map((s, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: 'tohead', value: s.id, checked: k === 0 }), h('span', {}, h('b', { text: (s.emoji || M_OF(s).emoji) + ' ' + headFull(s) }), h('small', { text: (many ? 'In ' + quote(M_OF(s).label) + ' · ' : '') + plural(s.subs.length, 'subheading', 'subheadings') })))));
+  const box = h('div', { class: 'choice' + (heads.length > MANY ? ' many' : '') }, heads.map((s, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: 'tohead', value: s.id, checked: k === 0 }), h('span', {}, h('b', { text: (s.emoji || M_OF(s).emoji) + ' ' + headFull(s) }), h('small', { text: (many ? 'In ' + quote(M_OF(s).label) + ' · ' : '') + plural(s.subs.length, 'subheading', 'subheadings') })))));
   const name = sec.title.trim() || headTitle(from);
   const ok = await openDialog({
     title: 'Move ' + quote(name) + ' to another heading?', sub: 'It leaves ' + quote(headTitle(from)) + ' with its columns, ' + M.many + ' and photos, and goes below the other subheadings there.',
-    icon: 'i-layers', size: 'narrow', label: 'without moving', body: box,
+    icon: 'i-layers', size: heads.length > MANY ? 'wide' : 'narrow', label: 'without moving', body: box,
     actions: [{ label: 'Cancel', value: false }, { label: 'Move', kind: 'primary', icon: 'i-check', value: true }],
   });
   if (!ok) return;
@@ -3202,7 +3210,7 @@ function openDrawer() {
   document.body.dataset.drawer = 'open';
   $$('#toasts .toast').filter(t => !t.matches('.err') && !t.querySelector('.tact, .progress')).forEach(t => t.remove());
   for (const el of drawerParts()) el.inert = true;
-  const on = $('#rail .rl-item.on .rl-head') || $('#rail .bk.on .bk-btn') || $('#rail .bk-btn, #rail button'); if (on) on.focus({ preventScroll: true });
+  const on = $('#rail .rl-item.on .rl-head') || $('#rail .bk-sw, #rail .bk') || $('#rail button'); if (on) on.focus({ preventScroll: true });
 }
 function closeDrawer() {
   if (document.body.dataset.drawer !== 'open') return;
@@ -3289,9 +3297,10 @@ async function exportDialog(kind) {
   if (!S.sections.size) { toast('There is nothing to download yet.', { kind: 'info', sub: blocks.length ? 'Create a heading or upload a file first.' : 'Create a main block and a heading in it, or upload a file first.' }); return; }
   const choice = (name, value, title, sub, checked) => h('label', { class: 'opt' }, h('input', { type: 'radio', name, value, checked }), h('span', {}, h('b', { text: title }), h('small', { text: sub })));
   const holds = (b) => plural(sectionsOf(b.id).length, 'heading', 'headings');
-  const scopeBox = h('div', { class: 'optrow' + (blocks.length > 5 ? ' tight' : '') },
+  const which = blocks.length > 4 ? h('select', { class: 'sel', 'aria-label': 'Which main block', onchange: () => { which.closest('.opt').querySelector('input').checked = true; } }, blocks.map(b => h('option', { value: b.id, selected: b.id === UI.module, text: infoOf(b).emoji + ' ' + infoOf(b).label + ' (' + (sectionsOf(b.id).length ? holds(b) : 'no headings yet') + ')' }))) : null;
+  const scopeBox = h('div', { class: 'optrow' },
     choice('scope', 'all', 'Everything', blocks.length > 3 ? plural(blocks.length, 'main block', 'main blocks') + ', ' + plural(S.sections.size, 'heading', 'headings') : blocks.map(b => infoOf(b).label + ' (' + holds(b) + ')').join(' and ').replace(/ and (?=.* and )/g, ', '), true),
-    blocks.length > 1 ? blocks.map(b => choice('scope', b.id, infoOf(b).emoji + ' ' + infoOf(b).label, 'Only this main block: ' + holds(b), false)) : null);
+    which ? h('label', { class: 'opt' }, h('input', { type: 'radio', name: 'scope', value: 'one' }), h('span', {}, h('b', { text: 'Only one main block' }), which)) : blocks.length > 1 ? blocks.map(b => choice('scope', b.id, infoOf(b).emoji + ' ' + infoOf(b).label, 'Only this main block: ' + holds(b), false)) : null);
   const layoutBox = xlsx
     ? h('div', { class: 'optrow' },
         choice('layout', 'sheets', 'A sheet for every heading', 'Its subheadings stand one under another, each with its own column names and totals. An Overview sheet links to them all.', true),
@@ -3319,7 +3328,7 @@ async function exportDialog(kind) {
   });
   if (!go) return;
   const get = (n) => { const el = body.map(b => b.querySelector && b.querySelector('input[name="' + n + '"]:checked')).find(Boolean); return el ? el.value : null; };
-  const scope = get('scope') || 'all';
+  const scope = get('scope') === 'one' ? which.value : get('scope') || 'all';
   if (xlsx) runExport('xlsx', { scope, layout: get('layout') || 'sheets', photos: photos.checked, photoSheet: photoPages.checked });
   else runExport('pdf', { scope, orientation: get('orient') || 'auto', photos: photos.checked, photoPages: photoPages.checked });
 }
@@ -3354,13 +3363,13 @@ function onClick(e) {
   const act = b.dataset.act;
   const c = ctxOf(b);
   switch (act) {
-    case 'home': e.preventDefault(); goHome(); break;
-    case 'tab': openList(b.dataset.m); break;
+    case 'home': e.preventDefault(); closePop(); goHome(); break;
+    case 'tab': { const panel = !!b.closest('.pop'), over = document.body.dataset.drawer === 'open'; closePop(); openList(b.dataset.m); if (panel && !(over && document.body.dataset.drawer !== 'open')) $('#rail .bk-sw').focus({ preventScroll: true }); break; }
+    case 'blocks': blocksPanel(b); break;
     case 'new-sec': closeDrawer(); newSectionDialog(b.dataset.m || UI.module); break;
-    case 'new-block': closeDrawer(); newBlockDialog(b.dataset.kind); break;
+    case 'new-block': closePop(); closeDrawer(); newBlockDialog(b.dataset.kind); break;
     case 'edit-block': editBlockDialog(blockOf(b.dataset.id)); break;
     case 'block-menu': blockMenu(b, blockOf(b.dataset.id)); break;
-    case 'fold-blocks': UI.blocksOpen = !UI.blocksOpen; saveUi(); renderRail(); break;
     case 'restore': $('#restore-input').click(); break;
     case 'new-sub': newSubDialog(c.head); break;
     case 'open-head': openHead(b.dataset.id); break;
@@ -3533,6 +3542,52 @@ async function deleteBlock(b) {
     if (open) { dropSearch(); UI.module = b.id; } Saver.meta(); saveUi(); renderAll(); syncHash(); scanDups();
   } });
 }
+/* Every main block at once, over the page: in as many columns as it takes to see
+   them without scrolling. Arrows move, Enter opens, and typing finds one by its
+   name when there are many. */
+const FIND_FROM = 8, PANEL_ROW = 50, MANY = 6; // more choices than that in a window stand side by side
+function blocksPanel(btn) {
+  if (POP && POP.anchor === btn) { closePop(); return; }
+  const all = S.meta.blocks, input = all.length >= FIND_FROM ? h('input', { type: 'search', placeholder: 'Find a main block', 'aria-label': 'Find a main block', autocomplete: 'off', spellcheck: 'false' }) : null;
+  const grid = h('nav', { class: 'bk-grid', 'aria-label': 'Main blocks' });
+  const panel = h('div', { class: 'bk-panel', role: 'dialog', 'aria-label': 'Main blocks' }, input ? h('div', { class: 'emo-top' }, ico('i-search'), input) : null, grid,
+    h('div', { class: 'bk-foot' }, h('button', { class: 'btn btn-primary', type: 'button', 'data-act': 'new-block' }, ico('i-plus'), h('span', { text: 'New main block' })), h('button', { class: 'btn', type: 'button', 'data-act': 'home', title: 'The page with every main block and its headings' }, ico('i-layers'), h('span', { text: 'All main blocks' }))));
+  const rows = () => $$('.bk', grid), stop = (r) => { for (const x of rows()) x.tabIndex = x === r ? 0 : -1; }; // one stop for Tab, the arrows do the rest
+  const draw = () => {
+    const q = input ? input.value.trim().toLowerCase() : '', list = q ? all.filter(b => infoOf(b).label.toLowerCase().includes(q)) : all;
+    grid.replaceChildren(...(list.length ? list.map(blockRow) : [h('p', { class: 'bk-none', role: 'status', text: 'No main block has ' + quote(input.value.trim()) + ' in its name.' })]));
+    stop($('.bk.on', grid) || rows()[0]);
+  };
+  draw();
+  /* its size, before it is placed: down to the end of the window, then to the side */
+  const below = innerHeight - btn.getBoundingClientRect().bottom - 32, tall = below >= 300 ? below : innerHeight - 34; // less the gap, the margin and its own edge
+  const most = innerWidth > 900 ? Math.min(4, Math.floor((innerWidth - 40) / 250)) : 1, fit = Math.max(1, Math.floor((tall - (input ? 124 : 76)) / PANEL_ROW));
+  let cols = Math.min(most, Math.ceil(all.length / fit)), down;
+  const size = () => { down = Math.ceil(all.length / cols); panel.style.setProperty('--cols', cols); panel.style.setProperty('--down', down); };
+  panel.style.maxHeight = tall + 'px'; size();
+  const pop = showPop(btn, panel, { cls: 'blocks' });
+  while (cols < most && grid.scrollHeight > grid.clientHeight + 1) { cols++; size(); } // long names took more lines
+  placePop(pop, btn, 'start');
+  if (input) { grid.style.height = grid.offsetHeight + 'px'; input.addEventListener('input', draw); }
+  panel.addEventListener('focusin', (e) => { if (e.target.matches('.bk')) stop(e.target); });
+  panel.addEventListener('keydown', (e) => {
+    const t = e.target, list = rows(), i = list.indexOf(t);
+    if (e.key === 'Tab') { // it leaves at either end, and the panel closes behind it
+      const all = $$('input, button', panel).filter(x => x.tabIndex >= 0); if (t !== all[e.shiftKey ? 0 : all.length - 1]) return;
+      e.preventDefault(); const back = POP.anchor; closePop(); back.focus(); return;
+    }
+    if (t === input) {
+      if (e.key === 'ArrowDown' && list.length) { e.preventDefault(); list[0].focus(); }
+      if (e.key === 'Enter' && list.length) { e.preventDefault(); list[0].click(); }
+      return;
+    }
+    if (i < 0) return;
+    const to = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + down, ArrowLeft: i - down, Home: 0, End: list.length - 1 }[e.key];
+    if (to != null) { e.preventDefault(); if (list[to]) list[to].focus(); else if (to < 0 && e.key === 'ArrowUp' && input) input.focus(); return; }
+    if (input && e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) { input.focus(); input.select(); } // the letter goes into the box
+  });
+  const first = $('.bk[tabindex="0"]', grid); if (first) first.focus();
+}
 function blockMenu(btn, b) {
   if (!b) return;
   const i = S.meta.blocks.indexOf(b), none = !sectionsOf(b.id).length;
@@ -3555,10 +3610,10 @@ function blockMenu(btn, b) {
 /* A heading goes to another main block with everything in it. */
 async function moveHeadDialog(head) {
   const from = blockOf(head.module), to0 = S.meta.blocks.filter(b => b !== from); if (!to0.length) return;
-  const box = h('div', { class: 'choice' }, to0.map((b, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: 'toblock', value: b.id, checked: k === 0 }), h('span', {}, h('b', { text: infoOf(b).emoji + ' ' + infoOf(b).label }), h('small', { text: plural(sectionsOf(b.id).length, 'heading', 'headings') })))));
+  const box = h('div', { class: 'choice' + (to0.length > MANY ? ' many' : '') }, to0.map((b, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: 'toblock', value: b.id, checked: k === 0 }), h('span', {}, h('b', { text: infoOf(b).emoji + ' ' + infoOf(b).label }), h('small', { text: plural(sectionsOf(b.id).length, 'heading', 'headings') })))));
   const ok = await openDialog({
     title: 'Move ' + quote(headTitle(head)) + ' to another main block?', sub: 'It leaves ' + quote(infoOf(from).label) + ' with its subheadings, columns, entries and photos, and goes below the other headings there.',
-    icon: 'i-layers', size: 'narrow', label: 'without moving', body: box,
+    icon: 'i-layers', size: to0.length > MANY ? 'wide' : 'narrow', label: 'without moving', body: box,
     actions: [{ label: 'Cancel', value: false }, { label: 'Move', kind: 'primary', icon: 'i-check', value: true }],
   });
   if (!ok) return;
