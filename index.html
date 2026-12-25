@@ -994,7 +994,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
     <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>3.1.0</b></div>
+  <div class="sf-ver">Version <b>3.2.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -1010,7 +1010,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
    =================================================================== */
 const APP = {
   name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
-  version: '3.1.0',
+  version: '3.2.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
@@ -3021,7 +3021,7 @@ function headMenu(btn) {
     { label: 'Move to another main block…', icon: 'i-layers', disabled: S.meta.blocks.length < 2, run: () => moveHeadDialog(head) },
     '-',
     { label: 'Download this heading as Excel', icon: 'i-xlsx', run: () => runExport('xlsx', { scope: { headId: head.id }, layout: 'sheets', photos: true, photoSheet: true }) },
-    { label: 'Download this heading as PDF', icon: 'i-pdf', run: () => runExport('pdf', { scope: { headId: head.id }, orientation: 'landscape', photos: true, photoPages: true }) },
+    { label: 'Download this heading as PDF', icon: 'i-pdf', run: () => runExport('pdf', { scope: { headId: head.id }, orientation: 'auto', photos: true, photoPages: true }) },
     { label: 'Upload a file into this heading…', icon: 'i-upload', run: () => pickUpload({ headId: head.id }) },
     '-',
     { label: 'Delete this heading…', icon: 'i-trash', danger: true, run: () => deleteHead(head) },
@@ -3043,7 +3043,7 @@ function secMenu(btn) {
     { label: 'Move to another heading…', icon: 'i-layers', disabled: !others.length, run: () => moveSubDialog(sec) },
     '-',
     { label: 'Download this subheading as Excel', icon: 'i-xlsx', run: () => runExport('xlsx', { scope: { headId: head.id, subId: sec.id }, layout: 'sheets', photos: true, photoSheet: true }) },
-    { label: 'Download this subheading as PDF', icon: 'i-pdf', run: () => runExport('pdf', { scope: { headId: head.id, subId: sec.id }, orientation: 'landscape', photos: true, photoPages: true }) },
+    { label: 'Download this subheading as PDF', icon: 'i-pdf', run: () => runExport('pdf', { scope: { headId: head.id, subId: sec.id }, orientation: 'auto', photos: true, photoPages: true }) },
     { label: 'Upload a file into this subheading…', icon: 'i-upload', run: () => pickUpload({ headId: head.id, subId: sec.id }) },
     '-',
     { label: 'Delete this subheading…', icon: 'i-trash', danger: true, run: () => deleteSub(sec) },
@@ -3297,8 +3297,9 @@ async function exportDialog(kind) {
         choice('layout', 'sheets', 'A sheet for every heading', 'Its subheadings stand one under another, each with its own column names and totals. An Overview sheet links to them all.', true),
         choice('layout', 'stacked', 'One sheet for each main block', 'All headings and their subheadings one under another.', false))
     : h('div', { class: 'optrow' },
-        choice('orient', 'landscape', 'A4 landscape', 'Best for wide tables. Recommended.', true),
-        choice('orient', 'portrait', 'A4 portrait', 'For tables with few columns.', false));
+        choice('orient', 'auto', 'Best fit', 'Upright when every table fits, on its side when one is wide. Recommended.', true),
+        choice('orient', 'portrait', 'A4 upright', 'Every page upright.', false),
+        choice('orient', 'landscape', 'A4 on its side', 'Every page on its side, for wide tables.', false));
   const photos = h('input', { type: 'checkbox', checked: true });
   const photoPages = h('input', { type: 'checkbox', checked: true });
   const body = [
@@ -3320,7 +3321,7 @@ async function exportDialog(kind) {
   const get = (n) => { const el = body.map(b => b.querySelector && b.querySelector('input[name="' + n + '"]:checked')).find(Boolean); return el ? el.value : null; };
   const scope = get('scope') || 'all';
   if (xlsx) runExport('xlsx', { scope, layout: get('layout') || 'sheets', photos: photos.checked, photoSheet: photoPages.checked });
-  else runExport('pdf', { scope, orientation: get('orient') || 'landscape', photos: photos.checked, photoPages: photoPages.checked });
+  else runExport('pdf', { scope, orientation: get('orient') || 'auto', photos: photos.checked, photoPages: photoPages.checked });
 }
 let EXPORTING = false;
 async function runExport(kind, opts) {
@@ -3544,7 +3545,7 @@ function blockMenu(btn, b) {
     { label: 'Move down', icon: 'i-arrow-down', disabled: i >= S.meta.blocks.length - 1, run: () => moveBlock(b, 1) },
     '-',
     { label: 'Download this main block as Excel', icon: 'i-xlsx', disabled: none, run: () => runExport('xlsx', { scope: b.id, layout: 'sheets', photos: true, photoSheet: true }) },
-    { label: 'Download this main block as PDF', icon: 'i-pdf', disabled: none, run: () => runExport('pdf', { scope: b.id, orientation: 'landscape', photos: true, photoPages: true }) },
+    { label: 'Download this main block as PDF', icon: 'i-pdf', disabled: none, run: () => runExport('pdf', { scope: b.id, orientation: 'auto', photos: true, photoPages: true }) },
     { label: 'Upload a file into this main block…', icon: 'i-upload', run: () => pickUpload({ blockId: b.id }) },
     '-',
     { label: 'Delete this main block…', icon: 'i-trash', danger: true, run: () => { closeDrawer(); deleteBlock(b); } },
@@ -3888,15 +3889,6 @@ function exportTotals(groups) {
   }
   return t;
 }
-/* The rows of numbers a report opens with: one for each main block, or with
-   more than most of them one for all together. A tile is [name, number, 'ok' or 'warn']. */
-function tileRows(groups, most) {
-  if (groups.length > most) { const t = exportTotals(groups); return [{ name: 'All main blocks', tone: BLOCK_TONES[0], tiles: [['Main blocks', groups.length], ['Headings', t.headings], ['Entries', t.rows], ['Photos', t.photos]] }]; }
-  return groups.map(g => {
-    const t = exportTotals([g]);
-    return { name: g.M.label, tone: g.tone, tiles: g.M.rsn ? [['Headings', t.headings], ['RSN pairs', t.rows], ['Changed RSNs', t.changed], ['Repeated RSNs', t.dups, t.dups ? 'warn' : 'ok']] : [['Headings', t.headings], ['Entries', t.rows], ['Total quantity', t.qty], ['Photos', t.photos]] };
-  });
-}
 /* "3 headings with 5 subheadings" for the message after a download. */
 function exportWhat(groups) {
   const t = exportTotals(groups);
@@ -4165,12 +4157,12 @@ async function exportXlsx(opts, progress) {
     if (single) writeBrandFooter(ws, r, widths, logoB, now, 1);
     else {
       const foot = ws.getCell(r, 1);
-      foot.value = 'Downloaded ' + longDateTime(now) + ' from the ' + APP.name + ' (Version ' + APP.version + '). Stored only on the computer it came from.';
+      foot.value = 'Downloaded ' + longDateTime(now);
       foot.font = { name: XL.font, size: 8.5, italic: true, color: { argb: 'FF4A6282' } };
     }
   }
   if (large) writeLarge(wb.addWorksheet(large.name, { properties: { tabColor: { argb: 'FF97CADB' } }, views: [{ state: 'frozen', ySplit: 1, topLeftCell: 'A2', activeCell: 'A2', showGridLines: false, zoomScale: 55 }], ...page('') }), large, pics, where, logoW);
-  if (ov) writeOverview(ov, groups, where, { logoW, logoB, now, opts, large, photos: all.length });
+  if (ov) writeOverview(ov, groups, where, { logoW, logoB, now, large, photos: all.length });
 
   progress('Making the Excel file… packing it', 0.94);
   await yieldNow();
@@ -4447,117 +4439,65 @@ function writeLarge(ws, large, pics, where, logo) {
   }
 }
 
-function writeOverview(ws, groups, where, { logoW, logoB, now, opts, large, photos }) {
-  /* Nine equal columns (B..J) so every tile has the same width; the table
-     below merges two of them for its wider fields. */
-  const widths = [2.5, 16, 16, 16, 16, 16, 16, 16, 16, 16];
+/* The first sheet: under its name and the day, a short list for each main
+   block that has headings. One line is one heading: its name, which leads to
+   its sheet, when it last changed and how much it holds. The name of a main
+   block stands in column B with two spaces after its emoji: that is where an
+   upload finds the emoji again. */
+function writeOverview(ws, groups, where, { logoW, logoB, now, large, photos }) {
+  const lists = groups.filter(g => g.heads.length), hasQty = (g) => g.heads.some(H => H.st.qtyCols), qty = lists.some(hasQty);
+  const nameOf = (H) => withEmoji(H.head, H.title + (H.combo ? ' · ' + H.combo : ''), ' ');
+  const longest = Math.max(0, ...lists.flatMap(g => [g.M.label.length * 1.15 + 4, ...g.heads.map(H => nameOf(H).length)]));
+  const widths = [2.5, clamp(Math.ceil(longest * 1.12) + 4, 46, 62), 34, 15, ...(qty ? [18] : [])];
   widths.forEach((w, i) => { ws.getColumn(i + 1).width = w; });
-  const L = 2, last = widths.length; // B .. J
-  ws.pageSetup = { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: 0.35, right: 0.35, top: 0.45, bottom: 0.55, header: 0.2, footer: 0.25 } };
+  const L = 2, last = widths.length, line = { style: 'thin', color: { argb: XL.line } };
+  ws.pageSetup = { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: 0.45, right: 0.45, top: 0.5, bottom: 0.6, header: 0.2, footer: 0.25 } };
   ws.headerFooter = { oddFooter: '&L&8' + APP.name + ' · Version ' + APP.version + '&R&8Page &P of &N' };
-  // banner with the logo
   ws.mergeCells(1, L, 1, last);
   const b = ws.getCell(1, L);
   b.value = APP.name + '   ';
   b.font = { name: XL.font, size: 18, bold: true, color: { argb: 'FFFFFFFF' } };
-  b.fill = { type: 'gradient', gradient: 'angle', degree: 0, stops: [{ position: 0, color: { argb: 'FF001B48' } }, { position: 0.5, color: { argb: 'FF02457A' } }, { position: 1, color: { argb: 'FF018ABE' } }] };
+  b.fill = { type: 'gradient', gradient: 'angle', degree: 0, stops: [{ position: 0, color: { argb: 'FF001B48' } }, { position: 0.5, color: { argb: 'FF02457A' } }, { position: 1, color: { argb: 'FF016E98' } }] };
   b.alignment = { horizontal: 'right', vertical: 'middle' };
   ws.getRow(1).height = 50;
   ws.addImage(logoW, { tl: { nativeCol: L - 1, nativeColOff: px2emu(14), nativeRow: 0, nativeRowOff: px2emu(24) }, ext: { width: 240, height: 22 }, editAs: 'oneCell' });
-  ws.mergeCells(2, L, 2, last);
   const s = ws.getCell(2, L);
-  s.value = 'Downloaded ' + longDateTime(now) + '   ·   ' + scopeText(opts.scope) + '   ·   Made on this computer; nothing was uploaded.';
-  s.font = { name: XL.font, size: 10, italic: true, color: { argb: 'FF02457A' } };
-  s.fill = solid('#d6e8ee');
+  s.value = 'Downloaded ' + longDateTime(now);
+  s.font = { name: XL.font, size: 10.5, color: { argb: 'FF02457A' } };
   s.alignment = { indent: 1, vertical: 'middle' };
-  ws.getRow(2).height = 22;
-  ws.getRow(3).height = 10;
-  /* Tiles, four for each main block under its name, each one column wide. Two
-     main blocks sit either side of an empty column, so the strip spans the
-     page evenly; more go on below, and past four one row sums them all up. */
-  const INKS = [['#001b48', '#e1e6ef'], ['#02457a', '#e0eaf3'], ['#016e98', '#dceef5'], ['#02457a', '#d6e8ee']], MARK = { warn: ['#b45309', '#fff7e4'], ok: ['#047857', '#e8faf2'] };
-  const sets = tileRows(groups, 4), T0 = 4;
-  sets.forEach(({ name, tone, tiles }, gi) => {
-    const c0 = L + (gi % 2) * 5, top = T0 + (gi >> 1) * 4, modInk = tone.ink;
-    ws.mergeCells(top, c0, top, c0 + 3);
-    const cap = ws.getCell(top, c0);
-    cap.value = name;
-    cap.font = { name: XL.font, size: 10.5, bold: true, color: { argb: argb(modInk) } };
-    cap.alignment = { vertical: 'bottom', horizontal: 'left' };
-    cap.border = { bottom: { style: 'thin', color: { argb: argb(modInk) } } };
-    tiles.forEach(([label, val, mark], i) => {
-      const c = c0 + i, [ink, tint] = MARK[mark] || INKS[i];
-      const a = ws.getCell(top + 1, c), v = ws.getCell(top + 2, c);
-      a.value = label; v.value = val;
-      a.font = { name: XL.font, size: 9, bold: true, color: { argb: argb(ink) } };
-      v.font = { name: XL.font, size: 18, bold: true, color: { argb: 'FF001B48' } };
-      v.numFmt = numFmtOf(val);
-      for (const cell of [a, v]) {
-        cell.fill = solid(tint);
-        cell.alignment = { horizontal: 'left', vertical: cell === a ? 'bottom' : 'top', indent: 1, shrinkToFit: true };
-        cell.border = { left: { style: 'thick', color: { argb: argb(ink) } }, right: { style: 'medium', color: { argb: 'FFFFFFFF' } } };
-      }
+  ws.getRow(2).height = 32;
+  let r = 4;
+  for (const g of lists) {
+    const many = g.M.many.charAt(0).toUpperCase() + g.M.many.slice(1);
+    [g.M.emoji + '  ' + g.M.label, 'Last updated', many, ...(qty ? [hasQty(g) ? 'Total quantity' : null] : [])].forEach((x, i) => {
+      const c = ws.getCell(r, L + i); if (x) c.value = x;
+      c.font = { name: XL.font, size: i ? 10 : 12, bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = solid(g.tone.ink);
+      c.alignment = { vertical: 'middle', horizontal: i > 1 ? 'right' : 'left', indent: 1, wrapText: !i };
     });
-  });
-  const strips = Math.max(1, Math.ceil(sets.length / 2));
-  for (let k = 0; k < strips; k++) [22, 20, 30, 14].forEach((ht, i) => { ws.getRow(T0 + k * 4 + i).height = ht; });
-  const R0 = T0 + strips * 4; // the title of the list, then its column names, then the list
-  // the list of everything, with links; [first column, last column] per field
-  ws.mergeCells(R0, L, R0, last);
-  const lt = ws.getCell(R0, L); lt.value = 'Everything in this file'; lt.font = { name: XL.font, size: 12, bold: true, color: { argb: 'FF001B48' } };
-  ws.getRow(R0).height = 22;
-  const F = [[2, 2], [3, 4], [5, 5], [6, 6], [7, 7], [8, 9], [10, 10]];
-  const numeric = (i) => i >= 2 && i <= 4;
-  const heads = ['Main block', 'Heading and its subheadings', 'Rows', 'Total quantity', 'Photos', 'Last updated', 'Go to'];
-  heads.forEach((x, i) => {
-    if (F[i][0] !== F[i][1]) ws.mergeCells(R0 + 1, F[i][0], R0 + 1, F[i][1]);
-    const c = ws.getCell(R0 + 1, F[i][0]);
-    c.value = x; c.font = { name: XL.font, size: 10, bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = solid('#02457a');
-    c.alignment = { vertical: 'middle', horizontal: numeric(i) ? 'right' : 'left', indent: numeric(i) ? 0 : 1 };
-    c.border = { bottom: { style: 'medium', color: { argb: 'FF018ABE' } } };
-  });
-  ws.getRow(R0 + 1).height = 24;
-  const first = R0 + 2;
-  let r = first;
-  const put = (g, { text, st, updated, w, sub, vivid }) => {
-    const modInk = g.tone.ink, modTint = g.tone.tint, name = g.M.emoji + '  ' + g.M.label;
-    const u = updated ? new Date(updated) : null;
-    const vals = [sub ? null : name, text, st.rows, st.qtyCols ? st.qty : null, st.photos, u ? new Date(Date.UTC(u.getFullYear(), u.getMonth(), u.getDate())) : null, null];
-    vals.forEach((v, i) => {
-      if (F[i][0] !== F[i][1]) ws.mergeCells(r, F[i][0], r, F[i][1]);
-      const c = ws.getCell(r, F[i][0]);
-      if (v != null) c.value = v;
-      c.font = { name: XL.font, size: sub ? 9.5 : 10, color: { argb: sub ? 'FF263D63' : 'FF001B48' }, bold: i === 1 && !sub };
-      c.border = { bottom: { style: 'thin', color: { argb: XL.line } } };
-      c.alignment = { vertical: 'middle', horizontal: numeric(i) ? 'right' : 'left', indent: numeric(i) ? 0 : i === 1 && sub ? 3 : 1, wrapText: i < 2 };
-      if (typeof v === 'number') c.numFmt = numFmtOf(v);
-      if (v instanceof Date) c.numFmt = XL.dateFmt;
-    });
-    const mc = ws.getCell(r, F[0][0]); mc.fill = solid(modTint); mc.font = { name: XL.font, size: 10, bold: true, color: { argb: argb(modInk) } };
-    const hc = ws.getCell(r, F[1][0]); hc.border = { left: { style: 'thick', color: { argb: argb(vivid) } }, bottom: { style: 'thin', color: { argb: XL.line } } };
-    if (w) {
-      const lc = ws.getCell(r, F[6][0]);
-      lc.value = goTo(w.sheet, 'A' + w.row, sub ? 'Open' : 'Open sheet');
-      lc.font = { name: XL.font, size: sub ? 9.5 : 10, bold: !sub, underline: true, color: { argb: 'FF02457A' } };
-    }
-    ws.getRow(r).height = Math.min(XL_MAX_ROW, Math.max(sub ? 19 : 23, estLines(text, 0, { px: colPx(widths[2]) + colPx(widths[3]) - (sub ? 18 : 0), bold: !sub }) * 13 + 8, sub ? 0 : estLines(name, 0, { px: colPx(widths[1]) - 10, bold: true }) * 13 + 8));
+    ws.getRow(r).height = Math.max(30, estLines(g.M.label, 0, { px: colPx(widths[1]) - 40, bold: true }) * 16 + 14);
     r++;
-  };
-  for (const g of groups) for (const H of g.heads) {
-    put(g, { text: withEmoji(H.head, H.title + (H.combo ? ' · ' + H.combo : '')), st: H.st, updated: H.head.updated, w: where.get(H.head.id), vivid: H.acc.vivid });
-    if (H.items.some(it => it.name)) for (const it of H.items) put(g, { text: subBanner(it), st: it.st, w: where.get(it.sec.id), sub: true, vivid: H.acc.vivid });
+    for (const H of g.heads) {
+      const u = new Date(H.head.updated), w = where.get(H.head.id), name = nameOf(H);
+      [goTo(w.sheet, 'A' + w.row, name), new Date(Date.UTC(u.getFullYear(), u.getMonth(), u.getDate())), H.st.rows, ...(qty ? [H.st.qtyCols ? H.st.qty : null] : [])].forEach((v, i) => {
+        const c = ws.getCell(r, L + i); if (v != null) c.value = v;
+        c.font = { name: XL.font, size: 11, ...(i ? {} : { underline: true }), color: { argb: i ? 'FF001B48' : 'FF02457A' } };
+        c.border = { bottom: line };
+        c.alignment = { vertical: 'middle', horizontal: i > 1 ? 'right' : 'left', indent: 1, wrapText: !i };
+        if (typeof v === 'number') c.numFmt = numFmtOf(v);
+        if (v instanceof Date) c.numFmt = XL.dateFmt;
+      });
+      ws.getRow(r).height = Math.min(XL_MAX_ROW, estLines(name, 0, { px: colPx(widths[1]) - 20 }) * 15 + 12);
+      r++;
+    }
+    ws.getRow(r).height = 24; r++;
   }
-  if (large) {
-    ws.getCell(r, F[0][0]).value = 'Photos'; ws.mergeCells(r, F[1][0], r, F[1][1]); ws.getCell(r, F[1][0]).value = 'Every photo, large'; ws.getCell(r, F[4][0]).value = photos;
-    ws.getCell(r, F[6][0]).value = goTo(large.name, 'A1', 'Open sheet');
-    for (let c = L; c <= last; c++) { const x = ws.getCell(r, c); x.font = { name: XL.font, size: 10, bold: true, underline: c === last, color: { argb: 'FF02457A' } }; x.fill = solid('#f2f8fa'); x.border = { bottom: { style: 'thin', color: { argb: XL.line } } }; x.alignment = { vertical: 'middle', horizontal: c === F[4][0] ? 'right' : 'left', indent: c === F[4][0] ? 0 : 1 }; }
-    ws.getRow(r).height = 23; r++;
-  }
-  if (r === first) { ws.mergeCells(first, L, first, last); const e = ws.getCell(first, L); e.value = 'Nothing to list yet.'; e.font = { name: XL.font, size: 10, italic: true, color: { argb: 'FF4A6282' } }; r = first + 1; }
-  writeBrandFooter(ws, r + 2, widths.slice(L - 1), logoB, now, L);
+  const say = (v, font) => { const c = ws.getCell(r, L); c.value = v; c.font = { name: XL.font, size: 11, color: { argb: 'FF02457A' }, ...font }; c.alignment = { indent: 1, vertical: 'middle' }; ws.getRow(r).height = 26; r += 2; };
+  if (!lists.length) say('Nothing to list yet.', { italic: true });
+  if (large) say(goTo(large.name, 'A1', '📷 ' + (photos === 1 ? 'The photo' : 'All ' + photos + ' photos') + ', large'), { underline: true });
+  writeBrandFooter(ws, r, widths.slice(L - 1), logoB, now, L);
 }
 
-/* The closing footer every download carries: logo | product name, a note,
+/* The closing footer every download carries: logo | product name,
    copyright, trademark line, and the version on its own. The text cells
    are not merged so long lines simply run on to the right. */
 function writeBrandFooter(ws, r, widths, logoB, now, c0) {
@@ -4567,7 +4507,6 @@ function writeBrandFooter(ws, r, widths, logoB, now, c0) {
   const pn = ws.getCell(r, c0 + k);
   pn.value = APP.name; pn.font = { name: XL.font, size: 11, bold: true, color: { argb: 'FF001B48' } }; pn.alignment = { vertical: 'middle' };
   const lines = [
-    'A single offline page: everything stays in the browser on the computer that made this file.',
     'Copyright © ' + now.getFullYear() + ' ' + APP.owner + '. All rights reserved.',
     APP.name + '™ by ' + APP.owner + '. SKYWORTH, 创维 and the SKYWORTH logo are trademarks of Skyworth Group.',
     'Version ' + APP.version,
@@ -6539,11 +6478,10 @@ function genericType(name, vals, pics, order) {
    transparent picture in the same spot and at the same size.
    =================================================================== */
 const PDFC = {
-  ink: '#001b48', ink2: '#263d63', muted: '#4a6282', faint: '#8094ad', line: '#e2e6ee', vline: '#edf0f5',
+  ink: '#001b48', ink2: '#0b3563', muted: '#02457a', faint: '#4b7ba3', line: '#d3e2ea',
   brand: '#0069c8', warn: '#8a5300', warnBg: '#fff4dc', warnTag: '#ffe2a6', ok: '#0a7a3d',
   /* the palette's blues; every band ends no lighter than #016e98, where small white text still reads at 5.7:1 */
   grad: { brand: ['#001b48', '#02457a', '#016e98'] },
-  tiles: ['#001b48', '#02457a', '#018abe', '#97cadb'], mark: { warn: '#d97706', ok: '#059669' },
 };
 const PDF_SUB = {
   '‘': "'", '’': "'", '‚': "'", '‛': "'", '′': "'", '“': '"', '”': '"', '„': '"', '″': '"',
@@ -6593,6 +6531,11 @@ function bandJpeg(wPt, hPt, stops, { r = 0, glow = false } = {}) {
   return out;
 }
 
+/* How wide Helvetica's letters are, in thousandths of their size: codes 32 to
+   126, then 160 to 255. The library rounds them to hundredths, and a long line
+   set against the right margin then runs past it. */
+const HELV = { normal: '278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584 278 333 556 556 556 556 260 556 333 737 370 556 584 333 737 333 400 584 333 333 333 556 537 278 333 333 365 556 834 834 834 611 667 667 667 667 667 667 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 500 556 556 556 556 278 278 278 278 556 556 556 556 556 556 556 584 611 556 556 556 556 500 556 500', bold: '278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584 278 333 556 556 556 556 280 556 333 737 370 556 584 333 737 333 400 584 333 333 333 611 556 278 333 333 365 556 834 834 834 611 722 722 722 722 722 722 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 556 556 556 556 556 278 278 278 278 611 611 611 611 611 611 611 584 611 611 611 611 611 556 611 556' };
+for (const k in HELV) HELV[k] = HELV[k].split(' ').map(Number);
 /* Text drawing for one document: Latin-1 runs as real PDF text, other
    runs as pictures. Styles: { f: 'helvetica'|'courier', s: 'normal'|'bold'|
    'italic'|'bolditalic', z: size in pt, c: '#rrggbb' }. */
@@ -6610,7 +6553,12 @@ function makePen(doc) {
     return out;
   }
   function rasterW(t, st) { const p = P(st.z); mc.font = css(st, p); return mc.measureText(t).width * st.z / p; }
-  function nativeW(t, st) { setNative(st); return doc.getTextWidth(t); }
+  function nativeW(t, st) {
+    if (st.f === 'courier') return t.length * 0.6 * st.z;
+    const wd = HELV[/bold/.test(st.s) ? 'bold' : 'normal']; let w = 0;
+    for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); w += wd[c < 127 ? c - 32 : c - 65]; }
+    return w * st.z / 1000;
+  }
   const wcache = new Map();
   function width(t, st) {
     const key = st.f + st.s + st.z + '\u0001' + t;
@@ -6635,7 +6583,7 @@ function makePen(doc) {
   function drawSegs(list, x, y, st) {
     for (const s of list) {
       if (s.r) { const im = raster(s.t, st); const k = st.z / im.p; doc.addImage(im.url, 'PNG', x - im.pad * k, y - 1.06 * st.z, im.cw * k, im.ch * k, im.alias, 'FAST'); x += im.adv * k; }
-      else { setNative(st); doc.setTextColor(st.c); doc.text(s.t, x, y); x += doc.getTextWidth(s.t); }
+      else { setNative(st); doc.setTextColor(st.c); doc.text(s.t, x, y); x += nativeW(s.t, st); }
     }
     return x;
   }
@@ -6703,24 +6651,80 @@ function makePen(doc) {
 
 /* A photo in a table stands in a box of this size (pt), whole; the same
    picture, at full detail, is shown large on the photo pages at the end. */
-const PDF_PHOTO = { w: 126, h: 94.5, gap: 6, down: 4 };
+const PDF_PHOTO = { w: 126, h: 94.5, gap: 6, down: 3 };
+const PDF_M = 40, PH = 6, PV = 5;     // the page's side margins; the space inside a cell
+const ST = (o) => Object.assign({ f: 'helvetica', s: 'normal', z: 9.5, c: PDFC.ink }, o);
+const colHead = (c) => (c.emoji ? c.emoji + ' ' : '') + (c.name || (c.synthetic ? '#' : ''));
+const bodyStyle = (c, z) => (c.type === 'code' ? ST({ f: 'courier', s: 'bold', z: z - 0.2 }) : ST({ z })); // thin letters of this font look pale on paper
+const photosAcross = (n) => n * PDF_PHOTO.w + (n - 1) * PDF_PHOTO.gap;
+const mostPhotos = (it, c) => Math.max(0, ...it.rows.map(r => (Array.isArray(r.c[c.id]) ? r.c[c.id].length : 0)));
+const photosInRow = (it, opts) => (opts.photos ? Math.max(0, ...it.cols.filter(c => c.type === 'photo').map(c => mostPhotos(it, c))) : 0);
+/* what each column needs, with up to side photos next to each other */
+function measureCols(pen, opts, it, z, side) {
+  const words = (s) => pdfClean(s).split(/\s+/).filter(Boolean);
+  const hst = ST({ s: 'bold', z: z - 0.5, c: '#ffffff' });
+  return it.cols.map((c, i) => {
+    const label = colHead(c);
+    const hNat = Math.min(pen.width(label, hst), 150), hMin = Math.min(Math.max(0, ...words(label).map(w => pen.width(w, hst))), 90);
+    const bs = bodyStyle(c, z);
+    let nat = 0, min = 0;
+    if (c.type === 'serial') {
+      const dw = Math.max(...['88', String(it.rows.length), ...it.rows.map((r, k) => serialText(it.sec, c, r, k)).filter(t => !/^\d*$/.test(t))].map(t => pen.width(t, { ...bs, s: 'bold' })));
+      nat = Math.max(dw, Math.min(hNat, 46)); min = Math.max(dw, Math.min(hMin, 46));
+    } else if (c.type === 'photo') {
+      const n = opts.photos ? Math.min(side, mostPhotos(it, c)) : 0;
+      if (opts.photos) nat = min = Math.max(Math.min(hMin, 60), n ? photosAcross(n) : 0);
+      else { const w = pen.width('99 photos', bs); nat = Math.max(hNat, w); min = Math.max(hMin, w * 0.6); }
+    } else if (c.type === 'date') {
+      for (const r of it.rows) {
+        const v = r.c[c.id]; if (isBlank(v)) continue;
+        const t = cellText(c, v, 0); nat = Math.max(nat, pen.width(t, bs));
+        const k = t.indexOf(', ');
+        min = Math.max(min, k > 0 && isIso(v) ? Math.max(pen.width(t.slice(0, k + 1), bs), pen.width(t.slice(k + 2), bs)) : Math.min(pen.width(t, bs), 90));
+      }
+      nat = Math.max(nat, hNat); min = Math.max(min, hMin);
+    } else if (c.type === 'number') {
+      for (const r of it.rows) { const t = cellText(c, r.c[c.id], 0); if (t) nat = Math.max(nat, pen.width(t, bs)); }
+      const sum = columnSum(it, c); if (sum != null) nat = Math.max(nat, pen.width(fmtNum(sum), { ...bs, s: 'bold' }));
+      min = Math.max(Math.min(nat, 80), hMin); nat = Math.max(nat, hNat);
+    } else if (c.type === 'code') {
+      const cw = 0.6 * bs.z; let mx = 0;
+      for (const r of it.rows) for (const ln of String(r.c[c.id] ?? '').split('\n')) mx = Math.max(mx, Array.from(ln).length);
+      nat = Math.max(mx * cw + 1, hNat); min = Math.max(Math.min(mx, 12) * cw + 1, hMin);
+    } else {
+      const cap = c.type === 'longtext' ? 270 : 210; let mx = 0, wd = 0;
+      for (const r of it.rows) {
+        const v = r.c[c.id]; if (isBlank(v)) continue;
+        const t = pdfClean(String(v));
+        for (const ln of t.split('\n')) mx = Math.max(mx, pen.width(ln, bs));
+        for (const w of t.split(/\s+/)) if (w) wd = Math.max(wd, pen.width(w, bs));
+      }
+      nat = Math.max(Math.min(mx, cap), hNat); min = Math.max(Math.min(wd, 90), Math.min(nat, c.type === 'longtext' ? 70 : 44), hMin);
+    }
+    return { nat: Math.max(nat, min) + 2 * PH, min: min + 2 * PH, type: c.type };
+  });
+}
+/* A report whose tables all fit across an upright page is upright, as a
+   list of RSNs is; one wide table turns all of it on its side. */
+function pdfUpright(items, opts) {
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' }), pen = makePen(doc), room = doc.internal.pageSize.getWidth() - 2 * PDF_M;
+  return items.every(it => measureCols(pen, opts, it, 9.5, Math.min(photosInRow(it, opts), 2)).reduce((a, m) => a + m.nat, 0) <= room);
+}
 
 async function exportPdf(opts, progress) {
   const jsPDF = window.jspdf && window.jspdf.jsPDF;
   if (!jsPDF) throw new Error('The PDF part of this page did not load. Reload the page and try again.');
-  const land = opts.orientation !== 'portrait';
+  const groups = collectExport(opts.scope).filter(g => g.heads.length);
+  const heads = groups.flatMap(g => g.heads), items = groups.flatMap(g => g.items);
+  const land = opts.orientation === 'landscape' || (opts.orientation !== 'portrait' && !pdfUpright(items, opts));
   const orient = land ? 'landscape' : 'portrait';
   const doc = new jsPDF({ orientation: orient, unit: 'pt', format: 'a4', compress: true });
   const pageW = doc.internal.pageSize.getWidth(), pageH = doc.internal.pageSize.getHeight();
-  const M = 34, CW = pageW - 2 * M, TOP = 46, BOTTOM = pageH - 40;
-  const PH = 5, PV = 4;                 // cell padding
-  const CONT = 17;                      // the "continued" line at the top of a page
+  const M = PDF_M, CW = pageW - 2 * M, TOP = 56, BOTTOM = pageH - 58, FULL = BOTTOM - TOP;
+  const CONT = 20;                      // the "continued" line at the top of a page
   const LOGO_R = 162 / 1800;
   const now = new Date();
   const pen = makePen(doc);
-  const ST = (o) => Object.assign({ f: 'helvetica', s: 'normal', z: 9, c: PDFC.ink }, o);
-  const groups = collectExport(opts.scope);
-  const heads = groups.flatMap(g => g.heads), items = groups.flatMap(g => g.items);
   const compact = heads.length === 1;
   const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -6740,142 +6744,82 @@ async function exportPdf(opts, progress) {
       if (j) pics.set(ids[k], { ...j, alias: 'photo' + k });
     }
   }
-  /* the whole photo, as large as the box allows, in its middle */
+  /* the whole photo, as large as the box allows, from the top left corner of it */
   function drawPhoto(id, x, top, w, h) {
     const j = pics.get(id); if (!j) return false;
     const s = Math.min(w / j.w, h / j.h), iw = j.w * s, ih = j.h * s;
-    doc.addImage(j.dataUrl, j.ext === 'png' ? 'PNG' : 'JPEG', x + (w - iw) / 2, top + (h - ih) / 2, iw, ih, j.alias, j.ext === 'png' ? 'FAST' : undefined);
+    doc.addImage(j.dataUrl, j.ext === 'png' ? 'PNG' : 'JPEG', x, top, iw, ih, j.alias, j.ext === 'png' ? 'FAST' : undefined);
+    doc.setDrawColor(PDFC.line); doc.setLineWidth(0.5); doc.rect(x, top, iw, ih, 'S');
     return true;
   }
 
   /* ---------- pages ---------- */
-  let pageNo = 1, y = TOP;
+  let pageNo = 1, y = TOP, atStart = true;      // atStart: nothing stands on this page yet but its title
   function runningHeader(label, color) {
-    doc.addImage(logoB.dataUrl, 'PNG', M, 18, 84, 84 * LOGO_R, 'logoB', 'FAST');
-    const nst = ST({ z: 8, c: PDFC.muted });
-    const nw = pen.text(APP.name, pageW - M, 25, nst, { align: 'right' });
-    if (label) pen.text(label + '   ·   ', pageW - M - nw, 25, ST({ s: 'bold', z: 8, c: color || PDFC.ink }), { align: 'right' });
-    doc.setDrawColor('#e3e8f0'); doc.setLineWidth(0.5); doc.line(M, 33, pageW - M, 33);
+    doc.addImage(logoB.dataUrl, 'PNG', M, 25, 96, 96 * LOGO_R, 'logoB', 'FAST');
+    if (label) pen.text(label, pageW - M, 32, ST({ s: 'bold', z: 9, c: color }), { align: 'right', maxW: CW * 0.6 });
   }
-  function newPage(label, color) { doc.addPage('a4', orient); pageNo = doc.getNumberOfPages(); runningHeader(label, color); y = TOP; }
-  const modColor = (g) => g.tone.ink;
-
-  /* ---------- cover ---------- */
-  function drawCover() {
-    const bh = land ? 172 : 200;
-    const b = bandJpeg(pageW, bh, PDFC.grad.brand, { glow: true });
+  function newPage(label, color) { doc.addPage('a4', orient); pageNo = doc.getNumberOfPages(); runningHeader(label, color); y = TOP; atStart = true; }
+  const nextPage = (g) => newPage(g.M.label, g.tone.ink);
+  /* the band across the top of page 1 */
+  function drawTop(label) {
+    const bh = 92, b = bandJpeg(pageW, bh, PDFC.grad.brand, { glow: true });
     doc.addImage(b.url, 'JPEG', 0, 0, pageW, bh, b.alias);
-    doc.addImage(logoW.dataUrl, 'PNG', M, 34, 200, 200 * LOGO_R, 'logoW', 'FAST');
-    const ty = land ? 96 : 108;
-    pen.text(APP.name, M, ty, ST({ s: 'bold', z: 30, c: '#ffffff' }), { maxW: CW });
-    pen.text(scopeText(opts.scope), M, ty + 24, ST({ z: 12, c: '#ffffff' }), { maxW: CW });
-    pen.text('Downloaded ' + longDateTime(now) + '   ·   Made on this computer; nothing was uploaded', M, ty + 43, ST({ z: 9.5, c: '#d3e6f6' }), { maxW: CW });
-    y = bh + 22;
+    doc.addImage(logoW.dataUrl, 'PNG', M, 25, 150, 150 * LOGO_R, 'logoW', 'FAST');
+    pen.text(APP.name, M, 71, ST({ s: 'bold', z: 21, c: '#ffffff' }));
+    if (label) pen.text(label, pageW - M, 36, ST({ s: 'bold', z: 10, c: '#ffffff' }), { align: 'right', maxW: CW * 0.6 });
+    pen.text('Downloaded ' + longDateTime(now), pageW - M, 71, ST({ c: '#ffffff' }), { align: 'right' });
+    y = bh + 30;
   }
-  function drawTiles() {
-    const rowsDef = tileRows(groups, 3);
-    const gap = 10, th = 48;
-    for (const rd of rowsDef) {
-      pen.text(rd.name, M, y + 8, ST({ s: 'bold', z: 9, c: rd.tone.ink }), { maxW: CW }); y += 15;
-      const n = rd.tiles.length, tw = (CW - gap * (n - 1)) / n;
-      rd.tiles.forEach(([label, val, mark], i) => {
-        const x = M + i * (tw + gap), color = PDFC.mark[mark] || PDFC.tiles[i], sub = mark === 'warn' ? 'Check these' : mark ? 'None repeated' : '';
-        doc.setFillColor('#f2f8fa'); doc.setDrawColor('#d6e8ee'); doc.setLineWidth(0.6); doc.roundedRect(x, y, tw, th, 7, 7, 'FD');
-        doc.setFillColor(color); doc.roundedRect(x + 9, y + 10, 3.4, th - 20, 1.7, 1.7, 'F');
-        pen.text(label, x + 20, y + 18, ST({ s: 'bold', z: 8.5, c: PDFC.muted }), { maxW: tw - 26 });
-        const vw = pen.text(fmtNum(val), x + 20, y + 38.5, ST({ s: 'bold', z: 17 }), { maxW: tw - 26 });
-        if (sub) pen.text(sub, x + 20 + vw + 7, y + 38, ST({ s: 'bold', z: 8, c: val ? PDFC.warn : PDFC.ok }), { maxW: tw - vw - 34 });
-      });
-      y += th + 12;
+  /* a name over everything that follows it, with a line under it */
+  function drawTitle(text, color) {
+    const st = ST({ s: 'bold', z: 18, c: color });
+    for (const t of pen.wrap(text, st, CW)) { pen.draw(t, M, y + 15, st); y += 22; }
+    doc.setDrawColor(color); doc.setLineWidth(1.6); doc.line(M, y + 3, M + CW, y + 3);
+    y += 25;
+  }
+
+  /* ---------- contents: each main block, and a line for each of its headings ---------- */
+  const TOC_NAME = CW - 150, TST = ST({ z: 11 });
+  const tocLines = groups.flatMap(g => [{ kind: 'mod', g, h: 28 }].concat(g.heads.map(H => {
+    const lines = pen.wrap(withEmoji(H.head, H.title + (H.combo ? '   ·   ' + H.combo : '')), TST, TOC_NAME);
+    return { kind: 'head', g, H, lines, h: lines.length * 14.5 + 12 };
+  })));
+  if (occ.length) tocLines.push({ kind: 'photos', h: 28 });
+  let tocPages = 1;
+  function planContents() {
+    let p = 1, yy = y;
+    tocLines.forEach((ln, i) => {
+      const gap = i && ln.kind !== 'head' && yy > TOP ? 26 : 0, next = ln.kind === 'mod' ? tocLines[i + 1].h : 0;
+      if (yy + gap + ln.h + next > BOTTOM) { p++; yy = TOP; } else yy += gap;
+      ln.p = p; ln.y = yy; yy += ln.h;
+    });
+    tocPages = p;
+  }
+  function drawContents() {
+    const right = (t, x, base, st) => pen.text(t, x, base, st, { align: 'right' });
+    for (const ln of tocLines) {
+      doc.setPage(ln.p);
+      const base = ln.y + 15.5; let pg;
+      if (ln.kind === 'head') {
+        pg = headPage.get(ln.H.head.id);
+        ln.lines.forEach((t, k) => pen.draw(t, M, base + k * 14.5, TST));
+        right(fmtNum(ln.H.st.rows), pageW - M - 62, base, TST);
+        right(String(pg), pageW - M, base, ST({ s: 'bold', z: 11 }));
+        doc.setDrawColor(PDFC.line); doc.setLineWidth(0.6); doc.line(M, ln.y + ln.h - 2, pageW - M, ln.y + ln.h - 2);
+      } else {
+        const ph = ln.kind === 'photos', color = ph ? PDFC.brand : ln.g.tone.ink, small = ST({ s: 'bold', z: 9, c: color }), many = ph ? '' : cap1(ln.g.M.many);
+        pg = ph ? photosPage : modPage.get(ln.g.module);
+        pen.text(ph ? '📷  Photos' : ln.g.M.emoji + '  ' + ln.g.M.label, M, base, ST({ s: 'bold', z: 13, c: color }), { maxW: TOC_NAME });
+        right(ph ? String(occ.length) : many, pageW - M - 62, base, ph ? TST : small);
+        right(ph ? String(pg) : 'Page', pageW - M, base, ph ? ST({ s: 'bold', z: 11 }) : small);
+        doc.setDrawColor(color); doc.setLineWidth(1.2); doc.line(M, ln.y + ln.h - 4, pageW - M, ln.y + ln.h - 4);
+      }
+      if (pg) doc.link(M, ln.y, CW, ln.h, { pageNumber: pg });
     }
-  }
-  /* contents lines: a main block, its headings, and under each its subheadings */
-  const contentLines = [];
-  for (const g of groups) {
-    contentLines.push({ kind: 'mod', g });
-    if (!g.heads.length) contentLines.push({ kind: 'none', g });
-    for (const H of g.heads) { contentLines.push({ kind: 'head', g, H }); for (const it of H.items) if (it.name) contentLines.push({ kind: 'sub', g, H, it }); }
-  }
-  if (occ.length) contentLines.push({ kind: 'photos' });
-  const lineH = (ln) => (ln.kind === 'mod' || ln.kind === 'photos' ? 25 : ln.kind === 'sub' ? 14.5 : 17.5);
-  function planContents(startY) { let pages = 1, yy = startY + 26; for (const ln of contentLines) { if (yy + lineH(ln) > BOTTOM) { pages++; yy = TOP + 26; } yy += lineH(ln); } return { pages, endY: yy }; }
-
-  function drawCompactHeader(g) {
-    const bh = 66;
-    const b = bandJpeg(pageW, bh, PDFC.grad.brand, { glow: true });
-    doc.addImage(b.url, 'JPEG', 0, 0, pageW, bh, b.alias);
-    doc.addImage(logoW.dataUrl, 'PNG', M, 19, 130, 130 * LOGO_R, 'logoW', 'FAST');
-    pen.text(APP.name, M, 50, ST({ s: 'bold', z: 15, c: '#ffffff' }));
-    pen.text('Downloaded ' + longDateTime(now), pageW - M, 29, ST({ z: 8.5, c: '#d3e6f6' }), { align: 'right' });
-    pen.text(g.M.label, pageW - M, 48, ST({ s: 'bold', z: 9.5, c: '#ffffff' }), { align: 'right' });
-    y = bh + 20;
-  }
-  function moduleBand(g) {
-    const bh = 48;
-    const b = bandJpeg(CW, bh, g.tone.band, { r: 11 });
-    doc.addImage(b.url, 'JPEG', M, y, CW, bh, b.alias);
-    const x = exportTotals([g]);
-    const r1 = plural(x.headings, 'heading', 'headings') + '   ·   ' + plural(x.rows, g.M.one, g.M.many);
-    const r2 = !g.M.rsn ? 'Total quantity ' + fmtNum(x.qty) + '   ·   ' + plural(x.photos, 'photo', 'photos') : plural(x.changed, 'changed RSN', 'changed RSNs') + '   ·   ' + plural(x.dups, 'repeated RSN', 'repeated RSNs');
-    const w1 = pen.text(r1, M + CW - 14, y + 21, ST({ s: 'bold', z: 9.5, c: '#ffffff' }), { align: 'right' });
-    const w2 = pen.text(r2, M + CW - 14, y + 36, ST({ z: 8.5, c: '#ffffff' }), { align: 'right' });
-    const room = CW - 28 - Math.max(w1, w2) - 20;
-    const about = g.M.about && pen.width(g.M.about, ST({ z: 8.5 })) <= room; // without it the name stands in the middle
-    pen.text(g.M.emoji + '  ' + g.M.label, M + 14, y + (about ? 22 : 30), ST({ s: 'bold', z: 16, c: '#ffffff' }), { maxW: room });
-    if (about) pen.text(g.M.about, M + 14, y + 37, ST({ z: 8.5, c: '#ffffff' }));
-    y += bh + 16;
   }
 
   /* ---------- tables ---------- */
-  const colHead = (c, i) => (c.emoji ? c.emoji + ' ' : '') + (c.name || (c.synthetic ? '#' : ''));
-  const words = (s) => pdfClean(s).split(/\s+/).filter(Boolean);
-  const bodyStyle = (c, z) => (c.type === 'code' ? ST({ f: 'courier', z: z - 0.2 }) : ST({ z }));
-  const across = (n) => n * PDF_PHOTO.w + (n - 1) * PDF_PHOTO.gap;
-  const mostPhotos = (it, c) => Math.max(0, ...it.rows.map(r => (Array.isArray(r.c[c.id]) ? r.c[c.id].length : 0)));
-  /* what each column needs, with up to side photos next to each other */
-  function measureCols(it, z, side) {
-    const hst = ST({ s: 'bold', z: z - 0.5, c: '#ffffff' });
-    return it.cols.map((c, i) => {
-      const label = colHead(c, i);
-      const hNat = Math.min(pen.width(label, hst), 150), hMin = Math.min(Math.max(0, ...words(label).map(w => pen.width(w, hst))), 90);
-      const bs = bodyStyle(c, z);
-      let nat = 0, min = 0;
-      if (c.type === 'serial') {
-        const dw = Math.max(...[String(Math.max(1, it.rows.length)), ...it.rows.map((r, k) => serialText(it.sec, c, r, k)).filter(t => !/^\d*$/.test(t))].map(t => pen.width(t, { ...bs, s: 'bold' })));
-        nat = Math.max(dw, Math.min(hNat, 46)); min = Math.max(dw, Math.min(hMin, 46));
-      } else if (c.type === 'photo') {
-        const n = opts.photos ? Math.min(side, mostPhotos(it, c)) : 0;
-        if (opts.photos) nat = min = Math.max(Math.min(hMin, 60), n ? across(n) : 0);
-        else { const w = pen.width('99 photos', bs); nat = Math.max(hNat, w); min = Math.max(hMin, w * 0.6); }
-      } else if (c.type === 'date') {
-        for (const r of it.rows) {
-          const v = r.c[c.id]; if (isBlank(v)) continue;
-          const t = cellText(c, v, 0); nat = Math.max(nat, pen.width(t, bs));
-          const k = t.indexOf(', ');
-          min = Math.max(min, k > 0 && isIso(v) ? Math.max(pen.width(t.slice(0, k + 1), bs), pen.width(t.slice(k + 2), bs)) : Math.min(pen.width(t, bs), 90));
-        }
-        nat = Math.max(nat, hNat); min = Math.max(min, hMin);
-      } else if (c.type === 'number') {
-        for (const r of it.rows) { const t = cellText(c, r.c[c.id], 0); if (t) nat = Math.max(nat, pen.width(t, bs)); }
-        const sum = columnSum(it, c); if (sum != null) nat = Math.max(nat, pen.width(fmtNum(sum), { ...bs, s: 'bold' }));
-        min = Math.max(Math.min(nat, 80), hMin); nat = Math.max(nat, hNat);
-      } else if (c.type === 'code') {
-        const cw = 0.6 * bs.z; let mx = 0;
-        for (const r of it.rows) for (const ln of String(r.c[c.id] ?? '').split('\n')) mx = Math.max(mx, Array.from(ln).length);
-        nat = Math.max(mx * cw + 1, hNat); min = Math.max(Math.min(mx, 12) * cw + 1, hMin);
-      } else {
-        const cap = c.type === 'longtext' ? 270 : 210; let mx = 0, wd = 0;
-        for (const r of it.rows) {
-          const v = r.c[c.id]; if (isBlank(v)) continue;
-          const t = pdfClean(String(v));
-          for (const ln of t.split('\n')) mx = Math.max(mx, pen.width(ln, bs));
-          for (const w of t.split(/\s+/)) if (w) wd = Math.max(wd, pen.width(w, bs));
-        }
-        nat = Math.max(Math.min(mx, cap), hNat); min = Math.max(Math.min(wd, 90), Math.min(nat, c.type === 'longtext' ? 70 : 44), hMin);
-      }
-      return { nat: Math.max(nat, min) + 2 * PH, min: min + 2 * PH, type: c.type };
-    });
-  }
   const GROW = { longtext: 4, text: 3, code: 2, date: 1, photo: opts.photos ? 0 : 1, number: 0.5, serial: 0 };
   const sums = (ms) => [ms.reduce((a, m) => a + m.nat, 0), ms.reduce((a, m) => a + m.min, 0)];
   function fitWidths(ms) {
@@ -6885,16 +6829,16 @@ async function exportPdf(opts, progress) {
     return null;
   }
   function layoutTable(it) {
-    const sizes = land ? [9, 8.5, 8, 7.5, 7] : [8.5, 8, 7.5, 7, 6.5];
+    const sizes = land ? [9.5, 9, 8.5, 8, 7.5, 7] : [9.5, 9, 8.5, 8, 7.5, 7, 6.5];
     /* photos next to each other when the words still have room beside them */
-    const most = opts.photos ? Math.max(0, ...it.cols.filter(c => c.type === 'photo').map(c => mostPhotos(it, c))) : 0;
-    for (let side = Math.min(most, 3); side > 1; side--) for (const z of sizes.slice(0, 3)) {
-      const ms = measureCols(it, z, side), [sNat, sMin] = sums(ms);
-      if (sMin + (sNat - sMin) * 0.3 <= CW) return buildTable(it, z, fitWidths(ms));
+    const most = photosInRow(it, opts);
+    for (let side = Math.min(most, 3); side > 1; side--) for (const z of sizes.slice(0, 5)) {
+      const ms = measureCols(pen, opts, it, z, side), [sNat, sMin] = sums(ms);
+      if (sMin + (sNat - sMin) * 0.2 <= CW) return buildTable(it, z, fitWidths(ms));
     }
-    for (const z of sizes) { const w = fitWidths(measureCols(it, z, 1)); if (w) return buildTable(it, z, w); }
+    for (const z of sizes) { const w = fitWidths(measureCols(pen, opts, it, z, 1)); if (w) return buildTable(it, z, w); }
     /* too many columns for one page: every one gives way, the photos last */
-    const z = sizes[sizes.length - 1], ms = measureCols(it, z, 1), [, sMin] = sums(ms);
+    const z = sizes[sizes.length - 1], ms = measureCols(pen, opts, it, z, 1), [, sMin] = sums(ms);
     const held = ms.reduce((a, m) => a + (m.type === 'photo' ? m.min : 0), 0), k = (CW - held) / Math.max(1, sMin - held);
     return buildTable(it, z, ms.map(m => k >= 0.5 ? (m.type === 'photo' ? m.min : m.min * k) : m.min * CW / sMin));
   }
@@ -6937,7 +6881,7 @@ async function exportPdf(opts, progress) {
       case 'code': {
         const text = String(v ?? '');
         if (!text.trim()) return { blocks: [] };
-        const isM = it.pair.m && c.id === it.pair.m.id, st = ST({ f: 'courier', z: z - 0.2, ...(isM ? { s: 'bold', c: it.acc.deep } : {}) });
+        const isM = it.pair.m && c.id === it.pair.m.id, st = { ...bodyStyle(c, z), ...(isM ? { c: it.acc.deep } : {}) };
         const blocks = pen.codeLines(text, st, w).map(line => ({ k: 'code', line, st, h: lh }));
         const dup = DUPS.has(it.sec.id + '|' + row.id + '|' + c.id);
         if (dup) blocks.push({ k: 'tag', t: 'Repeated', h: 13 });
@@ -6953,16 +6897,15 @@ async function exportPdf(opts, progress) {
     const xs = []; let x = M; for (const w of widths) { xs.push(x); x += w; }
     const lh = z * 1.34;
     const hst = ST({ s: 'bold', z: z - 0.5, c: '#ffffff' }); const hlh = hst.z * 1.3;
-    const head = it.cols.map((c, i) => ({ blocks: pen.wrap(colHead(c, i), hst, widths[i] - 2 * PH).map(t => ({ k: 't', t, st: hst, h: hlh, al: c.type === 'number' ? 'r' : c.type === 'serial' ? 'c' : 'l' })) }));
-    const headH = Math.max(...head.map(c => c.blocks.length)) * hlh + 2 * PV + 2;
-    const band = mixHex(it.acc.tint, '#ffffff', 0.3);
+    const head = it.cols.map((c, i) => ({ blocks: pen.wrap(colHead(c), hst, widths[i] - 2 * PH).map(t => ({ k: 't', t, st: hst, h: hlh, al: c.type === 'number' ? 'r' : c.type === 'serial' ? 'c' : 'l' })) }));
+    const headH = Math.max(...head.map(c => c.blocks.length)) * hlh + 2 * PV;
     const rows = it.rows.map((row, ri) => {
       let cells = it.cols.map((c, i) => cellBlocks(it, c, row, ri, widths[i] - 2 * PH, z, lh));
-      const ink = row.fill && inkOn(row.fill); if (ink) cells = cells.map(cl => ({ ...cl, fill: null, blocks: cl.blocks.map(b => b.st ? { ...b, st: { ...b.st, c: ink, ...(b.k === 'code' ? { s: 'bold' } : {}) } } : b) })); // thin letters are lost on a strong colour
+      const ink = row.fill && inkOn(row.fill); if (ink) cells = cells.map(cl => ({ ...cl, fill: null, blocks: cl.blocks.map(b => b.st ? { ...b, st: { ...b.st, c: ink } } : b) }));
       const photo = cells.some(cl => cl.kind === 'photo');
       const pad = photo ? PH : PV;
       const h = Math.max(lh, ...cells.map(cl => cl.blocks.reduce((a, b) => a + b.h, 0))) + 2 * pad;
-      return { h, pad, photo, id: row.id, ink, fill: row.fill || (ri % 2 ? band : null), cells };
+      return { h, pad, photo, id: row.id, ink, fill: row.fill || null, cells };
     });
     let totals = null;
     if (rows.length && it.cols.some(c => c.type === 'number') && !hasOwnTotal(it)) {
@@ -6972,9 +6915,9 @@ async function exportPdf(opts, progress) {
       let li = it.cols.findIndex((c, i) => c.type !== 'number' && widths[i] - 2 * PH >= tw);
       if (li < 0) li = it.cols.findIndex(c => c.type !== 'number');
       if (li >= 0) cells[li].blocks = [{ k: 't', t: 'Total', st: tst, h: lh, al: it.cols[li].type === 'serial' ? 'c' : 'l' }];
-      totals = { h: lh + 2 * PV + 2, cells };
+      totals = { h: lh + 2 * PV, cells };
     }
-    return { it, z, lh, widths, xs, w: CW, head, headH, rows, totals };
+    return { it, z, lh, widths, xs, w: CW, head, headH, rows, totals, all: headH + (rows.length ? rows.reduce((a, r) => a + r.h, 0) : 24) + (totals ? totals.h : 0) };
   }
 
   const LINKS = [];               // photos in the tables that lead to their large page
@@ -6993,12 +6936,11 @@ async function exportPdf(opts, progress) {
     } else if (b.k === 'photo') {
       let tx = x;
       for (const q of b.items) {
-        doc.setFillColor('#eaf3f7'); doc.rect(tx, top, b.bw, b.bh, 'F');
         if (q.more) {
+          doc.setFillColor('#eaf3f7'); doc.rect(tx, top, b.bw, b.bh, 'F');
           pen.text('+' + q.more, tx + b.bw / 2, top + b.bh / 2 + 2, ST({ s: 'bold', z: 17, c: '#02457a' }), { align: 'center' });
           pen.text('on the photo pages', tx + b.bw / 2, top + b.bh / 2 + 16, ST({ z: 8, c: PDFC.muted }), { align: 'center', maxW: b.bw - 6 });
-        } else if (!drawPhoto(q.p.id, tx, top, b.bw, b.bh)) pen.text('Could not be read', tx + b.bw / 2, top + b.bh / 2 + 3, ST({ s: 'italic', z: 8, c: PDFC.warn }), { align: 'center', maxW: b.bw - 6 });
-        doc.setDrawColor('#c3d3de'); doc.setLineWidth(0.5); doc.rect(tx, top, b.bw, b.bh, 'S');
+        } else if (!drawPhoto(q.p.id, tx, top, b.bw, b.bh)) pen.text('Could not be read', tx, top + 9, ST({ s: 'italic', z: 8, c: PDFC.warn }), { maxW: b.bw });
         if (opts.photoPages) LINKS.push({ page: pageNo, x: tx, y: top, w: b.bw, h: b.bh, key: b.key + '|' + q.k });
         tx += b.bw + PDF_PHOTO.gap;
       }
@@ -7008,13 +6950,9 @@ async function exportPdf(opts, progress) {
     cells.forEach((cell, i) => { let yy = top; for (const b of cell.blocks) { drawBlock(b, T.xs[i] + PH, yy, T.widths[i] - 2 * PH); yy += b.h; } });
   }
   function drawHead(T) {
-    const acc = T.it.acc;
-    doc.setFillColor(acc.deep); doc.rect(M, y, T.w, T.headH, 'F');
-    doc.setDrawColor(mixHex(acc.deep, '#ffffff', 0.24)); doc.setLineWidth(0.5);
-    for (let i = 1; i < T.xs.length; i++) doc.line(T.xs[i], y, T.xs[i], y + T.headH);
-    drawCells(T, T.head, y + PV + 1);
-    doc.setDrawColor(acc.vivid); doc.setLineWidth(1.4); doc.line(M, y + T.headH, M + T.w, y + T.headH);
-    y += T.headH + 0.7;
+    doc.setFillColor(T.it.acc.deep); doc.rect(M, y, T.w, T.headH, 'F');
+    drawCells(T, T.head, y + PV);
+    y += T.headH;
   }
   function drawRow(T, r) {
     const key = T.it.sec.id + '|' + r.id;
@@ -7022,9 +6960,7 @@ async function exportPdf(opts, progress) {
     if (r.fill) { doc.setFillColor(r.fill); doc.rect(M, y, T.w, r.h, 'F'); }
     r.cells.forEach((cell, i) => { if (cell.fill) { doc.setFillColor(cell.fill); doc.rect(T.xs[i], y, T.widths[i], r.h, 'F'); } });
     drawCells(T, r.cells, y + r.pad);
-    doc.setDrawColor(PDFC.vline); doc.setLineWidth(0.5);
-    for (let i = 1; i < T.xs.length; i++) doc.line(T.xs[i], y, T.xs[i], y + r.h);
-    doc.setDrawColor(PDFC.line); doc.line(M, y + r.h, M + T.w, y + r.h);
+    doc.setDrawColor(PDFC.line); doc.setLineWidth(0.6); doc.line(M, y + r.h, M + T.w, y + r.h);
     y += r.h;
   }
   /* A row too tall for what is left of the page, in two parts; null when the
@@ -7046,101 +6982,71 @@ async function exportPdf(opts, progress) {
     return [{ ...r, h: r.photo ? tall(a) : avail, cells: a }, { ...r, h: tall(b), cells: b }];
   }
   function drawTotals(T) {
-    const t = T.totals, acc = T.it.acc;
-    doc.setFillColor(acc.tint); doc.rect(M, y, T.w, t.h, 'F');
-    doc.setDrawColor(acc.deep); doc.setLineWidth(1); doc.line(M, y, M + T.w, y);
-    drawCells(T, t.cells, y + PV + 1);
-    doc.setDrawColor(PDFC.line); doc.setLineWidth(0.5); doc.line(M, y + t.h, M + T.w, y + t.h);
-    y += t.h;
+    doc.setDrawColor(T.it.acc.deep); doc.setLineWidth(1.2); doc.line(M, y, M + T.w, y);
+    drawCells(T, T.totals.cells, y + PV);
+    y += T.totals.h;
   }
 
   /* ---------- a heading and its subheadings ---------- */
   const headPage = new Map(), secPage = new Map(), modPage = new Map();
   let photosPage = 0, done = 0;
-  const factsOf = (st, m) => [plural(st.rows, m.one, m.many), st.qtyCols ? 'Total quantity ' + fmtNum(st.qty) : '', st.hasPair ? plural(st.changed, 'changed RSN', 'changed RSNs') : '', st.dups ? plural(st.dups, 'repeated RSN', 'repeated RSNs') : '', st.photos ? plural(st.photos, 'photo', 'photos') : ''].filter(Boolean).join('   ·   ');
-  /* a name in a band, wrapped rather than cut, with its figures at the right
-     end when they fit beside it */
-  function bandText(name, st, facts, fst) {
-    const fw = facts ? pen.width(facts, fst) : 0;
-    const beside = !!facts && pen.width(name, st) + fw + 44 <= CW;
-    return { lines: pen.wrap(name, st, CW - 24), beside };
-  }
-  const HST = ST({ s: 'bold', z: 14, c: '#ffffff' }), HFST = ST({ s: 'bold', z: 8.5, c: '#ffffff' });
+  const HST = (H) => ST({ s: 'bold', z: 14.5, c: H.acc.deep }), SST = ST({ s: 'bold', z: 11 }), NST = ST({ c: PDFC.ink2 });
   function planHead(H) {
-    const facts = (H.items.length > 1 ? plural(H.items.length, 'subheading', 'subheadings') + '   ·   ' : '') + factsOf(H.st, H.M);
-    const t = bandText(headBanner(H), HST, facts, HFST);
-    const labelW = pen.width('Note: ', ST({ s: 'bold', z: 8.5 }));
-    const note = H.note ? pen.wrap(H.note, ST({ s: 'italic', z: 8.5 }), CW - 4 - labelW) : [];
-    const bh = 30 + (t.lines.length - 1) * 16.5;
-    return { facts, ...t, note, labelW, bh, h: bh + 6 + 12 + (note.length ? 3 + note.length * 11.5 : 0) + 5 };
+    const lines = pen.wrap(headBanner(H), HST(H), CW), labelW = pen.width('Note: ', { ...NST, s: 'bold' });
+    const note = H.note ? pen.wrap(H.note, NST, CW - labelW) : [];
+    return { lines, note, labelW, h: lines.length * 18 + (H.combo ? 15 : 0) + note.length * 13.5 + 8 };
   }
-  function drawHeadBand(H, p) {
-    const acc = H.acc, b = bandJpeg(CW, p.bh, [acc.deep, bandEnd(acc)], { r: 8 });
-    doc.addImage(b.url, 'JPEG', M, y, CW, p.bh, b.alias);
-    p.lines.forEach((t, k) => pen.draw(t, M + 12, y + 19.8 + k * 16.5, HST));
-    if (p.beside) pen.text(p.facts, M + CW - 12, y + 18.6, HFST, { align: 'right' });
-    y += p.bh + 6;
-    let x = M + 2;
-    if (H.combo) x += pen.text(H.combo, x, y + 8, ST({ s: 'bold', z: 9, c: acc.deep }), { maxW: CW * 0.6 }) + pen.width('   ·   ', ST({ z: 8 }));
-    pen.text((p.beside ? '' : p.facts + '   ·   ') + 'Updated ' + longDate(H.head.updated), x, y + 8, ST({ z: 8, c: PDFC.muted }), { maxW: M + CW - x });
-    y += 12;
-    if (p.note.length) {
-      y += 3;
-      pen.draw('Note:', M + 2, y + 8, ST({ s: 'bold', z: 8.5, c: acc.deep }));
-      for (const ln of p.note) { pen.draw(ln, M + 2 + p.labelW, y + 8, ST({ s: 'italic', z: 8.5, c: PDFC.ink2 })); y += 11.5; }
-    }
-    y += 5;
+  function drawHeadName(H, p) {
+    for (const t of p.lines) { pen.draw(t, M, y + 13, HST(H)); y += 18; }
+    if (H.combo) { pen.text(H.combo, M, y + 10.5, ST({ s: 'bold', c: PDFC.ink2 }), { maxW: CW }); y += 15; }
+    if (p.note.length) pen.draw('Note:', M, y + 10, { ...NST, s: 'bold' });
+    for (const t of p.note) { pen.draw(t, M + p.labelW, y + 10, NST); y += 13.5; }
+    y += 8;
   }
   /* a subheading's name, over its table */
   function planSub(it) {
     if (!it.name) return null;
-    const bg = mixHex(it.acc.tint, it.acc.vivid, 0.2), ink = contrast(it.acc.deep, bg) >= 4.6 ? it.acc.deep : '#001b48';
-    const st = ST({ s: 'bold', z: 11, c: ink }), fst = ST({ s: 'bold', z: 8, c: ink });
-    const facts = it.H.items.length > 1 ? factsOf(it.st, it.M) : '';
-    const t = bandText(subBanner(it), st, facts, fst);
-    if (facts && !t.beside) t.lines = pen.wrap(subBanner(it), st, Math.max(CW * 0.5, CW - 36 - pen.width(facts, fst)));
-    return { bg, st, fst, facts, lines: t.lines, h: 21 + (t.lines.length - 1) * 13.5 };
+    const lines = pen.wrap(subBanner(it), SST, CW);
+    return { lines, h: lines.length * 14 + 6 };
   }
-  function drawSubBand(it, p) {
-    doc.setFillColor(p.bg); doc.rect(M, y, CW, p.h, 'F');
-    doc.setDrawColor(it.acc.deep); doc.setLineWidth(1.2); doc.line(M, y, M + CW, y);
-    p.lines.forEach((t, k) => pen.draw(t, M + 8, y + 14.4 + k * 13.5, p.st));
-    if (p.facts) pen.text(p.facts, M + CW - 8, y + 13.8, p.fst, { align: 'right', maxW: CW * 0.48 });
-    y += p.h;
-  }
+  function drawSubName(p) { for (const t of p.lines) { pen.draw(t, M, y + 10.5, SST); y += 14; } y += 6; }
   const continued = (H, it) => {
-    pen.text(headBanner(H) + (it && it.name ? '   ·   ' + subBanner(it) : '') + '   ·   continued', M + 2, y + 9, ST({ s: 'bold', z: 9, c: H.acc.deep }), { maxW: CW });
+    pen.text(headBanner(H) + (it && it.name ? '   ·   ' + subBanner(it) : '') + '   ·   continued', M, y + 9, ST({ s: 'bold', c: H.acc.deep }), { maxW: CW });
     y += CONT;
   };
   /* rows taller than this may run over the end of a page */
   const freshOf = (T) => BOTTOM - TOP - CONT - T.headH;
   const wholeOf = (T) => Math.max(150, freshOf(T) * 0.45);
   /* what a table needs to start on a page: its name, its column names and its
-     first entry (or the part of it that cannot be split) */
+     first rows, or the part of a tall one that cannot be split */
   function startOf(T, sub) {
     const r = T.rows[0]; let h = 24;
-    if (r) { const parts = r.h > wholeOf(T) ? splitRow(T, r, wholeOf(T)) : null; h = (parts ? parts[0].h : r.h) + (T.rows.length === 1 && T.totals ? T.totals.h : 0); }
-    return (sub ? sub.h : 0) + T.headH + h;
+    if (r) { const parts = r.h > wholeOf(T) ? splitRow(T, r, wholeOf(T)) : null; h = parts ? parts[0].h : r.h; }
+    for (let k = 1; k < Math.min(4, T.rows.length) && h + T.rows[k].h <= 130; k++) h += T.rows[k].h;
+    return (sub ? sub.h : 0) + T.headH + h + (T.totals && T.rows.length <= 4 ? T.totals.h : 0);
   }
+  /* Whether to turn the page first. A table is kept whole when a page can
+     hold it and no more than half a page stays empty for that. */
+  const turnFor = (all, start) => { const left = BOTTOM - y; return !atStart && all > left && (start > left || (all <= FULL - CONT && left < FULL / 2)); };
   async function drawHeading(H, g) {
     const p = planHead(H);
-    const plans = H.items.map((it, k) => ({ it, T: k ? null : layoutTable(it), sub: planSub(it) }));
-    if (y + p.h + (plans[0] ? startOf(plans[0].T, plans[0].sub) : 20) > BOTTOM && y > TOP + 1) newPage(g.M.label, modColor(g));
+    const plans = H.items.map((it, k) => ({ it, T: k ? null : layoutTable(it), sub: planSub(it) })), q0 = plans[0], sub0 = q0 && q0.sub ? q0.sub.h : 0;
+    if (!atStart) y += 12;
+    if (turnFor(p.h + (q0 ? sub0 + q0.T.all : 20), p.h + (q0 ? startOf(q0.T, q0.sub) : 20))) nextPage(g);
     headPage.set(H.head.id, pageNo);
-    drawHeadBand(H, p);
-    if (!plans.length) { pen.text('No subheadings yet.', M + PH, y + 10, ST({ s: 'italic', z: 9, c: PDFC.muted })); y += 18; }
-    for (const q of plans) { q.T = q.T || layoutTable(q.it); await drawTable(q, H, g); q.T = null; }
-    y += 10;
+    drawHeadName(H, p);
+    if (!plans.length) { pen.text('No subheadings yet.', M, y + 10, ST({ s: 'italic', c: PDFC.muted })); y += 34; atStart = false; }
+    for (const q of plans) { q.T = q.T || layoutTable(q.it); await drawTable(q, H, g, q === q0); q.T = null; }
   }
-  async function drawTable({ it, T, sub }, H, g) {
-    if (y + startOf(T, sub) > BOTTOM && y > TOP + 1) { newPage(g.M.label, modColor(g)); continued(H, null); }
+  async function drawTable({ it, T, sub }, H, g, first) {
+    if (!first && turnFor((sub ? sub.h : 0) + T.all, startOf(T, sub))) { nextPage(g); continued(H, null); }
     secPage.set(it.sec.id, pageNo);
-    if (sub) drawSubBand(it, sub);
-    const cont = () => { newPage(g.M.label, modColor(g)); continued(H, it); drawHead(T); };
+    if (sub) drawSubName(sub);
+    const cont = () => { nextPage(g); continued(H, it); drawHead(T); };
     drawHead(T);
     if (!T.rows.length) {
-      pen.text('No ' + it.M.many + ' yet.', M + PH, y + 14, ST({ s: 'italic', z: T.z, c: PDFC.muted }));
-      y += 22; doc.setDrawColor(PDFC.line); doc.setLineWidth(0.5); doc.line(M, y, M + CW, y);
+      pen.text('No ' + it.M.many + ' yet.', M + PH, y + 15, ST({ s: 'italic', z: T.z, c: PDFC.muted }));
+      y += 24; doc.setDrawColor(PDFC.line); doc.setLineWidth(0.6); doc.line(M, y, M + CW, y);
     }
     const fresh = freshOf(T), whole = wholeOf(T);
     for (let i = 0; i < T.rows.length; i++) {
@@ -7161,7 +7067,7 @@ async function exportPdf(opts, progress) {
       drawRow(T, r);
     }
     if (T.totals) { if (y + T.totals.h > BOTTOM) cont(); drawTotals(T); }
-    y += 14;
+    y += 22; atStart = false;
     done++;
     progress('Making the PDF… ' + done + ' of ' + items.length + ' done', 0.45 + 0.4 * done / Math.max(1, items.length));
   }
@@ -7170,142 +7076,62 @@ async function exportPdf(opts, progress) {
   async function drawPhotoPages() {
     newPage('Photos', PDFC.brand);
     photosPage = pageNo;
-    const b = bandJpeg(CW, 40, PDFC.grad.brand, { r: 10 });
-    doc.addImage(b.url, 'JPEG', M, y, CW, 40, b.alias);
-    const rowsWith = new Set(occ.map(o => o.it.sec.id + '|' + o.r.id)).size;
-    const rw = pen.text(plural(occ.length, 'photo', 'photos') + ' from ' + plural(rowsWith, 'row', 'rows') + (opts.photos ? '. Click a photo in a table to come here.' : '.'), M + CW - 14, y + 24.5, ST({ z: 8.5, c: '#ffffff' }), { align: 'right', maxW: CW * 0.6 });
-    pen.text('📷  Photos', M + 14, y + 26, ST({ s: 'bold', z: 15, c: '#ffffff' }), { maxW: CW - rw - 44 });
-    y += 52;
-    let slot = 0, y0 = y, reserve = 0;
+    drawTitle('📷  Photos', PDFC.brand);
+    const gap = 22, capH = 34; let slot = 0, y0 = y;
     for (let k = 0; k < occ.length; k++) {
       const o = occ[k];
       if (k % 4 === 0) { progress('Making the PDF… large photo ' + (k + 1) + ' of ' + occ.length, 0.86 + 0.1 * k / occ.length); await yieldNow(); }
       if (slot === 2) { newPage('Photos', PDFC.brand); slot = 0; y0 = y; }
-      if (slot === 0) reserve = occ.length - k <= 2 ? 122 : 0;   // last page: keep room for the closing footer
-      const capH = 46, gap = 18;
-      const sw = land ? (CW - gap) / 2 : CW;
-      const sh = land ? BOTTOM - reserve - y0 : (BOTTOM - reserve - y0 - gap) / 2;
-      const sx = land ? M + slot * (sw + gap) : M;
-      const sy = land ? y0 : y0 + slot * (sh + gap);
-      const boxH = sh - capH;
-      doc.setFillColor('#f2f8fa'); doc.setDrawColor('#e3e8f0'); doc.setLineWidth(0.6); doc.roundedRect(sx, sy, sw, boxH, 8, 8, 'FD');
-      if (!drawPhoto(o.p.id, sx + 6, sy + 6, sw - 12, boxH - 12)) pen.text('This photo could not be read.', sx + sw / 2, sy + boxH / 2, ST({ s: 'italic', z: 9, c: PDFC.muted }), { align: 'center' });
+      const sw = land ? (CW - gap) / 2 : CW, sh = land ? BOTTOM - y0 : (BOTTOM - y0 - gap) / 2;
+      const sx = land ? M + slot * (sw + gap) : M, sy = land ? y0 : y0 + slot * (sh + gap);
       const rowKey = o.it.sec.id + '|' + o.r.id;
       PHOTO_PAGE.set(rowKey + '|' + o.c.id + '|' + o.k, pageNo);
-      const cst = ST({ s: 'bold', z: 9.5, c: o.it.acc.deep });
-      const t1 = headBanner(o.it.H) + '   ·   ' + (o.it.name ? photoPlace(o) : cap1(photoPlace(o))) + (o.it.cols.filter(c => c.type === 'photo').length > 1 ? '   ·   ' + (o.c.name || 'Photos') : '');
-      pen.text(t1, sx + 2, sy + boxH + 14, cst, { maxW: sw - 4 });
-      const sp = ROW_PAGE.get(rowKey) || secPage.get(o.it.sec.id); if (sp) doc.link(sx, sy + boxH + 4, Math.min(sw, pen.width(t1, cst) + 4), 13, { pageNumber: sp });
-      pen.text((o.p.name || 'Photo') + '   ·   photo ' + (o.k + 1) + ' of ' + o.n, sx + 2, sy + boxH + 27, ST({ z: 8, c: PDFC.muted }), { maxW: sw - 4 });
-      const facts = o.it.cols.filter(c => !c.synthetic && c.type !== 'photo' && c.type !== 'serial' && !isBlank(o.r.c[c.id])).slice(0, 4).map(c => (c.name || 'Column') + ': ' + cellText(c, o.r.c[c.id], 0).replace(/\s+/g, ' '));
-      if (facts.length) pen.text(facts.join('   ·   '), sx + 2, sy + boxH + 39, ST({ z: 8, c: PDFC.ink2 }), { maxW: sw - 4 });
+      const place = photoPlace(o), more = (o.it.cols.filter(c => c.type === 'photo').length > 1 ? ' · ' + (o.c.name || 'Photos') : '') + (o.n > 1 ? ' · photo ' + (o.k + 1) + ' of ' + o.n : '');
+      pen.text(headBanner(o.it.H), sx, sy + 10, ST({ s: 'bold', z: 11, c: o.it.acc.deep }), { maxW: sw });
+      pen.text((o.it.name ? place : cap1(place)) + more, sx, sy + 24, NST, { maxW: sw });
+      const sp = ROW_PAGE.get(rowKey) || secPage.get(o.it.sec.id); if (sp) doc.link(sx, sy, sw, capH - 6, { pageNumber: sp });
+      if (!drawPhoto(o.p.id, sx, sy + capH, sw, sh - capH)) pen.text('This photo could not be read.', sx, sy + capH + 14, ST({ s: 'italic', c: PDFC.warn }));
       slot++;
     }
-    y = BOTTOM - reserve + 6;
-  }
-
-  /* ---------- the closing footer block ---------- */
-  function closing() {
-    if (y + 112 > BOTTOM) newPage(null);
-    y += 10;
-    doc.setDrawColor('#d5dbe6'); doc.setLineWidth(0.6); doc.line(M, y, pageW - M, y);
-    y += 18;
-    doc.addImage(logoB.dataUrl, 'PNG', M, y, 120, 120 * LOGO_R, 'logoB', 'FAST');
-    doc.setDrawColor('#c3cad6'); doc.setLineWidth(0.8); doc.line(M + 131, y - 2, M + 131, y + 12.8);
-    pen.text(APP.name, M + 142, y + 9.6, ST({ s: 'bold', z: 10.5 }));
-    y += 30;
-    const st = ST({ z: 8.5, c: PDFC.muted });
-    const lines = [
-      'Made by a single offline page. The data stays in the browser on the computer that made this file.',
-      'Copyright © ' + now.getFullYear() + ' ' + APP.owner + '. All rights reserved.',
-      APP.name + '™ by ' + APP.owner + '. SKYWORTH, 创维 and the SKYWORTH logo are trademarks of Skyworth Group.',
-      'Version ' + APP.version,
-    ];
-    for (const l of lines) for (const t of pen.wrap(l, st, CW)) { pen.draw(t, M, y, st); y += 12.5; }
   }
 
   /* ---------- put it together ---------- */
-  let K = 0, contentsY = 0, contentsEnd = 0;
   if (compact) {
-    const g = groups.find(x => x.heads.length);
-    drawCompactHeader(g);
+    const g = groups[0];
+    drawTop(g.M.label);
     modPage.set(g.module, 1);
     await drawHeading(g.heads[0], g);
   } else {
-    drawCover();
-    drawTiles();
-    contentsY = y;
-    const plan = planContents(contentsY); K = plan.pages; contentsEnd = plan.endY;
-    for (let p = 2; p <= K; p++) newPage('Contents', PDFC.brand);
+    drawTop('');
+    drawTitle('Contents', PDFC.ink);
+    planContents();
+    for (let p = 2; p <= tocPages; p++) newPage('Contents', PDFC.ink);
     for (const g of groups) {
-      if (!g.heads.length) continue;
-      newPage(g.M.label, modColor(g));
+      nextPage(g);
       modPage.set(g.module, pageNo);
-      moduleBand(g);
+      drawTitle(g.M.emoji + '  ' + g.M.label, g.tone.ink);
       for (const H of g.heads) await drawHeading(H, g);
     }
   }
   if (occ.length) await drawPhotoPages();
-  if (!compact && !heads.length) { doc.setPage(K); pageNo = K; y = contentsEnd + 6; } // nothing but the contents
-  closing();
-
-  /* contents, now that every page number is known */
-  if (!compact) {
-    let p = 1, yy = contentsY;
-    doc.setPage(1);
-    const title = () => { pen.text(p === 1 ? 'Contents' : 'Contents, continued', M, yy + 13, ST({ s: 'bold', z: 13 })); yy += 26; };
-    title();
-    for (const ln of contentLines) {
-      const hh = lineH(ln);
-      if (yy + hh > BOTTOM) { p++; doc.setPage(p); yy = TOP; title(); }
-      const base = yy + hh - 5;
-      if (ln.kind === 'mod' || ln.kind === 'photos') {
-        const isPh = ln.kind === 'photos';
-        const color = isPh ? PDFC.brand : modColor(ln.g);
-        doc.setFillColor(color); doc.circle(M + 4, base - 3.4, 3.4, 'F');
-        pen.text(isPh ? 'Photos' : ln.g.M.label, M + 14, base, ST({ s: 'bold', z: 10.5 }), { maxW: CW - 150 });
-        const pg = isPh ? photosPage : modPage.get(ln.g.module);
-        const right = isPh ? plural(occ.length, 'photo', 'photos') : plural(ln.g.heads.length, 'heading', 'headings');
-        const pw = pg ? pen.text(String(pg), pageW - M, base, ST({ s: 'bold', z: 9.5 }), { align: 'right' }) : 0;
-        pen.text(right, pageW - M - (pg ? pw + 14 : 0), base, ST({ z: 8.5, c: PDFC.muted }), { align: 'right' });
-        if (pg) doc.link(M, yy + 4, CW, hh - 4, { pageNumber: pg });
-      } else if (ln.kind === 'none') {
-        pen.text('Nothing here yet.', M + 24, base, ST({ s: 'italic', z: 9, c: PDFC.muted }));
-      } else {
-        const sub = ln.kind === 'sub', st = sub ? ln.it.st : ln.H.st, acc = ln.H.acc;
-        const pg = (sub ? secPage.get(ln.it.sec.id) : headPage.get(ln.H.head.id)) || 0;
-        const pw = pen.text(String(pg), pageW - M, base, ST({ s: sub ? 'normal' : 'bold', z: sub ? 9 : 9.5, c: sub ? PDFC.ink2 : PDFC.ink }), { align: 'right' });
-        const count = '   ' + plural(st.rows, ln.g.M.one, ln.g.M.many);
-        const cst = ST({ z: 8.5, c: PDFC.muted }), cw = pen.width(count, cst);
-        const x0 = M + (sub ? 38 : 24);
-        if (!sub) { doc.setFillColor(acc.vivid); doc.roundedRect(M + 14, base - 7.5, 3, 9.5, 1.5, 1.5, 'F'); }
-        const name = sub ? withEmoji(ln.it.sec, ln.it.name, ' ') : withEmoji(ln.H.head, ln.H.title + (ln.H.combo ? '   ·   ' + ln.H.combo : ''), ' ');
-        const tw = pen.text(name, x0, base, ST(sub ? { z: 9, c: PDFC.ink2 } : { z: 9.5, s: 'bold' }), { maxW: CW - (x0 - M) - pw - cw - 40 });
-        pen.text(count, x0 + tw, base, cst);
-        const x1 = x0 + tw + cw + 8, x2 = pageW - M - pw - 8;
-        if (x2 > x1 + 4) { doc.setDrawColor('#bcc4d2'); doc.setLineWidth(0.9); doc.setLineCap('round'); doc.setLineDashPattern([0.05, 2.8], 0); doc.line(x1, base - 1.2, x2, base - 1.2); doc.setLineDashPattern([], 0); doc.setLineCap('butt'); }
-        if (pg) doc.link(M, yy, CW, hh, { pageNumber: pg });
-      }
-      yy += hh;
-    }
-  }
+  if (!compact) drawContents();                 // now that every page number is known
+  if (!heads.length) { doc.setPage(1); pen.text('Nothing to list yet.', M, y + 10, ST({ s: 'italic', z: 11, c: PDFC.muted })); }
   /* photos in the tables open their large page */
   for (const l of LINKS) { const pg = PHOTO_PAGE.get(l.key); if (pg) { doc.setPage(l.page); doc.link(l.x, l.y, l.w, l.h, { pageNumber: pg }); } }
 
-  /* page footer on every page */
-  const N = doc.getNumberOfPages();
+  /* the foot of every page is its version and number; over it, on the last page, whose it is */
+  const N = doc.getNumberOfPages(), fst = ST({ z: 8, c: PDFC.ink2 });
   for (let p = 1; p <= N; p++) {
     doc.setPage(p);
-    doc.setDrawColor('#e3e8f0'); doc.setLineWidth(0.5); doc.line(M, pageH - 30, pageW - M, pageH - 30);
-    const fst = ST({ z: 7.5, c: PDFC.muted });
-    pen.text(APP.name + '   ·   Version ' + APP.version, M, pageH - 18, fst);
-    pen.text('Downloaded ' + longDate(now), pageW / 2, pageH - 18, fst, { align: 'center' });
-    pen.text('Page ' + p + ' of ' + N, pageW - M, pageH - 18, ST({ s: 'bold', z: 7.5, c: PDFC.ink2 }), { align: 'right' });
+    pen.text('Version ' + APP.version, M, pageH - 22, fst);
+    pen.text('Page ' + p + ' of ' + N, pageW - M, pageH - 22, ST({ s: 'bold', z: 8, c: PDFC.ink2 }), { align: 'right' });
   }
+  pen.text('Copyright © ' + now.getFullYear() + ' ' + APP.owner + '. All rights reserved.', M, pageH - 46, fst);
+  pen.text(APP.name + '™ by ' + APP.owner + '. SKYWORTH, 创维 and the SKYWORTH logo are trademarks of Skyworth Group.', M, pageH - 35, fst, { maxW: CW });
 
   /* bookmarks for the reader's side panel */
   try {
-    if (!compact) doc.outline.add(null, 'Cover and contents', { pageNumber: 1 });
+    if (!compact) doc.outline.add(null, 'Contents', { pageNumber: 1 });
     for (const g of groups) {
       if (!g.heads.length) continue;
       const node = doc.outline.add(null, latin1(g.M.label) || 'Main block', { pageNumber: modPage.get(g.module) || 1 });
