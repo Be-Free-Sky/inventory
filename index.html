@@ -6,14 +6,14 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#02457A">
 <title>Inventory · SKYWORTH</title>
-<meta name="description" content="Material handovers and modified RSNs, in headings and subheadings. Everything stays on this computer; download it as Excel or PDF at any time.">
+<meta name="description" content="Material handovers, RSN changes and any other lists, in main blocks you name yourself. Everything stays on this computer; download it as Excel or PDF at any time.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2397CADB' d='M32 2 60 17 32 32 4 17z'/%3E%3Cpath fill='%23018ABE' d='M4 17 32 32V62L4 47z'/%3E%3Cpath fill='%2302457A' d='M60 17 32 32V62L60 47z'/%3E%3Cpath fill='%23fff' d='M8 25.64L12 27.79V43.29L8 41.14zM15 29.39L21 32.61V48.11L15 44.89zM24 34.21L28 36.36V51.86L24 49.71z'/%3E%3C/svg%3E">
 <style>
 /* =====================================================================
-   Material & RSN Register · styles
+   Inventory · styles
    Light theme in the supplied five-blue palette:
    #001B48 navy · #02457A deep blue · #018ABE ocean · #97CADB sky · #D6E8EE ice.
-   Each module carries its own gradient from those blues; each heading
+   Each kind of main block has its own gradient from those blues; each heading
    carries its own accent (--a bar colour, --ad deep ink, --at tint,
    --ar ring: the accent strong enough for focus rings and icons).
    Green, amber and red stay for saved / check this / problem only.
@@ -40,7 +40,7 @@
   --traces:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' fill='none' stroke='%23018ABE' stroke-opacity='.2' stroke-width='1.6'%3E%3Cpath d='M0 34h58l26 26v52l22 22h114M220 34h-46l-24 24v28M0 176h40l24-24M96 220v-42l24-24M176 220v-34l-20-20'/%3E%3Cg fill='%23EEF5F8'%3E%3Ccircle cx='150' cy='90' r='4'/%3E%3Ccircle cx='68' cy='148' r='4'/%3E%3Ccircle cx='124' cy='150' r='4'/%3E%3Ccircle cx='152' cy='162' r='4'/%3E%3C/g%3E%3C/svg%3E");
   --traces-sky:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' fill='none' stroke='%2397CADB' stroke-opacity='.11' stroke-width='1.6'%3E%3Cpath d='M0 34h58l26 26v52l22 22h114M220 34h-46l-24 24v28M0 176h40l24-24M96 220v-42l24-24M176 220v-34l-20-20'/%3E%3Ccircle cx='150' cy='90' r='4'/%3E%3Ccircle cx='68' cy='148' r='4'/%3E%3Ccircle cx='124' cy='150' r='4'/%3E%3Ccircle cx='152' cy='162' r='4'/%3E%3C/svg%3E");
   --traces-white:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' fill='none' stroke='%23fff' stroke-opacity='.1' stroke-width='1.6'%3E%3Cpath d='M0 34h58l26 26v52l22 22h114M220 34h-46l-24 24v28M0 176h40l24-24M96 220v-42l24-24M176 220v-34l-20-20'/%3E%3Ccircle cx='150' cy='90' r='4'/%3E%3Ccircle cx='68' cy='148' r='4'/%3E%3Ccircle cx='124' cy='150' r='4'/%3E%3Ccircle cx='152' cy='162' r='4'/%3E%3C/svg%3E");
-  /* default module = Material List */
+  /* buttons and dialogs; RSN pairs take the lighter blue below */
   --m1:#02457A; --m2:#018ABE; --m3:#97CADB;
   --m-grad:linear-gradient(115deg,#001B48 0%,#02457A 55%,#018ABE 100%);
   --m-grad-text:linear-gradient(100deg,#001B48 0%,#02457A 45%,#018ABE 100%);
@@ -131,24 +131,47 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 .scrim{display:none}
 .rail{position:fixed;left:0;top:var(--bar-h);bottom:var(--foot-h);width:var(--rail-w);z-index:35;display:flex;flex-direction:column;gap:9px;padding:10px 10px 6px;color:#fff;background:var(--traces-sky) 0 0/220px 220px,linear-gradient(178deg,#001B48 0%,#01295A 48%,#02457A 100%);transition:width .22s var(--ease)}
 .rail :focus-visible{outline-color:var(--sky);outline-offset:2px}
-.rail .tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:13px;background:rgba(0,14,40,.5)}
-.rail .tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:40px;padding:0 4px;border:0;border-radius:10px;background:transparent;color:var(--ice);font:700 13.5px/1.1 var(--font-display);white-space:nowrap;transition:background .2s,color .2s}
-.rail .tab:hover{background:rgba(151,202,219,.14);color:#fff}
-.rail .tab .i{width:17px;height:17px}
-.rail .tab .count{display:none}
-.rail .tab[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
-.rail .tab[aria-selected="true"] .i{color:var(--ocean-ink)}
-.stats{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:0 6px}
+/* the main blocks: the open one in sky blue, the opened heading below it in white */
+.rail .rl-cap{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;margin:-2px 0 -5px;padding:0;font-size:13.5px;font-weight:750;color:#fff}
+.cap-btn,.cap-t{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 8px;border:0;border-radius:11px;background:transparent;color:inherit;font:750 14px/1.2 var(--font-display);text-align:left}
+.cap-btn .i{width:17px;height:17px;color:var(--sky)}
+.cap-w{white-space:nowrap}
+.cap-btn:hover{background:rgba(151,202,219,.14)}
+.cap-btn[aria-current]{background:rgba(151,202,219,.2)}
+.rl-cap-n{min-width:22px;padding:0 6px;border-radius:7px;background:rgba(151,202,219,.2);font:700 12px/20px var(--font);text-align:center;font-variant-numeric:tabular-nums}
+.rail .cap-fold{width:auto;min-width:40px;padding:0 5px;gap:3px;display:inline-flex;align-items:center;justify-content:center;color:var(--ice)}
+.rail .cap-fold:hover{background:rgba(151,202,219,.16);color:#fff}
+.cap-fold .i{transition:rotate .18s var(--ease)}
+.cap-fold[aria-expanded="true"] .i{rotate:180deg}
+.rail .btn-add{flex:none;height:40px;padding:0 12px 0 9px;border:1.5px solid rgba(151,202,219,.6);border-radius:11px;background:rgba(0,14,40,.3);color:#fff;font-size:13.5px;gap:5px}
+.rail .btn-add:hover{background:rgba(151,202,219,.2);border-color:var(--sky)}
+.rail .btn-add .i,.rail .btn-new .i{width:16px;height:16px;stroke-width:2.6}
+.bk-list{flex:0 1 auto;min-height:44px;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px 0 0;padding:2px 8px 2px 0;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:rgba(151,202,219,.4) transparent}
+.bk{flex:none;display:flex;align-items:center;border-radius:12px;transition:background .15s}
+.bk-btn{flex:1;min-width:0;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:40px;padding:3px 8px 3px 6px;border:0;border-radius:12px;background:transparent;color:#fff;text-align:left}
+.bk-btn:hover{background:rgba(151,202,219,.13)}
+.bk-em{display:grid;place-items:center;font-size:18px;line-height:1}
+.bk-t{font:700 14px/1.22 var(--font);overflow-wrap:anywhere}
+.bk-n{min-width:24px;padding:0 7px;height:22px;border-radius:7px;background:rgba(0,14,40,.45);color:#fff;font:700 12px/22px var(--font);text-align:center;font-variant-numeric:tabular-nums}
+.bk.on{background:linear-gradient(100deg,#97CADB,#D6E8EE);color:var(--navy);box-shadow:0 10px 22px -14px rgba(0,0,0,.8)}
+.bk.on .bk-btn{color:var(--navy);padding-right:4px}
+.bk.on .bk-btn:hover{background:transparent}
+.bk.on .bk-t{font-weight:800}
+.bk.on .bk-n{background:var(--navy)}
+.bk.on .icon-btn{color:var(--navy)}
+.bk.on .icon-btn:hover{background:rgba(0,27,72,.12)}
+.bk.on :focus-visible{outline-color:var(--navy);outline-offset:-3px}
+.rl-group{flex:none;margin:8px 2px 2px;padding-bottom:3px;border-bottom:1px solid rgba(151,202,219,.35);color:var(--sky);font:750 13px/1.3 var(--font);overflow-wrap:anywhere}
+.rl-group:first-child{margin-top:0}
+.stats{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:0 8px}
 .stat{white-space:nowrap;font-size:12.5px;line-height:1.5;color:var(--ice)}
 .stat .i{display:none}
 .stat .val{font:750 14.5px/1.4 var(--font-display);color:#fff;font-variant-numeric:tabular-nums}
 .stat .lbl{color:inherit}
 .stat.warn .val,.stat.warn .lbl{color:#FFD88A}
-.rail .btn-new{flex:none;height:40px;border:0;border-radius:12px;background:linear-gradient(100deg,#97CADB,#D6E8EE);color:var(--navy);font-weight:750;font-size:15px;box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
-.rail .btn-new:hover{filter:brightness(1.05)}
-.rl-cap{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 6px -5px;font-size:12.5px;font-weight:700;color:var(--ice)}
-.rl-cap-n{font-variant-numeric:tabular-nums}
-.rl-list{flex:1 1 auto;min-height:60px;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px 0 -4px;padding:2px 8px 6px 4px;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin;scrollbar-color:rgba(151,202,219,.4) transparent}
+.rail .btn-new{flex:none;height:40px;padding:0 12px 0 9px;gap:5px;border:0;border-radius:11px;background:#fff;color:var(--navy);font-weight:750;font-size:13.5px;box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
+.rail .btn-new:hover{background:var(--ice)}
+.rl-list{flex:1 1 0;min-height:96px;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px 0 -4px;padding:2px 8px 6px 4px;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin;scrollbar-color:rgba(151,202,219,.4) transparent}
 .rl-none{margin:8px 4px;color:var(--sky);font-size:13.5px}
 .rl-item{flex:none;border-radius:14px;transition:background .15s}
 .rl-head{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;min-height:46px;padding:4px 8px 4px 6px;border:0;border-radius:14px;background:transparent;color:#fff;text-align:left;transition:background .15s}
@@ -189,7 +212,11 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 .note-banner .nb-x{margin-left:auto}
 .headbar{display:none}
 .found{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px 10px 16px;border-radius:14px;background:#fff;border:1px solid var(--line-2);font-size:14.5px;color:var(--text-2)}
-.found .btn{margin-left:auto}
+.found>.btn{margin-left:auto}
+.found-named{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-weight:650}
+.found-block{display:flex;align-items:center;gap:9px;margin:20px 2px 9px;font:800 19px/1.25 var(--font-display);letter-spacing:-.01em;color:var(--navy);overflow-wrap:anywhere}
+.found+.found-block{margin-top:4px}
+.found-block small{font:700 13px/1.3 var(--font);letter-spacing:0;color:var(--ocean-ink)}
 .found>.i{color:var(--ocean-ink)}
 
 /* ---------- empty states ---------- */
@@ -198,9 +225,74 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 @keyframes float{50%{translate:0 -6px;rotate:-3deg}}
 .empty h2{margin:0;font:800 24px/1.2 var(--font-display);letter-spacing:-.02em}
 .empty p{margin:0 0 14px;max-width:64ch;color:var(--text-2)}
-.empty .steps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:2px 0 18px}
-.empty .step{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 13px 4px 6px;border-radius:999px;background:#fff;border:1px solid var(--line-2);font-size:13.5px;color:var(--text-2);font-weight:600}
-.empty .step b{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--m-soft);color:var(--m-ink);font-size:12px}
+.empty-cols{display:grid;justify-items:center;gap:9px;max-width:760px;margin:4px 0 20px;padding:14px 18px 16px;border-radius:18px;background:#fff;border:1px solid var(--line-2)}
+.empty-cols b{font-size:14px;color:var(--deep)}
+.colchips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.colchip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 11px 3px 9px;border-radius:9px;background:var(--m-soft);color:var(--navy);font-size:13.5px;font-weight:650;overflow-wrap:anywhere}
+.colchip .i{width:15px;height:15px;color:var(--ocean-ink)}
+
+/* ---------- the first page ---------- */
+.home{padding:4px 0 24px}
+.welcome{max-width:1320px;margin:0 auto;padding:clamp(18px,3.4vh,40px) clamp(16px,2.6vw,44px) clamp(18px,3vh,34px);border-radius:26px;border:1.5px solid var(--line-2);background:rgba(255,255,255,.88)}
+.wl-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);align-items:center;gap:20px clamp(24px,4vw,64px)}
+.welcome h1,.home h1{margin:0;font:800 clamp(26px,2.6vw,36px)/1.15 var(--font-display);letter-spacing:-.02em;color:var(--navy)}
+.welcome h1{font-size:clamp(28px,3.2vw,44px)}
+.wl-say p{margin:14px 0 0;max-width:56ch;font-size:16.5px;line-height:1.6;color:var(--text-2)}
+.wl-say .wl-lock{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--ok)}
+.welcome h2{margin:clamp(20px,4vh,38px) 0 12px;font:800 20px/1.25 var(--font-display);letter-spacing:-.01em}
+/* how the page is built, drawn as boxes inside boxes */
+.levels{color:#fff}
+.lv{display:grid;gap:1px;padding:12px 14px 14px;border-radius:18px}
+.lv>b{font:700 12.5px/1.3 var(--font);opacity:.92}
+.lv>span{font:800 16px/1.3 var(--font-display)}
+.lv .lv{margin-top:10px}
+.l1{background:var(--traces-white) right top/220px 220px,linear-gradient(120deg,#001B48,#02457A);box-shadow:0 26px 46px -28px #001B48}
+.l2{background:linear-gradient(120deg,#016E98,#01597F)}
+.l3{background:#fff;color:var(--navy)}
+.l3>b{color:var(--ocean-ink);opacity:1}
+.lv-rows{display:grid;gap:5px;margin-top:10px}
+.lv-rows i{height:12px;border-radius:4px;background:linear-gradient(90deg,var(--deep) 0 18%,transparent 18% 20%,var(--sky) 20% 62%,transparent 62% 64%,var(--ice) 64%)}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.start{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:104px;padding:14px 14px 14px 16px;border:2px solid color-mix(in srgb,var(--ocean) 42%,transparent);border-radius:18px;background:#fff;color:var(--navy);text-align:left;transition:border-color .15s,background .15s,transform .16s var(--ease)}
+.start:hover{border-color:var(--ocean);background:#F3FAFD}
+.start:active{transform:scale(.985)}
+.start-em{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--ice);font-size:27px;line-height:1}
+.start b{display:block;font:800 17px/1.25 var(--font-display)}
+.start small{display:block;margin-top:3px;font-size:13.5px;line-height:1.42;color:var(--text-2)}
+.start>.i{color:var(--ocean-ink)}
+@media (min-width:901px) and (max-width:1280px){.start{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px}.start>.i{display:none}.start-em{width:42px;height:42px;border-radius:12px;font-size:22px}}
+.wl-or{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:14.5px;font-weight:650;color:var(--text-2)}
+.wl-or span:first-child{margin-right:4px}
+
+/* ---------- all main blocks ---------- */
+.home-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:4px 2px 14px}
+.home-n{font-size:15px;font-weight:650;color:var(--num);font-variant-numeric:tabular-nums}
+.bcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;align-items:stretch}
+.bc{display:flex;flex-direction:column;min-width:0;border-radius:18px;background:#fff;border:1px solid color-mix(in srgb,var(--ti) 30%,transparent);box-shadow:0 18px 36px -28px var(--t1);overflow:clip}
+.bc-top{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 6px;color:#fff;background:var(--traces-white) right center/220px 220px,linear-gradient(98deg,var(--t1),var(--t2))}
+.bc-top :focus-visible{outline-color:#fff;outline-offset:-3px}
+.bc-open{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:58px;padding:5px 8px;border:0;border-radius:13px;background:transparent;color:inherit;text-align:left}
+.bc-open:hover{background:rgba(255,255,255,.12)}
+.bc-em{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.93);font-size:24px;line-height:1}
+.bc-name{display:block;font:800 18px/1.22 var(--font-display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.bc-t small{display:block;margin-top:2px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.bc-top .icon-btn{color:#fff;background:rgba(255,255,255,.17)}
+.bc-top .icon-btn:hover{background:rgba(255,255,255,.3);color:#fff}
+.bc-heads{display:grid;padding:7px 7px 2px}
+.bc-head{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:42px;padding:3px 9px 3px 7px;border:0;border-radius:11px;background:transparent;color:var(--navy);text-align:left;font-size:14.5px;font-weight:650;line-height:1.28}
+.bc-head+.bc-head{box-shadow:0 -1px 0 var(--line)}
+.bc-head:hover{background:var(--tt);box-shadow:none}
+.bc-head>span:first-child{font-size:18px;line-height:1;text-align:center}
+.bc-ht{overflow-wrap:anywhere}
+.bc-hn{min-width:26px;height:24px;padding:0 8px;border-radius:8px;background:var(--tt);color:var(--ti);font:750 12.5px/24px var(--font);text-align:center;font-variant-numeric:tabular-nums}
+.bc-more{justify-self:start;min-height:40px;padding:0 12px 0 42px;border:0;background:none;color:var(--ocean-ink);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bc-none{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 12px 8px 16px;font-weight:600;color:var(--text-2)}
+.bc-foot{margin-top:auto;padding:7px 16px 11px;font-size:13px;font-weight:600;color:var(--num)}
+.bc-new{display:grid;justify-items:center;align-content:center;gap:3px;min-height:170px;padding:16px;border:2px dashed color-mix(in srgb,var(--ocean) 60%,transparent);border-radius:18px;background:rgba(255,255,255,.72);color:var(--navy);transition:background .15s,border-color .15s}
+.bc-new:hover{background:#fff;border-color:var(--ocean)}
+.bc-plus{display:grid;place-items:center;width:44px;height:44px;margin-bottom:5px;border-radius:13px;background:linear-gradient(120deg,#02457A,#018ABE);color:#fff}
+.bc-new b{font:800 16.5px/1.25 var(--font-display)}
+.bc-new small{font-size:13.5px;color:var(--text-2)}
 
 /* ---------- the opened heading ---------- */
 .head+.head{margin-top:22px}
@@ -233,6 +325,10 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 .hb-meta .n-subs,.hb-meta .upd,.head-note.none:not(.asked):not(:focus){display:none}
 @container band (min-width:1240px){.hb-meta .upd{display:inline}.head-note.none:not(.asked):not(:focus){display:block}}
 @container band (min-width:1500px){.hb-meta .n-subs{display:inline-flex}}
+/* which main block a heading is in: said on the heading itself where the list is out of sight */
+.hb-in{display:none;align-items:center;min-height:26px;padding:2px 10px;border-radius:8px;background:rgba(0,14,40,.3);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+body[data-rail="mini"] .hb-in{display:inline-flex}
+@container band (max-width:1499px){body[data-rail="mini"] .hb-in+.hb-meta .upd{display:none}}
 .hb-meta{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
 .hb-meta .pill{background:rgba(255,255,255,.92);color:var(--ad)}
 .hb-meta .pill.warn{background:var(--warn-bg);color:var(--warn)}
@@ -451,6 +547,8 @@ dialog::backdrop{background:rgba(0,27,72,.44);backdrop-filter:blur(5px)}
 .typecard b{display:block;font-size:14px}
 .typecard small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px}
 .typecard[aria-checked="true"]{border-color:var(--m2);background:var(--m-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--m2) 14%,transparent)}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kind-em{font-size:22px;line-height:1.1}
 .choice{display:grid;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:has(input:checked){border-color:var(--m2);background:var(--m-soft)}
@@ -458,6 +556,7 @@ dialog::backdrop{background:rgba(0,27,72,.44);backdrop-filter:blur(5px)}
 .opt b{display:block;font-size:14.5px}
 .opt small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
 .optrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.optrow.tight .opt{padding:9px 12px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px}
 .kv dt{color:var(--muted);font-weight:650}
 .kv dd{margin:0;font-weight:650}
@@ -467,6 +566,14 @@ dialog::backdrop{background:rgba(0,27,72,.44);backdrop-filter:blur(5px)}
 .btn-upload .i{color:var(--m2)}
 .empty-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .imp-cards{display:grid;gap:12px}
+.imp-news{display:grid;gap:9px;padding:13px 16px 15px;border-radius:18px;background:var(--ice)}
+.imp-news[hidden]{display:none}
+.imp-news .flabel{font-size:14.5px;color:var(--navy)}
+.imp-newblock{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(150px,210px);gap:6px 9px;align-items:center}
+.imp-newblock .emo-pick{width:44px;height:44px;border-radius:12px;font-size:22px;background:#fff}
+.imp-newblock .inp{font-weight:700}
+.imp-newblock .hint-t,.imp-newblock .err{grid-column:2/-1}
+.imp-newblock .hint-t:empty{display:none}
 .imp-card{display:grid;gap:12px;padding:14px 16px 16px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--m2) 40%,transparent);background:#fff;transition:background .2s,border-color .2s}
 .imp-card.off{border-color:var(--line-2);background:#F4F9FB}
 .imp-card.off .imp-body,.imp-card.off .imp-goes,.imp-card.off .imp-emo,.imp-card.off .imp-count{opacity:.5}
@@ -531,7 +638,7 @@ dialog::backdrop{background:rgba(0,27,72,.44);backdrop-filter:blur(5px)}
 .imp-choice{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line-2);background:#fff;font-size:13.5px;font-weight:650;cursor:pointer}
 .imp-choice:has(input:checked){border-color:var(--m2);background:var(--m-soft)}
 .imp-choice input{margin:0;width:16px;height:16px;accent-color:var(--m2)}
-@media (max-width:640px){.imp-row{grid-template-columns:1fr}.imp-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px}.imp-top .imp-emo{display:none}.imp-where{white-space:normal;overflow-wrap:anywhere}.imp-top .imp-count{grid-column:2/4;grid-row:2;justify-content:flex-start}.dlg-foot .btn-primary{height:auto;min-height:44px;padding-block:8px;white-space:normal;text-align:left}.imp-name.with-combo{grid-template-columns:1fr}.imp-card{padding:12px}.imp-tbl{padding:10px 12px}.imp-tt{flex-wrap:wrap;align-items:flex-start}.imp-tt .imp-tick{margin:30px 0 0}.imp-tt .imp-count{flex-basis:100%;justify-content:flex-start;margin:0;padding-left:34px}.imp-tbls.many .imp-tb{padding-left:0}.imp-cols:has(.imp-map){grid-template-columns:1fr}}
+@media (max-width:640px){.imp-newblock{grid-template-columns:44px minmax(0,1fr)}.imp-newblock .sel{grid-column:2}.imp-row{grid-template-columns:1fr}.imp-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px}.imp-top .imp-emo{display:none}.imp-where{white-space:normal;overflow-wrap:anywhere}.imp-top .imp-count{grid-column:2/4;grid-row:2;justify-content:flex-start}.dlg-foot .btn-primary{height:auto;min-height:44px;padding-block:8px;white-space:normal;text-align:left}.imp-name.with-combo{grid-template-columns:1fr}.imp-card{padding:12px}.imp-tbl{padding:10px 12px}.imp-tt{flex-wrap:wrap;align-items:flex-start}.imp-tt .imp-tick{margin:30px 0 0}.imp-tt .imp-count{flex-basis:100%;justify-content:flex-start;margin:0;padding-left:34px}.imp-tbls.many .imp-tb{padding-left:0}.imp-cols:has(.imp-map){grid-template-columns:1fr}}
 .shortcuts{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;font-size:14px}
 .shortcuts dt{display:flex;gap:4px;flex-wrap:wrap}
 .shortcuts dd{margin:0;color:var(--text-2)}
@@ -631,7 +738,7 @@ dialog.lb::backdrop{background:#00122F}
 .sf-ver{flex:none;white-space:nowrap}
 
 /* ---------- responsive ---------- */
-@media (max-width:1400px){body{--rail-w:236px}.rail .tab{gap:4px;font-size:13px}.save-rest{display:none}}
+@media (max-width:1400px){body{--rail-w:244px}.save-rest{display:none}.cap-btn,.cap-t{padding:0 6px}.cap-btn .i{display:none}.rail .btn-add,.rail .btn-new{padding:0 10px 0 7px}}
 @media (max-width:700px){.brand-rule,.brand-name{display:none}}
 @media (max-width:1240px){.sec-foot .hint{display:none}.rail-open span{display:none}.btn.rail-open{padding:0 11px}}
 @media (max-width:1240px){.bar-acts .btn .w{display:none}} /* "Excel" and "PDF": room for the search box beside the name */
@@ -651,6 +758,11 @@ dialog.lb::backdrop{background:#00122F}
   body[data-drawer="open"] .scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,18,47,.6)}
   body[data-drawer="open"]{overflow:hidden}
   .rail-toggle{display:none}
+  .hb-in{display:inline-flex}
+  .wl-top,.starts,.kinds{grid-template-columns:minmax(0,1fr)}
+  .start{min-height:76px}
+  .welcome h2{margin-top:18px}
+  .levels{max-width:440px}
   .hb-list{display:inline-grid;background:rgba(255,255,255,.17);color:#fff}
   .hb-list:hover{background:rgba(255,255,255,.3);color:#fff}
   .headbar:has(~.head .hb-list){display:none}
@@ -661,6 +773,11 @@ dialog.lb::backdrop{background:#00122F}
   .hbar-t b{font:700 16px/1.25 var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hbar-n{min-width:26px;height:24px;padding:0 8px;border-radius:8px;background:rgba(151,202,219,.24);font:700 12.5px/24px var(--font);text-align:center}
   .toasts{left:6px;right:6px;width:auto;top:4px;bottom:auto} /* over the top bar, so the heading and its buttons stay free */
+  body[data-drawer="open"] .toasts{top:auto;bottom:8px} /* the main blocks are at the top there */
+  body[data-page="first"] .headbar{display:none}
+  .wl-top{display:contents}
+  .welcome{display:flex;flex-direction:column}
+  .levels{order:9;margin-top:22px;width:100%}
   .toast{padding:7px 4px 7px 10px;font-size:13px;line-height:1.3;border-radius:12px}
   .toast.ok:not(:has(.tact,.progress)) .tsub,.toast .tip,.toast .full{display:none}
   .toast .brief{display:inline}
@@ -700,7 +817,7 @@ dialog.lb::backdrop{background:#00122F}
 @media (max-width:560px){.sky-logo{width:112px;height:11px}.appbar .search input{padding-left:36px}
   :root{--foot-h:52px}.site-foot{font-size:10.5px}}
 /* a phone on its side: every row of height counts */
-@media (max-height:480px){:root{--foot-h:36px;--bar-h:48px}.rail{overflow-y:auto}.rl-list{flex:none;overflow:visible}.lb-bot{gap:8px;padding:8px 14px 10px}.lb-top{padding:6px 14px}.lb-strip{display:none}}
+@media (max-height:480px){:root{--foot-h:36px;--bar-h:48px}.rail{overflow-y:auto}.rl-list,.bk-list{flex:none;overflow:visible}.lb-bot{gap:8px;padding:8px 14px 10px}.lb-top{padding:6px 14px}.lb-strip{display:none}}
 @media (hover:none){.sec .row-btn{opacity:1}.sec .date-clear{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.appbar,.rail,.site-foot,.toasts,.hb-tools,.sec-tools,.sec-foot,.add-sub{display:none!important}main{margin:0}body{padding:0;background:#fff}body::before{display:none}.gwrap{overflow:visible}}
@@ -712,9 +829,9 @@ dialog.lb::backdrop{background:#00122F}
   =====================================================================
   INVENTORY · single offline page (HTML + CSS + JS)
   ---------------------------------------------------------------------
-  - Two lists: Material List and RSN Remap (Original RSN -> Modified
-    RSN). Each holds main headings; a main heading holds any number of
-    subheadings; a subheading is a table with its own columns.
+  - The person makes main blocks (a handover list, RSN pairs, or columns
+    of their own). A main block holds headings; a heading holds any
+    number of subheadings; a subheading is a table with its own columns.
   - Storage: this browser's IndexedDB on this computer (photos as
     files). Every change is saved within half a second; a copy of
     unsaved edits is also written to localStorage when the page is
@@ -792,15 +909,15 @@ dialog.lb::backdrop{background:#00122F}
 <a class="skip" href="#view">Skip to the tables</a>
 
 <header class="appbar">
-  <button class="btn rail-open" type="button" data-act="drawer" aria-haspopup="dialog" aria-controls="rail" aria-label="Headings: show the list" title="Show the list of headings"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>Headings</span></button>
-  <a class="brand" href="#" data-act="home" aria-label="Inventory, SKYWORTH">
+  <button class="btn rail-open" type="button" data-act="drawer" aria-haspopup="dialog" aria-controls="rail" aria-label="Show the list of main blocks and headings" title="Show the main blocks and headings"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>List</span></button>
+  <a class="brand" href="#" data-act="home" aria-label="Inventory, SKYWORTH: all main blocks" title="All main blocks">
     <svg class="sky-logo" viewBox="0 0 1800 162" role="img" aria-label="SKYWORTH"><use href="#i-skyworth"/></svg>
     <span class="brand-rule" aria-hidden="true"></span>
     <span class="brand-name grad-text">Inventory</span>
   </a>
   <div class="search" id="searchbox">
     <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-    <input id="q" type="search" placeholder="Search names, RSNs, notes, dates…" aria-label="Search the open list" autocomplete="off" spellcheck="false">
+    <input id="q" type="search" placeholder="Search names, RSNs, notes, dates…" aria-label="Search all main blocks" autocomplete="off" spellcheck="false">
     <kbd aria-hidden="true">/</kbd>
     <button class="clear-q" type="button" data-act="clear-search" aria-label="Clear the search"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
@@ -815,7 +932,7 @@ dialog.lb::backdrop{background:#00122F}
   <button class="icon-btn" type="button" data-act="app-menu" aria-haspopup="menu" aria-label="More: downloads, backup, restore, help"><svg class="i" aria-hidden="true"><use href="#i-dots-v"/></svg></button>
 </header>
 
-<aside class="rail" id="rail" aria-label="Lists and headings"></aside>
+<aside class="rail" id="rail" aria-label="Main blocks and headings"></aside>
 <div class="scrim" data-act="close-drawer" aria-hidden="true"></div>
 <main>
   <div id="view" tabindex="-1"></div>
@@ -827,7 +944,7 @@ dialog.lb::backdrop{background:#00122F}
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
     <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>2.2.0</b></div>
+  <div class="sf-ver">Version <b>3.0.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -843,7 +960,7 @@ dialog.lb::backdrop{background:#00122F}
    =================================================================== */
 const APP = {
   name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
-  version: '2.2.0',
+  version: '3.0.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
@@ -851,20 +968,24 @@ const LS = { ui: 'mrr-ui', journal: 'mrr-journal', recent: 'mrr-emoji-recent' };
 const TAB_ID = Math.random().toString(36).slice(2);
 const SVGNS = 'http://www.w3.org/2000/svg';
 
-const MODULES = {
-  material: {
-    key: 'material', label: 'Material List', eyebrow: 'Material List',
-    one: 'entry', many: 'entries', kindOne: 'heading', kindMany: 'headings',
-    emoji: '📦', icon: 'i-package', newLabel: 'New heading',
-    sub: 'What was handed over, to whom, by whom and when.',
-  },
-  rsn: {
-    key: 'rsn', label: 'RSN Remap', eyebrow: 'RSN Remap · Modified RSN',
-    one: 'RSN pair', many: 'RSN pairs', kindOne: 'heading', kindMany: 'headings',
-    emoji: '💾', icon: 'i-remap', newLabel: 'New heading',
-    sub: 'Original RSN and Modified RSN side by side. Changed characters light up.',
-  },
+/* What a main block holds, picked when it is created: the words for its
+   entries, whether its headings go by a DDR and eMMC, and the columns a new
+   heading starts with (COMMON_COLUMNS). */
+const KINDS = {
+  material: { name: 'Handover list', one: 'entry', many: 'entries', emoji: '📦', icon: 'i-package', about: 'What was handed over, to whom, by whom and when.', holds: 'Quantity, Handover To and By, date, details, photos and a comment.' },
+  rsn: { name: 'RSN pairs', one: 'RSN pair', many: 'RSN pairs', emoji: '💾', icon: 'i-memory', rsn: true, about: 'Original RSN and Modified RSN side by side.', holds: 'Original RSN beside Modified RSN, with a DDR and eMMC for each heading.' },
+  own: { name: 'My own columns', one: 'entry', many: 'entries', emoji: '🗂️', icon: 'i-table', about: '', holds: 'Anything else: start with Serial No and Item and add what you need.' },
 };
+const KIND_ORDER = ['material', 'rsn', 'own'];
+/* the two lists every page had up to 2.2.0; their headings carry these ids */
+const OLD_LISTS = { material: 'Material List', rsn: 'RSN Remap' };
+const BLOCK_NAME_MAX = 60; // a printed Excel sheet names its main block at the foot, where only 255 characters fit
+/* Main blocks take these in turn, by their place in the list. */
+const BLOCK_TONES = [
+  { ink: '#02457a', tint: '#d6e8ee', band: ['#001b48', '#02457a'], tab: '#02457a' },
+  { ink: '#016e98', tint: '#dceef5', band: ['#02457a', '#016e98'], tab: '#018abe' },
+  { ink: '#001b48', tint: '#e1e6ef', band: ['#001b48', '#016e98'], tab: '#001b48' },
+];
 
 /* Accent colours for headings, all from the supplied palette (#001B48
    #02457A #018ABE #97CADB #D6E8EE). vivid paints bars and glows; deep is
@@ -897,7 +1018,7 @@ const TYPES = {
 };
 const TYPE_ORDER = ['text', 'longtext', 'number', 'date', 'photo', 'code', 'serial'];
 
-/* The common columns the user listed. "on" = ticked when the dialog opens. */
+/* The columns a new main block offers. "on" = ticked when the dialog opens. */
 const COMMON_COLUMNS = {
   material: [
     { name: 'Serial No', type: 'serial', on: true },
@@ -916,6 +1037,14 @@ const COMMON_COLUMNS = {
     { name: 'Changed On', type: 'date', on: false },
     { name: 'Changed By', type: 'text', on: false },
     { name: 'Remarks', type: 'longtext', on: false },
+  ],
+  own: [
+    { name: 'Serial No', type: 'serial', on: true },
+    { name: 'Item', type: 'text', on: true },
+    { name: 'Quantity', type: 'number', role: 'qty', on: false },
+    { name: 'Date', type: 'date', on: false },
+    { name: 'Photo', type: 'photo', on: false },
+    { name: 'Comment', type: 'longtext', on: false },
   ],
 };
 
@@ -1057,19 +1186,47 @@ const EMOJI = EMOJI_CATS.map(([name, icon, list]) => ({
 /* ===================================================================
    02 · state and storage (IndexedDB on this computer, nothing online)
    =================================================================== */
-/* A main heading holds any number of subheadings, and each subheading is a
-   table of its own:
-     heading    { id, module, title, ddr, emmc, emoji, accent, note, subs, created, updated }
+/* The person makes main blocks; a main block holds headings, a heading any
+   number of subheadings, and each subheading is a table of its own:
+     main block { id, title, emoji, kind, columns, created, updated }, in
+                S.meta.blocks in their order; columns are what a new heading
+                starts with (null: the usual ones of its kind)
+     heading    { id, module, title, ddr, emmc, emoji, accent, note, subs, created, updated };
+                module is the id of its main block
      subheading { id, title, emoji, columns, rows }, and .head points back to
                 its heading (not enumerable, so it is never saved or copied)
    In the code below "sec" is always one table, that is, a subheading. */
 const S = { meta: freshMeta(), sections: new Map() }; // sections: the headings, by id
-const UI = { module: 'material', open: { material: '', rsn: '' }, rail: 'full', q: '', collapsed: new Set(), limit: new Map(), storageOk: true, multiTab: false, dismissed: new Set(),
+const UI = { module: '', open: {}, rail: 'full', blocksOpen: null, // module: the main block that is open, '' for the page with all of them
+  q: '', collapsed: new Set(), limit: new Map(), storageOk: true, multiTab: false, dismissed: new Set(),
   shown: new Set() }; // rows added during a search stay in view until the search changes
-function freshMeta() { const now = Date.now(); return { v: 1, order: { material: [], rsn: [] }, accentCursor: 0, created: now, updated: now }; }
-const sectionsOf = (m) => S.meta.order[m].map(id => S.sections.get(id)).filter(Boolean);
+function freshMeta() { const now = Date.now(); return { v: 1, blocks: [], order: {}, accentCursor: 0, created: now, updated: now }; }
+const sectionsOf = (m) => (S.meta.order[m] || []).map(id => S.sections.get(id)).filter(Boolean);
+const allHeads = () => S.meta.blocks.flatMap(b => sectionsOf(b.id));
 const headOf = (x) => x.head || x;
-const M_OF = (x) => MODULES[headOf(x).module];
+/* ---------- main blocks ---------- */
+const blockOf = (id) => S.meta.blocks.find(b => b.id === id) || null;
+/* What the page needs to know of a main block: its name, its words, its kind. */
+function infoOf(b) {
+  const k = KINDS[b && b.kind] || KINDS.own;
+  return { key: b ? b.id : '', label: String(b && b.title || '').trim() || 'Untitled main block', emoji: b && b.emoji || k.emoji, one: k.one, many: k.many, icon: k.icon, rsn: !!k.rsn, about: k.about, kind: b && KINDS[b.kind] ? b.kind : 'own' };
+}
+const blockInfo = (id) => infoOf(blockOf(id));
+const M_OF = (x) => blockInfo(headOf(x).module);
+const blockTone = (id) => BLOCK_TONES[Math.max(0, S.meta.blocks.findIndex(b => b.id === id)) % BLOCK_TONES.length];
+/* the main block of that very name, in capitals or not */
+const blockTitled = (t) => { const k = String(t || '').trim().toLowerCase(); return k && S.meta.blocks.find(b => infoOf(b).label.toLowerCase() === k) || null; };
+const blockLabel = (b) => 'the main block ' + quote(infoOf(b).label);
+const blockColumns = (id) => { const b = blockOf(id), i = infoOf(b); return clone(b && Array.isArray(b.columns) && b.columns.length ? b.columns : COMMON_COLUMNS[i.kind]); };
+function makeBlock({ id, title = '', emoji = '', kind = 'own', columns = null, created, updated }) {
+  const now = Date.now();
+  return { id: id || uid('k'), title: String(title || ''), emoji: String(emoji || ''), kind: KINDS[kind] ? kind : 'own', columns: Array.isArray(columns) && columns.length ? columns.map(c => ({ ...c, name: String(c.name ?? ''), type: TYPES[c.type] ? c.type : 'text', on: c.on !== false })) : null, created: created || now, updated: updated || now };
+}
+/* The kind a set of columns speaks for: RSN pairs, a handover list, or anything else. */
+function kindByColumns(cols) {
+  if (['orig', 'mod'].every(r => cols.some(c => c.role === r))) return 'rsn';
+  return cols.filter(c => /^handover/i.test((c.name || '').trim())).length > 1 ? 'material' : 'own';
+}
 const subsOf = (m) => sectionsOf(m).flatMap(s => s.subs);
 function tableOf(id) { for (const s of S.sections.values()) for (const b of s.subs) if (b.id === id) return b; return null; }
 
@@ -1119,6 +1276,7 @@ function normalizeSub(b, head) {
 function normalizeSection(s) {
   if (!Array.isArray(s.subs)) s.subs = Array.isArray(s.columns) && s.columns.length ? [{ id: s.id + 't', title: '', emoji: '', columns: s.columns, rows: s.rows }] : [];
   delete s.columns; delete s.rows;
+  s.module = typeof s.module === 'string' && s.module ? s.module : 'material';
   s.subs = s.subs.filter(b => b && typeof b === 'object');
   for (const b of s.subs) normalizeSub(b, s);
   s.title = s.title || ''; s.ddr = s.ddr || ''; s.emmc = s.emmc || ''; s.note = s.note || '';
@@ -1126,10 +1284,29 @@ function normalizeSection(s) {
   s.updated = s.updated || Date.now(); s.created = s.created || s.updated;
   return s;
 }
+function blocksFor(blocks, secs) {
+  const out = (Array.isArray(blocks) ? blocks : []).filter((b, i, a) => b && b.id && a.findIndex(x => x && x.id === b.id) === i).map(b => makeBlock(b));
+  const used = new Set(secs.map(s => s.module));
+  for (const m of [...Object.keys(OLD_LISTS).filter(k => used.has(k)), ...used]) {
+    if (out.some(b => b.id === m)) continue;
+    const cols = secs.filter(s => s.module === m).flatMap(s => s.subs.flatMap(b => b.columns));
+    out.push(makeBlock({ id: m, title: OLD_LISTS[m] || 'Main block', kind: OLD_LISTS[m] ? m : kindByColumns(cols) }));
+  }
+  return out;
+}
+/* Every heading has its main block and its place in it. Data from before
+   3.0.0 has no main blocks: each of its two lists that holds a heading
+   becomes one, under its name. The same way no heading is ever lost when its
+   main block is missing. Returns whether a main block had to be made. */
 function reconcileOrder() {
-  const o = S.meta.order || (S.meta.order = { material: [], rsn: [] });
-  for (const m of ['material', 'rsn']) o[m] = (o[m] || []).filter((id, i, a) => S.sections.has(id) && a.indexOf(id) === i && S.sections.get(id).module === m);
+  const meta = S.meta, n = Array.isArray(meta.blocks) ? meta.blocks.length : -1;
+  meta.blocks = blocksFor(meta.blocks, [...S.sections.values()]);
+  const o = meta.order || (meta.order = {});
+  for (const k of Object.keys(o)) if (!blockOf(k)) delete o[k];
+  for (const { id: m } of meta.blocks) o[m] = (o[m] || []).filter((id, i, a) => S.sections.has(id) && a.indexOf(id) === i && S.sections.get(id).module === m);
   for (const s of S.sections.values()) if (!o[s.module].includes(s.id)) o[s.module].push(s.id);
+  if (UI.module && !blockOf(UI.module)) UI.module = meta.blocks.length === 1 ? meta.blocks[0].id : '';
+  return meta.blocks.length !== n;
 }
 
 /* ---------- IndexedDB ---------- */
@@ -1302,7 +1479,9 @@ const Sync = {
       const got = new Set(fresh.map(s => s.id));
       for (const s of fresh) S.sections.set(s.id, normalizeSection(s));
       for (const id of ids) if (!got.has(id)) S.sections.delete(id);
-      if (metaWanted) { const m = await Store.getMeta(); if (m) S.meta = m; }
+      const m = metaWanted || fresh.some(s => !blockOf(s.module)) ? await Store.getMeta() : null;
+      if (m && metaWanted) S.meta = Object.assign(freshMeta(), m);
+      else if (m) for (const b of m.blocks || []) if (!blockOf(b.id) && fresh.some(s => s.module === b.id)) S.meta.blocks.push(b); // this tab has changes of its own: add only what the headings need
       reconcileOrder();
       renderAll({ keepScroll: true });
       scanDups();
@@ -1678,8 +1857,9 @@ async function openLightbox(sec, row, col, index) {
 }
 
 /* ===================================================================
-   04 · rendering: the headings on the left, the opened heading on the
-        right with its subheadings, each a table of its own
+   04 · rendering: the main blocks and their headings on the left, the
+        opened heading on the right with its subheadings, each a table
+        of its own
    =================================================================== */
 const ROW_BATCH = 150;
 const DUPS = new Map();          // "sec|row|col" -> [{sec,row,col,i}] other places with the same code
@@ -1711,11 +1891,11 @@ const moduleStats = (m) => ({ headings: sectionsOf(m).length, subs: subsOf(m).le
 
 /* ---------- top level ---------- */
 function renderAll(opts = {}) {
-  document.body.dataset.module = UI.module;
+  document.body.dataset.module = blockInfo(UI.module).rsn ? 'rsn' : 'material'; // which of the two blues the buttons take
   document.body.dataset.rail = UI.rail;
   renderView(opts);
 }
-/* The heading open in the list on show: the one chosen last, else the first. */
+/* The heading open in the main block on show: the one chosen last, else the first. */
 function openedHead(m = UI.module) {
   const list = sectionsOf(m);
   return list.find(s => s.id === UI.open[m]) || list[0] || null;
@@ -1729,30 +1909,39 @@ function renderBanners() {
 function renderView(opts = {}) {
   const v = $('#view');
   const y = window.scrollY;
-  const heads = sectionsOf(UI.module);
-  const M = MODULES[UI.module];
   const frag = document.createDocumentFragment();
+  const page = !S.meta.blocks.length ? 'first' : UI.q ? 'search' : !blockOf(UI.module) ? 'home' : openedHead() ? 'heading' : 'empty';
+  document.body.dataset.page = page;
   frag.append(buildHeadBar(), h('div', { id: 'banners' }));
-  if (!heads.length) frag.append(buildEmpty());
-  else if (UI.q) {
-    const view = applySearch(heads);
-    if (!view.length) frag.append(h('div', { class: 'empty' }, h('div', { class: 'art', text: '🔎' }), h('h2', { text: 'Nothing in ' + M.label + ' matches ' + quote(UI.q) }), h('p', { text: 'The search looks through every heading, subheading, cell, note, date and photo name in this list. Check the spelling, or clear the search to see everything again.' }), h('button', { class: 'btn btn-primary', type: 'button', 'data-act': 'clear-search' }, ico('i-x'), h('span', { text: 'Clear the search' }))));
-    else {
-      frag.append(h('div', { class: 'found', role: 'status' }, ico('i-search'), h('span', {}, 'Showing what matches ', h('b', { text: quote(UI.q) }), ' in ' + plural(view.length, 'heading', 'headings') + ' of ' + M.label), h('button', { class: 'btn btn-sm', type: 'button', 'data-act': 'clear-search' }, ico('i-x'), h('span', { text: 'Clear the search' }))));
-      for (const it of view) frag.append(buildHead(it.head, it.subs));
-    }
-  } else {
-    const head = openedHead();
-    UI.open[UI.module] = head.id;
-    frag.append(buildHead(head));
-  }
+  if (page === 'first') frag.append(buildWelcome());
+  else if (page === 'home') frag.append(buildHome());
+  else if (page === 'empty') frag.append(buildEmpty());
+  else if (page === 'search') frag.append(...buildFound());
+  else { const head = openedHead(); UI.open[UI.module] = head.id; frag.append(buildHead(head)); }
   v.replaceChildren(frag);
   renderBanners();
   renderRail();
   hydrate(v);
   if (opts.keepScroll) window.scrollTo(0, y);
 }
-/* What the search leaves on show: [{ head, subs: [{ sec, rows }] }]. A match
+/* The search looks in every main block, the open one first. */
+const blocksToSearch = () => { const on = blockOf(UI.module); return on ? [on, ...S.meta.blocks.filter(b => b !== on)] : S.meta.blocks; };
+const searchBlocks = () => blocksToSearch().map(block => ({ block, view: applySearch(sectionsOf(block.id)) })).filter(x => x.view.length);
+function buildFound() {
+  const found = searchBlocks(), q = UI.q.trim().toLowerCase(), named = S.meta.blocks.filter(b => infoOf(b).label.toLowerCase().includes(q));
+  const clear = (cls) => h('button', { class: 'btn ' + cls, type: 'button', 'data-act': 'clear-search' }, ico('i-x'), h('span', { text: 'Clear the search' }));
+  if (!found.length && !named.length) return [h('div', { class: 'empty' }, h('div', { class: 'art', text: '🔎' }), h('h2', { text: 'Nothing matches ' + quote(UI.q) }), h('p', { text: 'The search looks through every main block, heading, subheading, cell, note, date and photo name. Check the spelling, or clear the search to see everything again.' }), clear('btn-primary'))];
+  const n = found.reduce((t, x) => t + x.view.length, 0), many = S.meta.blocks.length > 1;
+  return [
+    h('div', { class: 'found', role: 'status' }, ico('i-search'), n ? h('span', {}, 'Showing what matches ', h('b', { text: quote(UI.q) }), ' in ' + plural(n, 'heading', 'headings') + (found.length > 1 ? ' of ' + found.length + ' main blocks' : many ? ' of ' + quote(infoOf(found[0].block).label) : '')) : h('span', {}, 'No heading matches ', h('b', { text: quote(UI.q) })),
+      named.length ? h('span', { class: 'found-named' }, named.length === 1 ? 'Main block with that name:' : 'Main blocks with that name:', named.map(b => h('button', { class: 'btn btn-sm btn-tint', type: 'button', 'data-act': 'tab', 'data-m': b.id }, h('span', { text: infoOf(b).emoji + ' ' + infoOf(b).label })))) : null,
+      clear('btn-sm')),
+    ...found.flatMap(({ block, view }) => [
+      many ? h('h2', { class: 'found-block' }, h('span', { 'aria-hidden': 'true', text: infoOf(block).emoji }), h('span', { text: infoOf(block).label }), h('small', { text: plural(view.length, 'heading', 'headings') })) : null,
+      ...view.map(it => buildHead(it.head, it.subs))]).filter(Boolean),
+  ];
+}
+/* What the search leaves on show of a main block: [{ head, subs: [{ sec, rows }] }]. A match
    in a heading's own name shows all of it, one in a subheading's name all of
    that table; anything else shows the rows that hold it. */
 function searchSub(sec, q) {
@@ -1780,19 +1969,32 @@ function cellSearchText(col, v, idx) {
   return String(v ?? '');
 }
 
-/* ---------- the left side: both lists, totals, headings ---------- */
-function buildTabs() {
-  const make = (m) => {
-    const M = MODULES[m]; const n = sectionsOf(m).length;
-    return h('button', { class: 'tab', type: 'button', role: 'tab', 'data-act': 'tab', 'data-m': m, 'aria-selected': String(UI.module === m), id: 'tab-' + m, title: M.label + (m === 'rsn' ? ' (Modified RSN)' : '') + ': ' + plural(n, M.kindOne, M.kindMany) },
-      ico(M.icon), h('span', { class: 'tab-t', text: M.label }), h('span', { class: 'count', text: fmtNum(n) }));
+/* ---------- the left side: main blocks, totals, headings ---------- */
+const FOLD_FROM = 6; // that many main blocks fold to the open one, so its headings keep their room
+const blocksFolded = () => S.meta.blocks.length >= FOLD_FROM && !UI.blocksOpen && !!blockOf(UI.module);
+const blockMenuBtn = (b) => h('button', { class: 'icon-btn', type: 'button', 'data-act': 'block-menu', 'data-id': b.id, 'aria-haspopup': 'menu', 'aria-label': 'More for the main block ' + quote(infoOf(b).label), title: 'Name, columns, order, downloads, upload, delete' }, ico('i-dots'));
+function buildBlocks() {
+  const all = S.meta.blocks, folded = blocksFolded(), home = !blockOf(UI.module) && !UI.q, foldable = all.length >= FOLD_FROM && !home;
+  const count = h('span', { class: 'rl-cap-n', text: fmtNum(all.length) });
+  const row = (b) => {
+    const M = infoOf(b), on = b.id === UI.module, n = sectionsOf(b.id).length;
+    return h('div', { class: 'bk' + (on ? ' on' : '') },
+      h('button', { class: 'bk-btn', type: 'button', 'data-act': 'tab', 'data-m': b.id, 'aria-current': on ? 'true' : null, title: M.label + ' · ' + plural(n, 'heading', 'headings') },
+        h('span', { class: 'bk-em', 'aria-hidden': 'true', text: M.emoji }), h('span', { class: 'bk-t', text: M.label }), h('span', { class: 'bk-n', text: fmtNum(n) })),
+      on ? blockMenuBtn(b) : null);
   };
-  return h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Lists' }, make('material'), make('rsn'));
+  return [
+    h('div', { class: 'rl-cap' },
+      h('button', { class: 'cap-btn', type: 'button', 'data-act': 'home', 'aria-current': home ? 'page' : null, title: 'See all main blocks' }, ico('i-layers'), h('span', { class: 'cap-w', text: 'Main blocks' }), foldable ? null : count),
+      foldable ? h('button', { class: 'icon-btn cap-fold', type: 'button', 'data-act': 'fold-blocks', 'aria-expanded': String(!folded), 'aria-controls': 'rail-blocks', 'aria-label': folded ? 'Show all ' + all.length + ' main blocks' : 'Show only the open main block', title: folded ? 'Show all ' + all.length + ' main blocks' : 'Show only the open one' }, count, ico('i-chevron-down')) : null,
+      h('button', { class: 'btn btn-add', type: 'button', 'data-act': 'new-block', 'aria-label': 'New main block', title: 'Create a main block' }, ico('i-plus'), h('span', { text: 'New' }))),
+    h('nav', { class: 'bk-list', id: 'rail-blocks', 'aria-label': 'Main blocks' }, all.length ? (folded ? all.filter(b => b.id === UI.module) : all).map(row) : h('p', { class: 'rl-none', text: 'No main blocks yet.' })),
+  ];
 }
 function buildStats() {
-  const m = UI.module; const st = moduleStats(m); const M = MODULES[m];
+  const st = moduleStats(UI.module);
   const tile = (label, icon, value, title, warn) => h('div', { class: 'stat' + (warn ? ' warn' : ''), title }, ico(icon), h('b', { class: 'val', text: value }), ' ', h('span', { class: 'lbl', text: label }));
-  if (m === 'material') return [
+  if (!blockInfo(UI.module).rsn) return [
     tile(st.rows === 1 ? 'entry' : 'entries', 'i-list-plus', compact(st.rows), 'Rows with something filled in'),
     tile('quantity', 'i-num', compact(st.qty), st.qtyCols ? 'Total quantity, added up from the Quantity columns' : 'Total quantity: no Quantity column yet'),
     tile(st.photos === 1 ? 'photo' : 'photos', 'i-camera', compact(st.photos), 'Kept on this computer'),
@@ -1806,7 +2008,7 @@ function buildStats() {
 function railItem(head, n, subs) {
   const M = M_OF(head), a = accentOf(head), on = !UI.q && openedHead() === head;
   const named = head.subs.filter(b => (b.title || '').trim());
-  const small = head.module === 'rsn' && head.title.trim() && comboText(head) ? comboText(head) : plural(head.subs.length, 'subheading', 'subheadings');
+  const small = head.title.trim() && comboText(head) ? comboText(head) : plural(head.subs.length, 'subheading', 'subheadings');
   return h('div', { class: 'rl-item' + (on ? ' on' : ''), 'data-rail': head.id, style: `--a:${a.vivid};--ad:${a.deep}` },
     h('button', { class: 'rl-head', type: 'button', 'data-act': 'open-head', 'data-id': head.id, 'aria-current': on ? 'true' : null, title: headFull(head) + ' · ' + plural(n, M.one, M.many) },
       h('span', { class: 'rl-em', 'aria-hidden': 'true', text: head.emoji || M.emoji }),
@@ -1818,23 +2020,25 @@ function railItem(head, n, subs) {
 const entriesIn = (sec) => sec.rows.filter(r => rowHasData(sec, r)).length;
 function renderRail() {
   const rail = $('#rail'); if (!rail) return;
-  const M = MODULES[UI.module]; const heads = sectionsOf(UI.module);
-  const old = $('.rl-list', rail), y = old ? old.scrollTop : 0;
+  const block = blockOf(UI.module), M = infoOf(block), heads = sectionsOf(UI.module);
+  const old = $('.rl-list', rail), y = old ? old.scrollTop : 0, oldBk = $('.bk-list', rail), by = oldBk ? oldBk.scrollTop : 0;
   const at = rail.contains(document.activeElement) ? document.activeElement : null;
-  const key = at && at.dataset.act ? '[data-act="' + at.dataset.act + '"]' + (at.dataset.id ? '[data-id="' + CSS.escape(at.dataset.id) + '"]' : '') + (at.dataset.m ? '[data-m="' + at.dataset.m + '"]' : '') : '';
-  const found = UI.q ? applySearch(heads) : null;
+  const key = at && at.dataset.act ? '[data-act="' + at.dataset.act + '"]' + (at.dataset.id ? '[data-id="' + CSS.escape(at.dataset.id) + '"]' : '') + (at.dataset.m ? '[data-m="' + CSS.escape(at.dataset.m) + '"]' : '') : '';
+  const found = UI.q ? searchBlocks() : null, many = S.meta.blocks.length > 1;
   const items = found
-    ? found.map(({ head, subs }) => railItem(head, subs.reduce((n, x) => n + x.rows.filter(r => rowHasData(x.sec, r.row)).length, 0)))
+    ? found.flatMap(({ block: b, view }) => [many ? h('div', { class: 'rl-group', text: infoOf(b).emoji + ' ' + infoOf(b).label }) : null, ...view.map(({ head, subs }) => railItem(head, subs.reduce((n, x) => n + x.rows.filter(r => rowHasData(x.sec, r.row)).length, 0)))]).filter(Boolean)
     : heads.map(head => railItem(head, head.subs.reduce((n, b) => n + entriesIn(b), 0)));
-  const list = h('nav', { class: 'rl-list', 'aria-label': 'Headings in ' + M.label }, items.length ? items : h('p', { class: 'rl-none', text: UI.q ? 'No heading matches the search.' : 'No headings yet.' }));
+  const count = found ? found.reduce((n, x) => n + x.view.length, 0) : heads.length;
+  const list = h('nav', { class: 'rl-list', 'aria-label': found ? 'Headings that match' : block ? 'Headings in ' + M.label : 'Headings' }, items.length ? items : h('p', { class: 'rl-none', text: found ? 'No heading matches the search.' : block ? 'No headings yet.' : S.meta.blocks.length ? 'Choose a main block to see its headings.' : 'Headings go inside a main block, so start with one.' }));
   const mini = UI.rail === 'mini';
-  rail.replaceChildren(
-    buildTabs(),
-    h('div', { class: 'stats', id: 'stats' }, buildStats()),
-    h('button', { class: 'btn btn-new', type: 'button', 'data-act': 'new-sec', title: 'Create a new heading in ' + M.label }, ico('i-plus'), h('span', { text: M.newLabel })),
-    h('div', { class: 'rl-cap' }, h('span', { text: UI.q ? 'Headings that match' : 'Main headings' }), h('span', { class: 'rl-cap-n', text: fmtNum(items.length) })),
+  rail.replaceChildren(...[
+    ...buildBlocks(),
+    block && !found ? h('div', { class: 'stats', id: 'stats' }, buildStats()) : null,
+    block || found ? h('div', { class: 'rl-cap heads' }, h('span', { class: 'cap-t' }, h('span', { class: 'cap-w', text: found ? 'Headings that match' : 'Headings' }), found ? h('span', { class: 'rl-cap-n', text: fmtNum(count) }) : null),
+      block && !found ? h('button', { class: 'btn btn-new', type: 'button', 'data-act': 'new-sec', title: 'Create a new heading in ' + quote(M.label) }, ico('i-plus'), h('span', { text: 'New heading' })) : null) : null,
     list,
-    h('button', { class: 'rail-toggle', type: 'button', 'data-act': 'rail-toggle', 'aria-expanded': String(!mini), title: mini ? 'Keep this list beside the table' : 'Hide this list. The Headings button at the top brings it back.' }, ico(mini ? 'i-chevron-right' : 'i-chevron-left'), h('span', { text: mini ? 'Keep the list open' : 'More room for the table' })));
+    h('button', { class: 'rail-toggle', type: 'button', 'data-act': 'rail-toggle', 'aria-expanded': String(!mini), title: mini ? 'Keep this list beside the table' : 'Hide this list. The button at the top left brings it back.' }, ico(mini ? 'i-chevron-right' : 'i-chevron-left'), h('span', { text: mini ? 'Keep the list open' : 'More room for the table' }))].filter(Boolean));
+  { const bl = $('.bk-list', rail), on = $('.bk.on', bl); bl.scrollTop = by; const now = UI.module + (blocksFolded() ? '' : '+'); if (on && now !== renderRail.block) { const a = on.offsetTop - bl.offsetTop, b = a + on.offsetHeight; if (a < bl.scrollTop) bl.scrollTop = a; else if (b > bl.scrollTop + bl.clientHeight) bl.scrollTop = b - bl.clientHeight; } renderRail.block = now; }
   list.scrollTop = y;
   if (key) { const el = rail.querySelector(key); if (el) el.focus({ preventScroll: true }); }
   const on = $('.rl-item.on', list);
@@ -1847,23 +2051,65 @@ function renderRail() {
 /* On a phone the left side is a drawer. The opened heading's own band brings it
    in; this bar does it on a page without one. */
 function buildHeadBar() {
-  const M = MODULES[UI.module], head = UI.q ? null : openedHead();
-  return h('button', { class: 'headbar', type: 'button', 'data-act': 'drawer', 'aria-haspopup': 'dialog', 'aria-controls': 'rail', 'aria-label': 'Choose a heading. ' + (head ? 'Open now: ' + headTitle(head) : M.label) },
-    ico('i-menu'), h('span', { class: 'hbar-t' }, h('small', { text: M.label }), h('b', { text: head ? (head.emoji || M.emoji) + ' ' + headTitle(head) : UI.q ? 'Search results' : 'No headings yet' })), h('span', { class: 'hbar-n', text: fmtNum(sectionsOf(UI.module).length) }), ico('i-chevron-down'));
+  const block = blockOf(UI.module), M = infoOf(block), head = UI.q ? null : openedHead(), n = S.meta.blocks.length;
+  const small = block && !UI.q ? M.label : APP.name;
+  const big = UI.q ? 'Search results' : head ? (head.emoji || M.emoji) + ' ' + headTitle(head) : block ? 'No headings yet' : n ? 'All main blocks' : 'No main blocks yet';
+  return h('button', { class: 'headbar', type: 'button', 'data-act': 'drawer', 'aria-haspopup': 'dialog', 'aria-controls': 'rail', 'aria-label': 'Choose a main block or a heading. ' + (head ? 'Open now: ' + headTitle(head) : small) },
+    ico('i-menu'), h('span', { class: 'hbar-t' }, h('small', { text: small }), h('b', { text: big })), h('span', { class: 'hbar-n', text: fmtNum(block && !UI.q ? sectionsOf(UI.module).length : n) }), ico('i-chevron-down'));
+}
+
+/* ---------- pages without an opened heading ---------- */
+const columnChips = (cols) => h('div', { class: 'colchips' }, cols.filter(c => c.on !== false).map(c => h('span', { class: 'colchip' }, ico(TYPES[c.type].icon), (c.emoji ? c.emoji + ' ' : '') + c.name)));
+const uploadBtn = (cls = 'btn-xl') => h('button', { class: 'btn btn-upload ' + cls, type: 'button', 'data-act': 'upload-file', title: 'Add the tables from an Excel, CSV or PDF file' }, ico('i-upload'), h('span', { text: 'Upload file' }));
+/* The very first page: what a main block is, and three ways to start one. */
+function buildWelcome() {
+  const level = (cls, name, eg, inner) => h('div', { class: 'lv ' + cls }, h('b', { text: name }), h('span', { text: eg }), inner);
+  return h('section', { class: 'welcome', 'aria-labelledby': 'welcome-t' },
+    h('div', { class: 'wl-top' },
+      h('div', { class: 'wl-say' },
+        h('h1', { id: 'welcome-t', text: 'Create your first main block' }),
+        h('p', { text: 'A main block keeps one kind of record together, under a name you choose. Inside it you add headings and subheadings, each with its own table. Make as many as you need.' }),
+        h('p', { class: 'wl-lock' }, ico('i-lock'), 'Everything stays on this computer.')),
+      h('div', { class: 'levels', role: 'img', 'aria-label': 'A main block holds headings, a heading holds subheadings, and a subheading holds a table of entries' },
+        level('l1', 'Main block', 'Material handovers', level('l2', 'Heading', 'Boxes for Pune', level('l3', 'Subheading', 'Given to the QA team', h('div', { class: 'lv-rows' }, h('i'), h('i'), h('i'))))))),
+    h('h2', { text: 'What goes in it?' }),
+    h('div', { class: 'starts' }, KIND_ORDER.map(k => h('button', { class: 'start', type: 'button', 'data-act': 'new-block', 'data-kind': k }, h('span', { class: 'start-em', 'aria-hidden': 'true', text: KINDS[k].emoji }), h('span', { class: 'start-t' }, h('b', { text: KINDS[k].name }), h('small', { text: KINDS[k].holds })), ico('i-chevron-right')))),
+    h('div', { class: 'wl-or' }, h('span', { text: 'Already have the data?' }), uploadBtn(''), h('button', { class: 'btn', type: 'button', 'data-act': 'restore', title: 'Bring back everything from a backup file' }, ico('i-restore'), h('span', { text: 'Restore from a backup' }))));
+}
+/* All main blocks, each a card with its headings. */
+const CARD_HEADS = 5;
+const blockUpdated = (b) => sectionsOf(b.id).reduce((t, s) => Math.max(t, s.updated || 0), b.updated || b.created || 0);
+function buildHome() {
+  const card = (b) => {
+    const M = infoOf(b), tone = blockTone(b.id), heads = sectionsOf(b.id), st = moduleStats(b.id), more = heads.length - CARD_HEADS;
+    return h('article', { class: 'bc', 'data-block': b.id, style: '--t1:' + tone.band[0] + ';--t2:' + tone.band[1] + ';--ti:' + tone.ink + ';--tt:' + tone.tint, 'aria-label': 'Main block ' + M.label },
+      h('header', { class: 'bc-top' },
+        h('button', { class: 'bc-open', type: 'button', 'data-act': 'tab', 'data-m': b.id, title: 'Open ' + quote(M.label) },
+          h('span', { class: 'bc-em', 'aria-hidden': 'true', text: M.emoji }),
+          h('span', { class: 'bc-t' }, h('b', { class: 'bc-name', text: M.label }), h('small', { text: plural(heads.length, 'heading', 'headings') + ' · ' + plural(st.rows, M.one, M.many) + (st.photos ? ' · ' + plural(st.photos, 'photo', 'photos') : '') }))),
+        blockMenuBtn(b)),
+      heads.length
+        ? h('div', { class: 'bc-heads' }, heads.slice(0, more > 1 ? CARD_HEADS : heads.length).map(s => h('button', { class: 'bc-head', type: 'button', 'data-act': 'open-head', 'data-id': s.id, title: 'Open ' + quote(headFull(s)) }, h('span', { 'aria-hidden': 'true', text: s.emoji || M.emoji }), h('span', { class: 'bc-ht', text: headTitle(s) }), h('span', { class: 'bc-hn', text: fmtNum(s.subs.reduce((n, x) => n + entriesIn(x), 0)) }))),
+            more > 1 ? h('button', { class: 'bc-more', type: 'button', 'data-act': 'tab', 'data-m': b.id, text: 'and ' + more + ' more' }) : null)
+        : h('div', { class: 'bc-none' }, h('span', { text: 'No headings yet.' }), h('button', { class: 'btn btn-sm', type: 'button', 'data-act': 'new-sec', 'data-m': b.id }, ico('i-plus'), h('span', { text: 'New heading' }))),
+      h('footer', { class: 'bc-foot', text: 'Updated ' + longDate(blockUpdated(b)) }));
+  };
+  const n = S.meta.blocks.length, all = { heads: S.sections.size, rows: 0 };
+  for (const b of S.meta.blocks) all.rows += moduleStats(b.id).rows;
+  return h('section', { class: 'home', 'aria-labelledby': 'home-t' },
+    h('div', { class: 'home-top' }, h('h1', { id: 'home-t', text: 'Main blocks' }), h('span', { class: 'home-n', text: plural(n, 'main block', 'main blocks') + ' · ' + plural(all.heads, 'heading', 'headings') + ' · ' + plural(all.rows, 'entry', 'entries') })),
+    h('div', { class: 'bcs' }, S.meta.blocks.map(card),
+      h('button', { class: 'bc-new', type: 'button', 'data-act': 'new-block' }, h('span', { class: 'bc-plus' }, ico('i-plus')), h('b', { text: 'New main block' }), h('small', { text: 'Name it and choose its columns' }))));
 }
 function buildEmpty() {
-  const M = MODULES[UI.module]; const rsn = UI.module === 'rsn';
+  const M = blockInfo(UI.module);
   return h('div', { class: 'empty' },
-    h('div', { class: 'art', text: rsn ? '💾' : '📦' }),
-    h('h2', { text: rsn ? 'No headings in RSN Remap yet' : 'No headings in the Material List yet' }),
-    h('p', { text: rsn ? 'Create a main heading for each board or DDR and eMMC pair, such as X5. Under it, add as many subheadings as you want, each listing its Original RSNs next to the Modified ones; the characters that changed light up.' : 'Create a main heading for each material or batch you hand over. Under it, add as many subheadings as you want, each with its own table. You pick the columns every time: Serial No, Quantity, Handover To, Handover By, Handover Date, Handover Details, Photo, Comment, or your own.' }),
-    h('div', { class: 'steps' },
-      h('span', { class: 'step' }, h('b', { text: '1' }), 'Name the main heading'),
-      h('span', { class: 'step' }, h('b', { text: '2' }), 'Add its subheadings and tick their columns'),
-      h('span', { class: 'step' }, h('b', { text: '3' }), rsn ? 'Type or paste the RSNs' : 'Fill in the entries')),
+    h('div', { class: 'art', text: M.emoji }),
+    h('h2', { text: 'No headings in ' + quote(M.label) + ' yet' }),
+    h('p', { text: M.rsn ? 'Create a heading for each board or DDR and eMMC pair, such as X5. Under it, add as many subheadings as you want, each listing its Original RSNs next to the Modified ones.' : 'Create a heading for each batch, project or place, whatever suits. Under it, add as many subheadings as you want, each with its own table.' }),
+    h('div', { class: 'empty-cols' }, h('b', { text: 'Every new heading starts with these columns' }), columnChips(blockColumns(UI.module)), h('button', { class: 'btn btn-sm', type: 'button', 'data-act': 'edit-block', 'data-id': UI.module }, ico('i-pencil'), h('span', { text: 'Change them' }))),
     h('div', { class: 'empty-acts' },
-      h('button', { class: 'btn btn-primary btn-xl', type: 'button', 'data-act': 'new-sec' }, ico('i-plus'), h('span', { text: M.newLabel })),
-      h('button', { class: 'btn btn-xl btn-upload', type: 'button', 'data-act': 'upload-file', title: 'Add the tables from an Excel, CSV or PDF file' }, ico('i-upload'), h('span', { text: 'Upload file' }))));
+      h('button', { class: 'btn btn-primary btn-xl', type: 'button', 'data-act': 'new-sec' }, ico('i-plus'), h('span', { text: 'New heading' })), uploadBtn()));
 }
 
 /* ---------- the opened heading ---------- */
@@ -1885,7 +2131,7 @@ function headMetaNodes(head) {
 /* Narrow tables, such as RSN pairs, stand two across on a very wide screen. */
 const canPack = (list) => list.length > 1 && list.every(sec => gridMin(sec) <= 720);
 function buildHead(head, view) {
-  const M = M_OF(head), rsn = head.module === 'rsn';
+  const M = M_OF(head), rsn = M.rsn || !!comboText(head);
   const subs = view || head.subs.map(sec => ({ sec, rows: null }));
   const field = (f, cls, label, placeholder, min) => f === 'title' || f === 'note' ? growBox({ class: cls + (head[f] ? '' : ' none'), 'data-hf': f, placeholder, 'aria-label': label }, head[f] || '') : h('input', { class: cls + (head[f] ? '' : ' none'), 'data-hf': f, value: head[f] || '', placeholder, 'aria-label': label, size: Math.max(min, (head[f] || '').length + 1), spellcheck: 'false', autocomplete: 'off' });
   const chip = (f, k, icon) => h('label', { class: 'combo' }, h('span', { class: 'combo-k' }, ico(icon), k), field(f, 'combo-in', k + ' of this heading', 'which ' + k, 8));
@@ -1895,7 +2141,7 @@ function buildHead(head, view) {
       h('button', { class: 'hb-emoji', type: 'button', 'data-act': 'head-emoji', 'aria-label': 'Change the emoji of ' + secLabel(head), title: 'Change the emoji', text: head.emoji || M.emoji }),
       h('div', { class: 'hb-main' },
         h('div', { class: 'hb-line' }, field('title', 'head-title', 'Name of this heading', rsn && comboText(head) ? 'Add a name' : 'Name this heading', 10), rsn ? h('span', { class: 'combos' + (comboText(head) ? '' : ' none') }, chip('ddr', 'DDR', 'i-memory'), h('span', { class: 'combo-plus', 'aria-hidden': 'true', text: '+' }), chip('emmc', 'eMMC', 'i-drive')) : null),
-        h('div', { class: 'hb-sub' }, h('span', { class: 'hb-meta', 'data-hmeta': '1' }, headMetaNodes(head)), field('note', 'head-note', 'Note for ' + secLabel(head), '+ add a note', 14))),
+        h('div', { class: 'hb-sub' }, view || S.meta.blocks.length < 2 ? null : h('span', { class: 'hb-in', title: 'The main block this heading is in', text: M.emoji + ' ' + M.label }), h('span', { class: 'hb-meta', 'data-hmeta': '1' }, headMetaNodes(head)), field('note', 'head-note', 'Note for ' + secLabel(head), '+ add a note', 14))),
       h('div', { class: 'hb-tools' },
         h('button', { class: 'btn btn-onband', type: 'button', 'data-act': 'new-sub', 'aria-label': 'Add subheading', title: 'Add a subheading with its own table' }, ico('i-plus'), h('span', { text: 'Add subheading' })),
         h('button', { class: 'icon-btn', type: 'button', 'data-act': 'head-menu', 'aria-haspopup': 'menu', 'aria-label': 'More for ' + secLabel(head), title: 'Colour, order, downloads, upload, delete' }, ico('i-dots')))),
@@ -2050,7 +2296,7 @@ function pairCols(sec) {
 }
 function scanDups() {
   DUPS.clear();
-  for (const mod of ['material', 'rsn']) {
+  for (const { id: mod } of S.meta.blocks) {
     const groups = new Map();
     for (const sec of subsOf(mod)) for (const col of sec.columns) {
       if (col.type !== 'code') continue;
@@ -2157,8 +2403,8 @@ function ctxOf(el) {
   const col = sec && colId ? sec.columns.find(c => c.id === colId) : null;
   return { head, sec, secEl, row, rowEl, col, idx: sec && row ? sec.rows.indexOf(row) : -1 };
 }
-function saveUi() { try { localStorage.setItem(LS.ui, JSON.stringify({ module: UI.module, open: UI.open, rail: UI.rail, collapsed: [...UI.collapsed] })); } catch (e) {} }
-function loadUi() { try { const u = JSON.parse(localStorage.getItem(LS.ui) || '{}'); if (u.module === 'rsn' || u.module === 'material') UI.module = u.module; if (u.open) for (const m of ['material', 'rsn']) if (typeof u.open[m] === 'string') UI.open[m] = u.open[m]; if (u.rail === 'mini') UI.rail = 'mini'; (u.collapsed || []).forEach(id => UI.collapsed.add(id)); } catch (e) {} }
+function saveUi() { try { localStorage.setItem(LS.ui, JSON.stringify({ module: UI.module, open: UI.open, rail: UI.rail, blocksOpen: UI.blocksOpen, collapsed: [...UI.collapsed] })); } catch (e) {} }
+function loadUi() { try { const u = JSON.parse(localStorage.getItem(LS.ui) || '{}'); if (typeof u.module === 'string') UI.module = u.module; if (u.open) for (const m in u.open) if (typeof u.open[m] === 'string') UI.open[m] = u.open[m]; if (typeof u.blocksOpen === 'boolean') UI.blocksOpen = u.blocksOpen; if (u.rail === 'mini') UI.rail = 'mini'; (u.collapsed || []).forEach(id => UI.collapsed.add(id)); } catch (e) {} }
 function nextAccent() { return ACCENT_CYCLE[(S.meta.accentCursor || 0) % ACCENT_CYCLE.length]; }
 
 /* ---------- rows ---------- */
@@ -2278,7 +2524,7 @@ function onInput(e) {
     const { sec, head } = ctxOf(t), x = t.dataset.f ? sec : head; if (!x) return;
     if (t.value.includes('\n')) { const at = t.selectionEnd; t.value = t.value.replace(/\n/g, ' '); t.setSelectionRange(at, at); } // a pasted name stays one line
     x[t.dataset.f || t.dataset.hf] = t.value;
-    if (t.dataset.hf) { t.classList.toggle('none', !t.value); { const k = $('.combos', t.closest('.head')); if (k) k.classList.toggle('none', !comboText(head)); } t.closest('.head').classList.toggle('by-combo', head.module === 'rsn' && !head.title.trim() && !!comboText(head)); }
+    if (t.dataset.hf) { t.classList.toggle('none', !t.value); { const k = $('.combos', t.closest('.head')); if (k) k.classList.toggle('none', !comboText(head)); } t.closest('.head').classList.toggle('by-combo', !head.title.trim() && !!comboText(head)); }
     if (!SUPPORTS_FIELD_SIZING) { if (t.tagName === 'TEXTAREA') autosize(t); else t.size = Math.max(8, t.value.length + 1); }
     touch(x);
     return;
@@ -2422,7 +2668,7 @@ function onDblClick(e) {
 }
 
 /* ---------- the "ask before creating" dialogs ---------- */
-function columnEditor(list, module) {
+function columnEditor(list) {
   const box = h('div', { class: 'collist', role: 'list' });
   const draw = () => {
     box.replaceChildren(...list.map((c, i) => {
@@ -2453,17 +2699,24 @@ function swatchRow(current, onPick) {
   draw(current);
   return row;
 }
-/* The rows of columns in a "create" dialog, with a list to start them from. */
-function columnsField(module, label, from) {
+/* A column as it was set up in a dialog, without what only the dialog needs. */
+function columnOf(c) {
+  const o = { name: c.name.trim(), type: c.type, emoji: c.emoji || '' };
+  if (c.role && ((c.role === 'qty' && c.type === 'number') || ((c.role === 'orig' || c.role === 'mod') && c.type === 'code'))) o.role = c.role;
+  if (c.width) o.width = c.width;
+  return o;
+}
+/* Where the columns of a new table in a main block can start from. */
+const columnSources = (id) => [{ id: '', label: 'Start from the usual columns', columns: blockColumns(id) }, ...subsOf(id).map(s => ({ id: s.id, label: 'Same columns as ' + quote(s.title.trim() ? s.title.trim() + ' · ' + headTitle(s.head) : headTitle(s.head)), columns: s.columns }))];
+/* The rows of columns in a "create" dialog. sources are the lists they can
+   start from: [{ id, label, columns }], the first one being the usual ones. */
+function columnsField(label, sources, from) {
   const cols = [];
-  const load = (src) => { cols.length = 0; if (src) src.columns.forEach(c => cols.push({ name: c.name, type: c.type, role: c.role, emoji: c.emoji, width: c.width, on: true, custom: true })); else COMMON_COLUMNS[module].forEach(c => cols.push({ ...c })); };
+  const load = (id) => { const src = sources.find(s => s.id === id) || sources[0]; cols.length = 0; for (const c of clone(src.columns)) { const o = { name: c.name, type: c.type, role: c.role, emoji: c.emoji, width: c.width, on: c.on !== false }; if (src !== sources[0] || c.custom) o.custom = true; cols.push(o); } };
   load(from);
-  const ed = columnEditor(cols, module);
-  const others = subsOf(module);
-  const start = others.length ? h('select', { class: 'sel', 'aria-label': 'Start the columns from' },
-    h('option', { value: '', text: 'Start from the common columns' }),
-    others.map(s => h('option', { value: s.id, text: 'Same columns as ' + quote(s.title.trim() ? s.title.trim() + ' · ' + headTitle(s.head) : headTitle(s.head)) }))) : null;
-  if (start) { start.value = from ? from.id : ''; start.onchange = () => { load(tableOf(start.value)); ed.draw(); }; }
+  const ed = columnEditor(cols);
+  const start = sources.length > 1 ? h('select', { class: 'sel', 'aria-label': 'Start the columns from' }, sources.map(s => h('option', { value: s.id, text: s.label }))) : null;
+  if (start) { start.value = from || sources[0].id; start.onchange = () => { load(start.value); ed.draw(); }; }
   const addCol = h('button', { class: 'btn btn-sm btn-tint add-colrow', type: 'button' }, ico('i-plus'), h('span', { text: 'Add another column' }));
   addCol.onclick = () => { cols.push({ name: '', type: 'text', on: true, custom: true }); ed.draw(); const rows = ed.el.querySelectorAll('.colrow'); rows[rows.length - 1].querySelector('.inp').focus(); };
   return {
@@ -2478,7 +2731,11 @@ function columnsField(module, label, from) {
       inp.classList.add('invalid'); inp.focus();
       return 'Give every ticked column a name. Column ' + (at + 1) + ' has none.';
     },
-    make: () => cols.filter(c => c.on).map(c => { const o = { id: uid('c'), name: c.name.trim(), type: c.type, emoji: c.emoji || '' }; if (c.role && ((c.role === 'qty' && c.type === 'number') || ((c.role === 'orig' || c.role === 'mod') && c.type === 'code'))) o.role = c.role; if (c.width) o.width = c.width; return o; }),
+    /* all of them, ticked or not: what a main block keeps for its new headings */
+    picks: () => cols.filter(c => String(c.name || '').trim()).map(c => ({ ...columnOf(c), on: !!c.on, ...(c.custom ? { custom: true } : {}) })),
+    /* another list in its place; the one there now is handed back */
+    swap(list) { const was = cols.splice(0, cols.length, ...list); ed.draw(); return was; },
+    make: () => cols.filter(c => c.on).map(c => ({ id: uid('c'), ...columnOf(c) })),
   };
 }
 /* Scrolls to one of the opened heading's tables. */
@@ -2490,7 +2747,7 @@ function showSub(sub, { flash = true } = {}) {
 function dropSearch() { if (!UI.q) return; UI.q = ''; UI.shown.clear(); $('#q').value = ''; $('#searchbox').classList.remove('has-q'); }
 
 async function newSectionDialog(module) {
-  const M = MODULES[module]; const rsn = module === 'rsn';
+  const M = blockInfo(module), rsn = M.rsn; if (!blockOf(module)) return;
   const draft = { title: '', ddr: '', emmc: '', emoji: M.emoji, accent: nextAccent(), note: '', sub: '' };
   const err = h('div', { class: 'err', role: 'alert' });
   const dup = h('div', { class: 'hint-t' });
@@ -2503,13 +2760,13 @@ async function newSectionDialog(module) {
     if (key !== 'sub' && key !== 'note') dup.textContent = same ? '⚠️ ' + secLabel(same)[0].toUpperCase() + secLabel(same).slice(1) + ' already exists. You can still create another one.' : '';
   } });
   const name = field('title', 'Heading name', rsn ? 'e.g. X5, or Zentel + Sandisk (20 samples)' : 'e.g. Remote controls for line 3 🎛️', true);
-  const cols = columnsField(module, 'Columns of the table');
+  const cols = columnsField('Columns of the table', columnSources(module));
   const result = await openDialog({
-    title: 'Create a new heading in ' + (rsn ? 'RSN Remap?' : 'the Material List?'),
+    title: 'Create a new heading in ' + quote(M.label) + '?',
     sub: 'Name it, then check the columns. You can add as many subheadings under it as you want, each with its own table. Nothing is created until you press Create.',
-    icon: rsn ? 'i-memory' : 'i-package', size: 'wide', label: 'without creating',
+    icon: M.icon, size: 'wide', label: 'without creating',
     body: [
-      h('div', { class: 'field' }, h('span', { class: 'flabel', text: 'Main heading' }), h('div', { class: 'namebox' }, emo, name)), dup,
+      h('div', { class: 'field' }, h('span', { class: 'flabel', text: 'Name of the heading' }), h('div', { class: 'namebox' }, emo, name)), dup,
       rsn ? h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'DDR and eMMC ', h('small', { text: '(optional; without a name, they become the heading)' })), h('div', { class: 'combo-fields' }, field('ddr', 'DDR', 'DDR, e.g. Samsung K4A8G165WC 1GB'), h('span', { class: 'plus', 'aria-hidden': 'true', text: '+' }), field('emmc', 'eMMC', 'eMMC, e.g. Kingston EMMC08G 8GB'))) : null,
       h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'First subheading ', h('small', { text: '(optional; add more later)' })), field('sub', 'Subheading name', rsn ? 'e.g. RVRO Testing - Pending' : 'e.g. Handed over to the QA team')),
       h('div', { class: 'two-up' },
@@ -2551,7 +2808,7 @@ async function newSubDialog(head) {
   const emo = h('button', { class: 'emo-pick empty-emo', type: 'button', 'aria-label': 'Emoji for this subheading', title: 'Pick an emoji' }, ico('i-smile'));
   emo.onclick = () => emojiPicker(emo, (e) => { draft.emoji = e; emo.replaceChildren(e || ico('i-smile')); emo.classList.toggle('empty-emo', !e); }, { allowClear: true });
   const name = h('input', { class: 'inp inp-big', placeholder: auto, 'aria-label': 'Subheading name', autocomplete: 'off', spellcheck: 'false', autofocus: true, oninput: (e) => { draft.title = e.target.value; } });
-  const cols = columnsField(head.module, 'Columns of its table', last);
+  const cols = columnsField('Columns of its table', columnSources(head.module), last ? last.id : '');
   const ok = await openDialog({
     title: 'Add a subheading to ' + quote(headTitle(head)) + '?', sub: 'It gets a table of its own below the others. Nothing is added until you press Add subheading.',
     icon: 'i-table', size: 'wide', label: 'without adding',
@@ -2704,6 +2961,7 @@ function headMenu(btn) {
     '-',
     { label: 'Move up in the list', icon: 'i-arrow-up', disabled: i <= 0, run: () => moveHead(head, -1) },
     { label: 'Move down in the list', icon: 'i-arrow-down', disabled: i >= order.length - 1, run: () => moveHead(head, 1) },
+    { label: 'Move to another main block…', icon: 'i-layers', disabled: S.meta.blocks.length < 2, run: () => moveHeadDialog(head) },
     '-',
     { label: 'Download this heading as Excel', icon: 'i-xlsx', run: () => runExport('xlsx', { scope: { headId: head.id }, layout: 'sheets', photos: true, photoSheet: true }) },
     { label: 'Download this heading as PDF', icon: 'i-pdf', run: () => runExport('pdf', { scope: { headId: head.id }, orientation: 'landscape', photos: true, photoPages: true }) },
@@ -2714,7 +2972,7 @@ function headMenu(btn) {
 }
 function secMenu(btn) {
   const { sec, head } = ctxOf(btn); if (!sec) return;
-  const i = head.subs.indexOf(sec), others = sectionsOf(head.module).filter(s => s !== head);
+  const i = head.subs.indexOf(sec), others = allHeads().filter(s => s !== head);
   menu(btn, [
     { label: 'Subheading', header: true },
     { label: 'Rename', icon: 'i-pencil', run: () => { const t = $('#sec-' + CSS.escape(sec.id) + ' .sec-title'); if (t) { t.focus(); t.select(); } } },
@@ -2754,8 +3012,8 @@ function moveSub(sec, d) {
 }
 async function moveSubDialog(sec) {
   const from = sec.head, M = M_OF(sec);
-  const heads = sectionsOf(from.module).filter(s => s !== from);
-  const box = h('div', { class: 'choice' }, heads.map((s, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: 'tohead', value: s.id, checked: k === 0 }), h('span', {}, h('b', { text: (s.emoji || M.emoji) + ' ' + headFull(s) }), h('small', { text: plural(s.subs.length, 'subheading', 'subheadings') })))));
+  const heads = [...sectionsOf(from.module), ...allHeads().filter(s => s.module !== from.module)].filter(s => s !== from), many = S.meta.blocks.length > 1;
+  const box = h('div', { class: 'choice' }, heads.map((s, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: 'tohead', value: s.id, checked: k === 0 }), h('span', {}, h('b', { text: (s.emoji || M_OF(s).emoji) + ' ' + headFull(s) }), h('small', { text: (many ? 'In ' + quote(M_OF(s).label) + ' · ' : '') + plural(s.subs.length, 'subheading', 'subheadings') })))));
   const name = sec.title.trim() || headTitle(from);
   const ok = await openDialog({
     title: 'Move ' + quote(name) + ' to another heading?', sub: 'It leaves ' + quote(headTitle(from)) + ' with its columns, ' + M.many + ' and photos, and goes below the other subheadings there.',
@@ -2827,7 +3085,7 @@ async function deleteHead(head) {
   const M = M_OF(head); const st = headStats(head);
   const ok = await confirmDialog({
     title: 'Delete ' + secLabel(head) + '?',
-    message: h('span', {}, 'This removes the heading with its ', h('b', { text: plural(head.subs.length, 'subheading', 'subheadings') }), ', ', h('b', { text: plural(st.rows, M.one, M.many) }), andPhotos(st.photos), ' from this computer. You can undo straight after; after a refresh it is gone for good, so download a backup first if you may need it.'),
+    message: h('span', {}, 'This removes the heading with its ', h('b', { text: plural(head.subs.length, 'subheading', 'subheadings') }), st.photos ? ', ' : ' and ', h('b', { text: plural(st.rows, M.one, M.many) }), andPhotos(st.photos), ' from this computer. You can undo straight after; after a refresh it is gone for good, so download a backup first if you may need it.'),
     confirm: 'Delete heading',
   });
   if (!ok) return;
@@ -2839,10 +3097,18 @@ async function deleteHead(head) {
 
 /* ---------- opening a heading; its place in the address, so that Back,
    Forward and a refresh go where they should (it works from a file too) ---------- */
+const hashNow = () => { const head = openedHead(); return head ? '#/h/' + head.id : blockOf(UI.module) ? '#/l/' + UI.module : '#/'; };
 function syncHash(push) {
-  const head = openedHead(), want = head ? '#/h/' + head.id : '#/l/' + UI.module;
+  const want = hashNow();
   if (location.hash === want) return;
   if (push) location.hash = want; else location.replace(want);
+}
+/* Once at the start: a refresh shows what the address says. */
+function goByHash() {
+  const m = /^#\/(?:(h|l)\/(.+))?$/.exec(location.hash); if (!m) return;
+  if (!m[1]) { UI.module = ''; return; }
+  if (m[1] === 'l') { if (blockOf(m[2])) UI.module = m[2]; return; }
+  const head = S.sections.get(m[2]); if (head) { UI.module = head.module; UI.open[head.module] = head.id; }
 }
 function openHead(id, { top = true, push = true } = {}) {
   const head = S.sections.get(id); if (!head) return;
@@ -2852,23 +3118,33 @@ function openHead(id, { top = true, push = true } = {}) {
   renderAll({ keepScroll: !top }); if (top) window.scrollTo(0, 0);
   syncHash(push);
 }
+/* Opens a main block. In the drawer of a phone it stays open to pick a heading, if there is one. */
 function openList(m, push = true) {
-  if (UI.module === m) return;
+  if (!blockOf(m)) return;
+  const same = UI.module === m && !UI.q; dropSearch();
+  if (!sectionsOf(m).length) closeDrawer();
+  if (same) return;
   UI.module = m; saveUi(); renderAll(); window.scrollTo(0, 0); syncHash(push);
 }
+/* The page with all main blocks. */
+function goHome(push = true) {
+  closeDrawer(); dropSearch();
+  UI.module = ''; saveUi(); renderAll(); window.scrollTo(0, 0); syncHash(push);
+}
 function onHash() {
-  const m = /^#\/(h|l)\/(.+)$/.exec(location.hash); if (!m) return;
-  if (m[1] === 'l') { if (MODULES[m[2]] && m[2] !== UI.module) openList(m[2], false); return; }
-  const head = S.sections.get(m[2]);
-  if (head && (head.module !== UI.module || openedHead() !== head)) { dropSearch(); openHead(head.id, { push: false }); }
+  const m = /^#\/(?:(h|l)\/(.+))?$/.exec(location.hash); if (!m || location.hash === hashNow() && !UI.q) return;
+  if (!m[1]) { goHome(false); return; }
+  if (m[1] === 'l') { openList(m[2], false); return; }
+  if (S.sections.has(m[2])) { dropSearch(); openHead(m[2], { push: false }); }
 }
 
 /* ---------- the left side as a drawer: on a phone, and while the list is hidden ---------- */
 const drawerParts = () => [$('.appbar'), $('main'), $('.site-foot')];
 function openDrawer() {
   document.body.dataset.drawer = 'open';
+  $$('#toasts .toast').filter(t => !t.matches('.err') && !t.querySelector('.tact, .progress')).forEach(t => t.remove());
   for (const el of drawerParts()) el.inert = true;
-  const on = $('#rail .rl-item.on .rl-head') || $('#rail .tab'); if (on) on.focus({ preventScroll: true });
+  const on = $('#rail .rl-item.on .rl-head') || $('#rail .bk.on .bk-btn') || $('#rail .bk-btn, #rail button'); if (on) on.focus({ preventScroll: true });
 }
 function closeDrawer() {
   if (document.body.dataset.drawer !== 'open') return;
@@ -2877,7 +3153,7 @@ function closeDrawer() {
   focusDrawerButton();
 }
 function focusDrawerButton() { const b = $$('[data-act="drawer"]').find(x => x.getClientRects().length); if (b) b.focus({ preventScroll: true }); }
-/* More room: the list goes away whole. The Headings button in the top bar brings it over the page, where it can be kept open again. */
+/* More room: the list goes away whole. A button in the top bar brings it over the page, where it can be kept open again. */
 function toggleRail() {
   closeDrawer();
   UI.rail = UI.rail === 'mini' ? 'full' : 'mini'; saveUi(); document.body.dataset.rail = UI.rail; renderRail();
@@ -2887,6 +3163,9 @@ function toggleRail() {
 /* ---------- app-level menus and dialogs ---------- */
 function appMenu(btn) {
   menu(btn, [
+    { label: 'New main block…', icon: 'i-plus', run: () => newBlockDialog() },
+    { label: 'All main blocks', icon: 'i-layers', disabled: !S.meta.blocks.length, run: () => goHome() },
+    '-',
     { label: 'Download and upload', header: true },
     { label: 'Download Excel…', icon: 'i-xlsx', run: () => exportDialog('xlsx') },
     { label: 'Download PDF…', icon: 'i-pdf', run: () => exportDialog('pdf') },
@@ -2913,7 +3192,7 @@ async function storageDialog() {
     body: [
       h('dl', { class: 'kv' },
         h('dt', { text: 'Stored in' }), h('dd', { text: UI.storageOk ? 'This browser’s own storage (IndexedDB)' : 'Nowhere: storage is blocked' }),
-        h('dt', { text: 'Holds' }), h('dd', { text: plural(all.length, 'heading', 'headings') + ', ' + plural(nSubs, 'subheading', 'subheadings') + ', ' + plural(rows, 'row', 'rows') + ', ' + plural(photos, 'photo', 'photos') }),
+        h('dt', { text: 'Holds' }), h('dd', { text: plural(S.meta.blocks.length, 'main block', 'main blocks') + ', ' + plural(all.length, 'heading', 'headings') + ', ' + plural(nSubs, 'subheading', 'subheadings') + ', ' + plural(rows, 'row', 'rows') + ', ' + plural(photos, 'photo', 'photos') }),
         h('dt', { text: 'Space used' }), h('dd', { text: est ? fmtBytes(est.usage || 0) + ' of ' + fmtBytes(est.quota || 0) + ' allowed' : 'The browser does not say' }),
         h('dt', { text: 'Protected' }), h('dd', { text: persisted === true ? 'Yes, the browser will not clear it by itself' : persisted === false ? 'Not yet. It stays unless the browser runs out of space or you clear browsing data' : 'Unknown' }),
         h('dt', { text: 'Last saved' }), h('dd', { text: Saver.lastSaved ? longDateTime(Saver.lastSaved) : 'Not in this visit yet' })),
@@ -2935,7 +3214,7 @@ function shortcutsDialog() {
       row(['T'], 'On a date: set it to today'),
       row(['Delete'], 'On a date: clear it'),
       row(['Ctrl', 'V'], 'Paste a block from Excel, a list of RSNs, or a photo into a Photo cell'),
-      row(['/'], 'Search the open list'),
+      row(['/'], 'Search every main block'),
       row(['Ctrl', 'S'], 'Save now (it also saves by itself)'),
       row(['Win', '.'], 'Windows emoji panel, in any cell')),
     actions: [{ label: 'Got it', kind: 'primary', value: true }],
@@ -2945,17 +3224,17 @@ function shortcutsDialog() {
 /* ---------- export dialog (asks what to include) ---------- */
 async function exportDialog(kind) {
   const xlsx = kind === 'xlsx';
-  const count = (m) => sectionsOf(m).length;
+  const blocks = S.meta.blocks;
+  if (!S.sections.size) { toast('There is nothing to download yet.', { kind: 'info', sub: blocks.length ? 'Create a heading or upload a file first.' : 'Create a main block and a heading in it, or upload a file first.' }); return; }
   const choice = (name, value, title, sub, checked) => h('label', { class: 'opt' }, h('input', { type: 'radio', name, value, checked }), h('span', {}, h('b', { text: title }), h('small', { text: sub })));
-  const nM = count('material'), nR = count('rsn');
-  const scopeBox = h('div', { class: 'optrow' },
-    choice('scope', 'all', 'Everything', 'Material List (' + plural(nM, 'heading', 'headings') + ') and RSN Remap (' + plural(nR, 'heading', 'headings') + ')', true),
-    choice('scope', 'material', 'Material List only', plural(nM, 'heading', 'headings'), false),
-    choice('scope', 'rsn', 'RSN Remap only', plural(nR, 'heading', 'headings'), false));
+  const holds = (b) => plural(sectionsOf(b.id).length, 'heading', 'headings');
+  const scopeBox = h('div', { class: 'optrow' + (blocks.length > 5 ? ' tight' : '') },
+    choice('scope', 'all', 'Everything', blocks.length > 3 ? plural(blocks.length, 'main block', 'main blocks') + ', ' + plural(S.sections.size, 'heading', 'headings') : blocks.map(b => infoOf(b).label + ' (' + holds(b) + ')').join(' and ').replace(/ and (?=.* and )/g, ', '), true),
+    blocks.length > 1 ? blocks.map(b => choice('scope', b.id, infoOf(b).emoji + ' ' + infoOf(b).label, 'Only this main block: ' + holds(b), false)) : null);
   const layoutBox = xlsx
     ? h('div', { class: 'optrow' },
-        choice('layout', 'sheets', 'A sheet for every main heading', 'Its subheadings stand one under another, each with its own column names and totals. An Overview sheet links to them all.', true),
-        choice('layout', 'stacked', 'One sheet for each list', 'All headings and their subheadings one under another.', false))
+        choice('layout', 'sheets', 'A sheet for every heading', 'Its subheadings stand one under another, each with its own column names and totals. An Overview sheet links to them all.', true),
+        choice('layout', 'stacked', 'One sheet for each main block', 'All headings and their subheadings one under another.', false))
     : h('div', { class: 'optrow' },
         choice('orient', 'landscape', 'A4 landscape', 'Best for wide tables. Recommended.', true),
         choice('orient', 'portrait', 'A4 portrait', 'For tables with few columns.', false));
@@ -3012,9 +3291,14 @@ function onClick(e) {
   const act = b.dataset.act;
   const c = ctxOf(b);
   switch (act) {
-    case 'home': e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
+    case 'home': e.preventDefault(); goHome(); break;
     case 'tab': openList(b.dataset.m); break;
-    case 'new-sec': closeDrawer(); newSectionDialog(UI.module); break;
+    case 'new-sec': closeDrawer(); newSectionDialog(b.dataset.m || UI.module); break;
+    case 'new-block': closeDrawer(); newBlockDialog(b.dataset.kind); break;
+    case 'edit-block': editBlockDialog(blockOf(b.dataset.id)); break;
+    case 'block-menu': blockMenu(b, blockOf(b.dataset.id)); break;
+    case 'fold-blocks': UI.blocksOpen = !UI.blocksOpen; saveUi(); renderRail(); break;
+    case 'restore': $('#restore-input').click(); break;
     case 'new-sub': newSubDialog(c.head); break;
     case 'open-head': openHead(b.dataset.id); break;
     case 'go-sub': { closeDrawer(); const t = tableOf(b.dataset.id); if (!t) break; if (UI.collapsed.delete(t.id)) { saveUi(); rerenderSection(t.id, null); } showSub(t); break; }
@@ -3085,6 +3369,137 @@ function bindEvents() {
 }
 
 /* ===================================================================
+   05 · main blocks: creating, changing, ordering and deleting them, and
+        moving a heading from one to another
+   =================================================================== */
+/* Two names that differ only in case, emoji or spaces read as the same one. */
+const nameKey = (t) => { const s = String(t || '').toLowerCase(); return s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim() || s.trim(); };
+const blockNamed = (title, not) => S.meta.blocks.find(b => b !== not && nameKey(b.title) === nameKey(title)) || null;
+
+/* The dialog that creates a main block, or changes one. Gives back what was
+   chosen, { title, emoji, kind, columns }, or nothing. */
+async function blockDialog({ block = null, kind = 'material' } = {}) {
+  const was = infoOf(block); if (block) kind = was.kind;
+  const draft = { title: block ? was.label : '', emoji: block ? block.emoji : '', kind };
+  const err = h('div', { class: 'err', role: 'alert' }), dup = h('div', { class: 'hint-t' });
+  const emo = h('button', { class: 'emo-pick', type: 'button', 'aria-label': 'Emoji for this main block', title: 'Pick an emoji' });
+  const drawEmo = () => { emo.textContent = draft.emoji || KINDS[draft.kind].emoji; };
+  emo.onclick = () => emojiPicker(emo, (e) => { draft.emoji = e; drawEmo(); }, { allowClear: true });
+  drawEmo();
+  const name = h('input', { class: 'inp inp-big', value: draft.title, maxlength: BLOCK_NAME_MAX, placeholder: 'e.g. Material handovers, RSN changes, Tools', 'aria-label': 'Name of the main block', autocomplete: 'off', spellcheck: 'false', autofocus: true, oninput: () => {
+    draft.title = name.value.trim(); name.classList.remove('invalid'); err.textContent = '';
+    const same = draft.title && blockNamed(draft.title, block); dup.textContent = same ? '⚠️ The main block ' + quote(infoOf(same).label) + ' already exists. You can still use this name.' : '';
+  } });
+  /* each kind keeps its own rows of columns while the dialog is open, so trying another one loses nothing */
+  const usual = (k) => block && k === was.kind ? blockColumns(block.id) : clone(COMMON_COLUMNS[k]);
+  const others = S.meta.blocks.filter(b => b !== block).map(b => ({ id: b.id, label: 'Same columns as ' + quote(infoOf(b).label), columns: blockColumns(b.id) }));
+  const cols = columnsField('Columns a new heading starts with', [{ id: '', label: block ? 'The columns it has now' : 'Start from the usual columns', columns: usual(kind) }, ...others]);
+  const kept = {};
+  const kinds = h('div', { class: 'kinds', role: 'radiogroup', 'aria-label': 'What goes in it' });
+  const pick = (k, focus) => {
+    if (k !== draft.kind) { kept[draft.kind] = cols.swap(kept[k] || usual(k).map(c => ({ ...c, on: c.on !== false }))); draft.kind = k; drawEmo(); }
+    drawKinds(); if (focus) kinds.querySelector('[aria-checked="true"]').focus();
+  };
+  const drawKinds = () => kinds.replaceChildren(...KIND_ORDER.map(k => h('button', { class: 'typecard kind', type: 'button', role: 'radio', 'data-kind': k, 'aria-checked': String(draft.kind === k), tabindex: draft.kind === k ? '0' : '-1', onclick: () => pick(k, true) }, h('span', { class: 'kind-em', 'aria-hidden': 'true', text: KINDS[k].emoji }), h('span', {}, h('b', { text: KINDS[k].name }), h('small', { text: KINDS[k].holds })))));
+  kinds.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); pick(KIND_ORDER[(KIND_ORDER.indexOf(draft.kind) + d + KIND_ORDER.length) % KIND_ORDER.length], true); });
+  drawKinds();
+  const n = block ? sectionsOf(block.id).length : 0;
+  const ok = await openDialog({
+    title: block ? 'Change the main block ' + quote(was.label) : 'Create a main block?',
+    sub: block ? (n ? 'The headings that are in it keep the columns they have.' : 'Nothing changes until you press Save.') : 'Name it and choose what goes in it. After that you add headings and subheadings inside. Nothing is created until you press Create.',
+    icon: 'i-layers', size: 'wide', label: block ? 'without changing' : 'without creating',
+    body: [
+      h('div', { class: 'field' }, h('span', { class: 'flabel', text: 'Name of the main block' }), h('div', { class: 'namebox' }, emo, name), dup),
+      h('div', { class: 'field' }, h('span', { class: 'flabel', text: 'What goes in it' }), kinds),
+      cols.el, err,
+    ],
+    actions: [
+      { note: h('span', {}, ico('i-lock'), ' Saved only on this computer') },
+      { label: 'Cancel', value: null },
+      { label: block ? 'Save' : 'Create main block', kind: 'primary', icon: 'i-check', run: () => {
+        if (!draft.title) { name.classList.add('invalid'); err.textContent = 'Type a name for the main block. It appears on the left and in the downloads.'; name.focus(); return false; }
+        err.textContent = cols.problem(); return !err.textContent;
+      } },
+    ],
+    onOpen: () => { name.focus(); if (block) name.select(); },
+  });
+  return ok ? { title: draft.title, emoji: draft.emoji || KINDS[draft.kind].emoji, kind: draft.kind, columns: cols.picks() } : null;
+}
+async function newBlockDialog(kind) {
+  const d = await blockDialog({ kind: KINDS[kind] ? kind : undefined }); if (!d) return;
+  const b = makeBlock(d);
+  S.meta.blocks.push(b); S.meta.order[b.id] = []; Saver.meta();
+  dropSearch(); UI.module = b.id; saveUi(); renderAll(); window.scrollTo(0, 0); syncHash(true);
+  const next = $('#view [data-act="new-sec"]'); if (next) next.focus({ preventScroll: true });
+  toast('Created ' + blockLabel(b) + '.', { ms: 4200, sub: 'Now create its first heading, or upload a file into it.' });
+}
+async function editBlockDialog(b) {
+  if (!b) return;
+  const d = await blockDialog({ block: b }); if (!d) return;
+  const before = { title: b.title, emoji: b.emoji, kind: b.kind, columns: b.columns };
+  const set = (x) => { Object.assign(b, x, { updated: Date.now() }); Saver.meta(); renderAll({ keepScroll: true }); scanDups(); };
+  set(d);
+  toast('Changed ' + blockLabel(b) + '.', { action: 'Undo', onAction: () => set(before) });
+}
+function moveBlock(b, d) {
+  const a = S.meta.blocks, i = a.indexOf(b), j = i + d; if (i < 0 || j < 0 || j >= a.length) return;
+  a.splice(i, 1); a.splice(j, 0, b); Saver.meta(); renderAll({ keepScroll: true });
+}
+async function deleteBlock(b) {
+  const M = infoOf(b), heads = sectionsOf(b.id), st = moduleStats(b.id), label = blockLabel(b);
+  if (heads.length && !await confirmDialog({
+    title: 'Delete ' + label + '?',
+    message: h('span', {}, 'This removes ' + quote(M.label) + ' with its ', h('b', { text: plural(heads.length, 'heading', 'headings') }), st.photos ? ', ' : ' and ', h('b', { text: plural(st.rows, M.one, M.many) }), andPhotos(st.photos), ' from this computer. You can undo straight after; after a refresh it is gone for good, so download a backup first if you may need it.'),
+    confirm: 'Delete main block',
+  })) return;
+  const a = S.meta.blocks, i = a.indexOf(b), order = S.meta.order[b.id], open = UI.module === b.id; if (i < 0) return;
+  a.splice(i, 1); delete S.meta.order[b.id];
+  for (const s of heads) { S.sections.delete(s.id); Saver.remove(s.id); }
+  if (open) UI.module = (a[i] || a[i - 1] || { id: '' }).id;
+  Saver.meta(); saveUi(); renderAll(); window.scrollTo(0, 0); syncHash(); scanDups();
+  toast('Deleted ' + label + '.', { ms: 9000, action: 'Undo', onAction: () => {
+    a.splice(Math.min(i, a.length), 0, b); S.meta.order[b.id] = order;
+    for (const s of heads) { S.sections.set(s.id, s); Saver.touch(s.id); }
+    if (open) { dropSearch(); UI.module = b.id; } Saver.meta(); saveUi(); renderAll(); syncHash(); scanDups();
+  } });
+}
+function blockMenu(btn, b) {
+  if (!b) return;
+  const i = S.meta.blocks.indexOf(b), none = !sectionsOf(b.id).length;
+  menu(btn, [
+    { label: infoOf(b).label, header: true },
+    { label: 'New heading…', icon: 'i-plus', run: () => { closeDrawer(); newSectionDialog(b.id); } },
+    { label: 'Change name, emoji or columns…', icon: 'i-pencil', run: () => { closeDrawer(); editBlockDialog(b); } },
+    '-',
+    { label: 'Move up', icon: 'i-arrow-up', disabled: i <= 0, run: () => moveBlock(b, -1) },
+    { label: 'Move down', icon: 'i-arrow-down', disabled: i >= S.meta.blocks.length - 1, run: () => moveBlock(b, 1) },
+    '-',
+    { label: 'Download this main block as Excel', icon: 'i-xlsx', disabled: none, run: () => runExport('xlsx', { scope: b.id, layout: 'sheets', photos: true, photoSheet: true }) },
+    { label: 'Download this main block as PDF', icon: 'i-pdf', disabled: none, run: () => runExport('pdf', { scope: b.id, orientation: 'landscape', photos: true, photoPages: true }) },
+    { label: 'Upload a file into this main block…', icon: 'i-upload', run: () => pickUpload({ blockId: b.id }) },
+    '-',
+    { label: 'Delete this main block…', icon: 'i-trash', danger: true, run: () => { closeDrawer(); deleteBlock(b); } },
+  ], { align: 'end' });
+}
+
+/* A heading goes to another main block with everything in it. */
+async function moveHeadDialog(head) {
+  const from = blockOf(head.module), to0 = S.meta.blocks.filter(b => b !== from); if (!to0.length) return;
+  const box = h('div', { class: 'choice' }, to0.map((b, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: 'toblock', value: b.id, checked: k === 0 }), h('span', {}, h('b', { text: infoOf(b).emoji + ' ' + infoOf(b).label }), h('small', { text: plural(sectionsOf(b.id).length, 'heading', 'headings') })))));
+  const ok = await openDialog({
+    title: 'Move ' + quote(headTitle(head)) + ' to another main block?', sub: 'It leaves ' + quote(infoOf(from).label) + ' with its subheadings, columns, entries and photos, and goes below the other headings there.',
+    icon: 'i-layers', size: 'narrow', label: 'without moving', body: box,
+    actions: [{ label: 'Cancel', value: false }, { label: 'Move', kind: 'primary', icon: 'i-check', value: true }],
+  });
+  if (!ok) return;
+  const to = blockOf(box.querySelector('input:checked').value); if (!to) return;
+  const a = S.meta.order[from.id], at = a.indexOf(head.id);
+  const put = (b, i) => { const o = S.meta.order[head.module]; o.splice(o.indexOf(head.id), 1); head.module = b.id; S.meta.order[b.id].splice(i, 0, head.id); Saver.meta(); touch(head); openHead(head.id); scanDups(); };
+  put(to, S.meta.order[to.id].length);
+  toast('Moved the heading ' + quote(headTitle(head)) + ' to ' + blockLabel(to) + '.', { ms: 9000, action: 'Undo', onAction: () => { if (blockOf(from.id)) put(from, at); } });
+}
+
+/* ===================================================================
    06 · shared by the downloads: what goes in, images, file names,
         backup and restore
    =================================================================== */
@@ -3095,7 +3510,7 @@ function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 const safeFile = (s) => String(s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140) || 'Download';
-/* A scope is 'all', a list ('material', 'rsn'), or { headId[, subId] }. */
+/* A scope is 'all', the id of a main block, or { headId[, subId] }. */
 function scopeOne(scope) {
   if (typeof scope !== 'object') return null;
   const head = S.sections.get(scope.headId); if (!head) return null;
@@ -3104,22 +3519,24 @@ function scopeOne(scope) {
 function exportFileName(opts, ext) {
   const o = scopeOne(opts.scope);
   const base = o ? headTitle(o.head) + (o.sub && o.sub.title.trim() ? ' - ' + o.sub.title.trim() : '')
-    : opts.scope === 'material' ? APP.name + ' - Material List' : opts.scope === 'rsn' ? APP.name + ' - RSN Remap' : APP.name;
+    : opts.scope === 'all' ? APP.name : APP.name + ' - ' + blockInfo(opts.scope).label;
   return safeFile(base + ' - ' + longDate(new Date())) + '.' + ext;
 }
 function scopeText(scope) {
   const o = scopeOne(scope);
   if (o) { const t = secLabel(o.sub || o.head); return t[0].toUpperCase() + t.slice(1); }
-  return scope === 'material' ? 'Material List only' : scope === 'rsn' ? 'RSN Remap only' : 'Everything: Material List and RSN Remap';
+  if (scope !== 'all') return blockInfo(scope).label + ' only';
+  const all = S.meta.blocks.map(b => infoOf(b).label);
+  return 'Everything' + (all.length ? ': ' + (all.length > 3 ? all.length + ' main blocks' : joinAnd(all)) : '');
 }
-/* Groups by list; inside each its headings in screen order, and inside each
+/* Groups by main block; inside each its headings in screen order, and inside each
    heading its tables with the rows that have something in them. */
 function collectExport(scope) {
   const o = scopeOne(scope);
-  const mods = o ? [o.head.module] : scope === 'all' ? ['material', 'rsn'] : [scope];
+  const mods = o ? [o.head.module] : scope === 'all' ? S.meta.blocks.map(b => b.id) : [scope];
   return mods.map(m => {
     const heads = (o ? [o.head] : sectionsOf(m)).map(head => prepHead(head, o && o.sub));
-    return { module: m, M: MODULES[m], heads, items: heads.flatMap(H => H.items) };
+    return { module: m, M: blockInfo(m), tone: blockTone(m), block: blockOf(m), heads, items: heads.flatMap(H => H.items) };
   });
 }
 function prepHead(head, only) {
@@ -3149,18 +3566,26 @@ function photosOf(items) {
   return out;
 }
 function exportTotals(groups) {
-  const zero = () => ({ headings: 0, subs: 0, rows: 0, qty: 0, photos: 0, changed: 0, dups: 0 });
-  const t = { material: zero(), rsn: zero() };
+  const t = { headings: 0, subs: 0, rows: 0, qty: 0, photos: 0, changed: 0, dups: 0 };
   for (const g of groups) {
-    const x = t[g.module]; x.headings += g.heads.length; x.subs += g.items.length;
-    for (const it of g.items) for (const k of ['rows', 'qty', 'photos', 'changed', 'dups']) x[k] += it.st[k];
+    t.headings += g.heads.length; t.subs += g.items.length;
+    for (const it of g.items) for (const k of ['rows', 'qty', 'photos', 'changed', 'dups']) t[k] += it.st[k];
   }
   return t;
 }
+/* The rows of numbers a report opens with: one for each main block, or with
+   more than most of them one for all together. A tile is [name, number, 'ok' or 'warn']. */
+function tileRows(groups, most) {
+  if (groups.length > most) { const t = exportTotals(groups); return [{ name: 'All main blocks', tone: BLOCK_TONES[0], tiles: [['Main blocks', groups.length], ['Headings', t.headings], ['Entries', t.rows], ['Photos', t.photos]] }]; }
+  return groups.map(g => {
+    const t = exportTotals([g]);
+    return { name: g.M.label, tone: g.tone, tiles: g.M.rsn ? [['Headings', t.headings], ['RSN pairs', t.rows], ['Changed RSNs', t.changed], ['Repeated RSNs', t.dups, t.dups ? 'warn' : 'ok']] : [['Headings', t.headings], ['Entries', t.rows], ['Total quantity', t.qty], ['Photos', t.photos]] };
+  });
+}
 /* "3 headings with 5 subheadings" for the message after a download. */
 function exportWhat(groups) {
-  const t = exportTotals(groups), n = t.material.headings + t.rsn.headings, b = t.material.subs + t.rsn.subs;
-  return n ? plural(n, 'heading', 'headings') + (b ? ' with ' + plural(b, 'subheading', 'subheadings') : '') : 'Nothing to list yet';
+  const t = exportTotals(groups);
+  return t.headings ? plural(t.headings, 'heading', 'headings') + (t.subs ? ' with ' + plural(t.subs, 'subheading', 'subheadings') : '') : 'Nothing to list yet';
 }
 /* Plain text of a cell as it should read in a report. */
 function cellText(col, v, n) {
@@ -3246,16 +3671,16 @@ async function restoreBackup(file) {
   let data;
   try { data = JSON.parse(await file.text()); } catch (e) { toast('That file is not a backup from this page.', { kind: 'err', sub: 'Pick a .json file made with “Download a backup file”.' }); return; }
   if (!data || data.format !== 'skyworth-material-rsn-register-backup' || !Array.isArray(data.sections)) { toast('That file is not a backup from this page.', { kind: 'err', sub: 'Pick a .json file made with “Download a backup file”.' }); return; }
-  const secs = data.sections.filter(s => s && s.id && (s.module === 'material' || s.module === 'rsn')).map(s => normalizeSection(clone(s))); // one from before 2.0.0 gets its subheading here
-  const nM = secs.filter(s => s.module === 'material').length, nR = secs.length - nM;
+  const secs = data.sections.filter(s => s && s.id).map(s => normalizeSection(clone(s))); // one from before 2.0.0 gets its subheading here
+  const blocks = blocksFor(data.meta && data.meta.blocks, secs); // before 3.0.0 there were two lists: each that holds something becomes a main block
   const nSubs = secs.reduce((n, s) => n + s.subs.length, 0), nRows = secs.reduce((n, s) => n + headStats(s).rows, 0);
   const nP = (data.photos || []).length;
   const mode = await openDialog({
     title: 'Restore this backup?', icon: 'i-restore', size: 'narrow',
     sub: 'Made ' + (data.exported ? longDateTime(data.exported) : 'on an unknown date') + '.',
     body: [
-      h('p', { class: 'msg' }, 'It holds ', h('b', { text: plural(nM, 'heading', 'headings') }), ' in the Material List, ', h('b', { text: plural(nR, 'heading', 'headings') }), ' in RSN Remap, with ', plural(nSubs, 'subheading', 'subheadings') + ', ', plural(nRows, 'row', 'rows'), ' and ', plural(nP, 'photo', 'photos'), '.'),
-      h('p', { class: 'msg' }, h('b', { text: 'Add alongside' }), ' keeps what is on this page and adds the backup after it. ', h('b', { text: 'Replace everything' }), ' clears this page first.'),
+      h('p', { class: 'msg' }, 'It holds ', h('b', { text: plural(blocks.length, 'main block', 'main blocks') }), blocks.length && blocks.length < 5 ? ' (' + joinAnd(blocks.map(b => infoOf(b).label)) + ')' : '', ' and ', h('b', { text: plural(secs.length, 'heading', 'headings') }), ', with ', plural(nSubs, 'subheading', 'subheadings') + ', ', plural(nRows, 'row', 'rows'), ' and ', plural(nP, 'photo', 'photos'), '.'),
+      h('p', { class: 'msg' }, h('b', { text: 'Add alongside' }), ' keeps what is on this page and adds the backup after it; main blocks with the same name are joined. ', h('b', { text: 'Replace everything' }), ' clears this page first.'),
     ],
     actions: [{ label: 'Cancel', value: null }, { label: 'Replace everything', kind: 'danger', value: 'replace' }, { label: 'Add alongside', kind: 'primary', value: 'add' }],
   });
@@ -3271,20 +3696,26 @@ async function restoreBackup(file) {
     }
     if (mode === 'replace') {
       for (const id of [...S.sections.keys()]) Saver.remove(id);
-      S.sections.clear(); S.meta.order = { material: [], rsn: [] };
+      S.sections.clear(); S.meta.blocks = []; S.meta.order = {};
     }
-    const order = data.meta && data.meta.order ? data.meta.order : { material: [], rsn: [] };
-    const byOrder = (m) => { const ids = order[m] || []; return secs.filter(s => s.module === m).sort((a, b) => (ids.indexOf(a.id) + 1 || 1e9) - (ids.indexOf(b.id) + 1 || 1e9)); };
-    for (const m of ['material', 'rsn']) for (const s of byOrder(m)) {
-      if (S.sections.has(s.id)) s.id = uid('s');
-      for (const b of s.subs) if (tableOf(b.id)) b.id = uid('b'); // the same backup added twice: the copies are tables of their own
-      S.sections.set(s.id, s); S.meta.order[m].push(s.id); Saver.touch(s.id);
+    const order = data.meta && data.meta.order || {};
+    for (const b of blocks) {
+      const ids = order[b.id] || [], mine = secs.filter(s => s.module === b.id).sort((x, y) => (ids.indexOf(x.id) + 1 || 1e9) - (ids.indexOf(y.id) + 1 || 1e9));
+      let to = blockOf(b.id) || blockTitled(b.title);
+      if (!to) { to = b; S.meta.blocks.push(b); S.meta.order[b.id] = []; }
+      for (const s of mine) {
+        if (S.sections.has(s.id)) s.id = uid('s');
+        for (const x of s.subs) if (tableOf(x.id)) x.id = uid('b'); // the same backup added twice: the copies are tables of their own
+        s.module = to.id; S.sections.set(s.id, s); S.meta.order[to.id].push(s.id); Saver.touch(s.id);
+      }
     }
+    if (!blockOf(UI.module)) UI.module = S.meta.blocks.length === 1 ? S.meta.blocks[0].id : '';
+    saveUi();
     Saver.meta();
     await Saver.flush();
     prog.close();
-    renderAll(); scanDups();
-    toast(mode === 'replace' ? 'Replaced everything with the backup.' : 'Added the backup alongside what was here.', { sub: plural(secs.length, 'heading', 'headings') + ' with ' + plural(nSubs, 'subheading', 'subheadings') + ' restored.' });
+    dropSearch(); renderAll(); syncHash(); scanDups();
+    toast(mode === 'replace' ? 'Replaced everything with the backup.' : 'Added the backup alongside what was here.', { sub: plural(blocks.length, 'main block', 'main blocks') + ', ' + plural(secs.length, 'heading', 'headings') + ' and ' + plural(nSubs, 'subheading', 'subheadings') + ' restored.' });
   } catch (err) { prog.close(); toast('The backup could not be restored.', { kind: 'err', sub: String(err && err.message || err) }); }
 }
 
@@ -3365,7 +3796,8 @@ async function exportXlsx(opts, progress) {
 
   const page = (list) => ({
     pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: 0.35, right: 0.35, top: 0.45, bottom: 0.55, header: 0.2, footer: 0.25 } },
-    headerFooter: { oddFooter: '&L&8' + (list ? list + ' · ' : '') + APP.name + ' · Version ' + APP.version + '&C&8&A&R&8Page &P of &N' },
+    /* the foot of a printed page names the main block; & starts a code there, and a number right after the size would be read as part of it */
+    headerFooter: { oddFooter: '&L&8' + (list ? (/^\d/.test(list) ? ' ' : '') + list.replace(/&/g, '&&') + ' · ' : '') + APP.name + ' · Version ' + APP.version + '&C&8&A&R&8Page &P of &N' },
   });
 
   /* ---------- Overview ---------- */
@@ -3382,7 +3814,7 @@ async function exportXlsx(opts, progress) {
     const lone = p.heads.length === 1 && tables.length === 1 ? tables[0] : null;
     const keep = p.heads.length > 1 ? 0 : lone ? headRowsOf(H0) + (lone.name ? 2 : 1) : 1;
     const ws = wb.addWorksheet(p.name, {
-      properties: { tabColor: { argb: argb(p.group ? (p.group.module === 'rsn' ? '#018abe' : '#02457a') : H0.acc.deep) } },
+      properties: { tabColor: { argb: argb(p.group ? p.group.tone.tab : H0.acc.deep) } },
       views: [keep ? { state: 'frozen', ySplit: keep, topLeftCell: 'A' + (keep + 1), activeCell: 'A' + (keep + 1), showGridLines: false } : { showGridLines: false }],
       ...page(H0.M.label),
     });
@@ -3724,25 +4156,22 @@ function writeOverview(ws, groups, where, { logoW, logoB, now, opts, large, phot
   s.alignment = { indent: 1, vertical: 'middle' };
   ws.getRow(2).height = 22;
   ws.getRow(3).height = 10;
-  /* Tiles, four per module under the module's name, each one column wide.
-     With both modules the two groups sit either side of an empty column, so
-     the strip spans the page evenly. */
-  const t = exportTotals(groups);
-  const has = (m) => groups.some(g => g.module === m);
-  const sets = [];
-  if (has('material')) sets.push([MODULES.material.label, '#02457a', [['Headings', t.material.headings, '#001b48', '#e1e6ef'], ['Entries', t.material.rows, '#02457a', '#e0eaf3'], ['Total quantity', t.material.qty, '#016e98', '#dceef5'], ['Photos', t.material.photos, '#02457a', '#d6e8ee']]]);
-  if (has('rsn')) sets.push([MODULES.rsn.eyebrow, '#016e98', [['Headings', t.rsn.headings, '#001b48', '#e1e6ef'], ['RSN pairs', t.rsn.rows, '#02457a', '#e0eaf3'], ['Changed RSNs', t.rsn.changed, '#016e98', '#dceef5'], ['Repeated RSNs', t.rsn.dups, t.rsn.dups ? '#b45309' : '#047857', t.rsn.dups ? '#fff7e4' : '#e8faf2']]]);
-  sets.forEach(([name, modInk, tiles], gi) => {
-    const c0 = L + gi * 5;
-    ws.mergeCells(4, c0, 4, c0 + 3);
-    const cap = ws.getCell(4, c0);
+  /* Tiles, four for each main block under its name, each one column wide. Two
+     main blocks sit either side of an empty column, so the strip spans the
+     page evenly; more go on below, and past four one row sums them all up. */
+  const INKS = [['#001b48', '#e1e6ef'], ['#02457a', '#e0eaf3'], ['#016e98', '#dceef5'], ['#02457a', '#d6e8ee']], MARK = { warn: ['#b45309', '#fff7e4'], ok: ['#047857', '#e8faf2'] };
+  const sets = tileRows(groups, 4), T0 = 4;
+  sets.forEach(({ name, tone, tiles }, gi) => {
+    const c0 = L + (gi % 2) * 5, top = T0 + (gi >> 1) * 4, modInk = tone.ink;
+    ws.mergeCells(top, c0, top, c0 + 3);
+    const cap = ws.getCell(top, c0);
     cap.value = name;
     cap.font = { name: XL.font, size: 10.5, bold: true, color: { argb: argb(modInk) } };
     cap.alignment = { vertical: 'bottom', horizontal: 'left' };
     cap.border = { bottom: { style: 'thin', color: { argb: argb(modInk) } } };
-    tiles.forEach(([label, val, ink, tint], i) => {
-      const c = c0 + i;
-      const a = ws.getCell(5, c), v = ws.getCell(6, c);
+    tiles.forEach(([label, val, mark], i) => {
+      const c = c0 + i, [ink, tint] = MARK[mark] || INKS[i];
+      const a = ws.getCell(top + 1, c), v = ws.getCell(top + 2, c);
       a.value = label; v.value = val;
       a.font = { name: XL.font, size: 9, bold: true, color: { argb: argb(ink) } };
       v.font = { name: XL.font, size: 18, bold: true, color: { argb: 'FF001B48' } };
@@ -3754,35 +4183,37 @@ function writeOverview(ws, groups, where, { logoW, logoB, now, opts, large, phot
       }
     });
   });
-  ws.getRow(4).height = 22; ws.getRow(5).height = 20; ws.getRow(6).height = 30; ws.getRow(7).height = 14;
+  const strips = Math.max(1, Math.ceil(sets.length / 2));
+  for (let k = 0; k < strips; k++) [22, 20, 30, 14].forEach((ht, i) => { ws.getRow(T0 + k * 4 + i).height = ht; });
+  const R0 = T0 + strips * 4; // the title of the list, then its column names, then the list
   // the list of everything, with links; [first column, last column] per field
-  ws.mergeCells(8, L, 8, last);
-  const lt = ws.getCell(8, L); lt.value = 'Everything in this file'; lt.font = { name: XL.font, size: 12, bold: true, color: { argb: 'FF001B48' } };
-  ws.getRow(8).height = 22;
+  ws.mergeCells(R0, L, R0, last);
+  const lt = ws.getCell(R0, L); lt.value = 'Everything in this file'; lt.font = { name: XL.font, size: 12, bold: true, color: { argb: 'FF001B48' } };
+  ws.getRow(R0).height = 22;
   const F = [[2, 2], [3, 4], [5, 5], [6, 6], [7, 7], [8, 9], [10, 10]];
   const numeric = (i) => i >= 2 && i <= 4;
-  const heads = ['List', 'Heading and its subheadings', 'Rows', 'Total quantity', 'Photos', 'Last updated', 'Go to'];
+  const heads = ['Main block', 'Heading and its subheadings', 'Rows', 'Total quantity', 'Photos', 'Last updated', 'Go to'];
   heads.forEach((x, i) => {
-    if (F[i][0] !== F[i][1]) ws.mergeCells(9, F[i][0], 9, F[i][1]);
-    const c = ws.getCell(9, F[i][0]);
+    if (F[i][0] !== F[i][1]) ws.mergeCells(R0 + 1, F[i][0], R0 + 1, F[i][1]);
+    const c = ws.getCell(R0 + 1, F[i][0]);
     c.value = x; c.font = { name: XL.font, size: 10, bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = solid('#02457a');
     c.alignment = { vertical: 'middle', horizontal: numeric(i) ? 'right' : 'left', indent: numeric(i) ? 0 : 1 };
     c.border = { bottom: { style: 'medium', color: { argb: 'FF018ABE' } } };
   });
-  ws.getRow(9).height = 24;
-  const first = 10;
+  ws.getRow(R0 + 1).height = 24;
+  const first = R0 + 2;
   let r = first;
   const put = (g, { text, st, updated, w, sub, vivid }) => {
-    const modInk = g.module === 'rsn' ? '#016e98' : '#02457a', modTint = g.module === 'rsn' ? '#dceef5' : '#d6e8ee';
+    const modInk = g.tone.ink, modTint = g.tone.tint, name = g.M.emoji + '  ' + g.M.label;
     const u = updated ? new Date(updated) : null;
-    const vals = [sub ? null : g.M.label, text, st.rows, st.qtyCols ? st.qty : null, st.photos, u ? new Date(Date.UTC(u.getFullYear(), u.getMonth(), u.getDate())) : null, null];
+    const vals = [sub ? null : name, text, st.rows, st.qtyCols ? st.qty : null, st.photos, u ? new Date(Date.UTC(u.getFullYear(), u.getMonth(), u.getDate())) : null, null];
     vals.forEach((v, i) => {
       if (F[i][0] !== F[i][1]) ws.mergeCells(r, F[i][0], r, F[i][1]);
       const c = ws.getCell(r, F[i][0]);
       if (v != null) c.value = v;
       c.font = { name: XL.font, size: sub ? 9.5 : 10, color: { argb: sub ? 'FF263D63' : 'FF001B48' }, bold: i === 1 && !sub };
       c.border = { bottom: { style: 'thin', color: { argb: XL.line } } };
-      c.alignment = { vertical: 'middle', horizontal: numeric(i) ? 'right' : 'left', indent: numeric(i) ? 0 : i === 1 && sub ? 3 : 1, wrapText: i === 1 };
+      c.alignment = { vertical: 'middle', horizontal: numeric(i) ? 'right' : 'left', indent: numeric(i) ? 0 : i === 1 && sub ? 3 : 1, wrapText: i < 2 };
       if (typeof v === 'number') c.numFmt = numFmtOf(v);
       if (v instanceof Date) c.numFmt = XL.dateFmt;
     });
@@ -3793,7 +4224,7 @@ function writeOverview(ws, groups, where, { logoW, logoB, now, opts, large, phot
       lc.value = goTo(w.sheet, 'A' + w.row, sub ? 'Open' : 'Open sheet');
       lc.font = { name: XL.font, size: sub ? 9.5 : 10, bold: !sub, underline: true, color: { argb: 'FF02457A' } };
     }
-    ws.getRow(r).height = Math.min(XL_MAX_ROW, Math.max(sub ? 19 : 23, estLines(text, 0, { px: colPx(widths[2]) + colPx(widths[3]) - (sub ? 18 : 0), bold: !sub }) * 13 + 8));
+    ws.getRow(r).height = Math.min(XL_MAX_ROW, Math.max(sub ? 19 : 23, estLines(text, 0, { px: colPx(widths[2]) + colPx(widths[3]) - (sub ? 18 : 0), bold: !sub }) * 13 + 8, sub ? 0 : estLines(name, 0, { px: colPx(widths[1]) - 10, bold: true }) * 13 + 8));
     r++;
   };
   for (const g of groups) for (const H of g.heads) {
@@ -3845,7 +4276,7 @@ const normName = (s) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu
    the emoji of a heading's name. */
 const normTitle = (s) => String(s ?? '').replace(/\p{Extended_Pictographic}|️|‍|[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
 /* The heading already on the page that a name points to: the same name, or
-   in RSN Remap the same DDR and eMMC when those are all it goes by, also
+   among RSN pairs the same DDR and eMMC when those are all it goes by, also
    written as a name, "Zentel + Sandisk". */
 function comboKey(d) {
   const t = String(d.title || '').trim(), m = t && !parseCombo(t) && /^(.+?)\s+\+\s+(.+)$/s.exec(t);
@@ -3855,7 +4286,7 @@ function comboKey(d) {
 function sameHeading(module, d) {
   const n = normTitle(d.title), list = sectionsOf(module);
   const named = n && list.find(s => normTitle(s.title) === n); if (named) return named;
-  const key = module === 'rsn' && comboKey(d);
+  const key = (blockInfo(module).rsn || comboText(d)) && comboKey(d);
   return (key && list.find(s => comboKey(s) === key)) || null;
 }
 const isEmptyCol = (t, i) => t.rows.every(r => r[i] == null || (Array.isArray(r[i]) && !r[i].length));
@@ -3952,11 +4383,13 @@ function intoPreview(t, target, map, types, mode) {
 }
 
 /* plans, one for every heading of the file:
-     { module, target: 'new' or a heading's id, head: { title, ddr, emmc, emoji, note },
+     { module: a main block's id, block: the one to make instead, or null, target: 'new' or a heading's id, head: { title, ddr, emmc, emoji, note },
        tables: [{ table, types, sub: 'new' or a subheading's id, title, map, mode: 'append' | 'replace' }] } */
 async function applyImport(plans) {
-  const res = { was: { module: UI.module, open: { ...UI.open } }, first: null, heads: [], subs: [], touched: [], notes: [], appended: [], replaced: [], tables: 0,
-    skipped: { material: 0, rsn: 0 }, rowsBy: { material: 0, rsn: 0 }, photoIds: [], failedPhotos: 0 };
+  const res = { was: { module: UI.module, open: { ...UI.open } }, first: null, blocks: [], heads: [], subs: [], touched: [], notes: [], appended: [], replaced: [], tables: 0,
+    skipped: new Map(), rowsBy: new Map(), photoIds: [], failedPhotos: 0 };
+  /* counted by what they are called: 3 entries, 5 RSN pairs */
+  const tally = (map, M, n) => { const x = map.get(M.many) || { one: M.one, many: M.many, n: 0 }; x.n += n; map.set(M.many, x); };
   const asNew = (t) => { const cols = t.table.columns.map((c, i) => ({ key: 'n:' + i, type: t.types[i], name: c.name, emoji: c.emoji || '', src: i, order: c.order || '' })); return { cols, keep: fileEntries(t.table, cols), skipped: 0 }; };
   /* first what each table keeps, so the photo count is right before any is made */
   const work = plans.map(plan => {
@@ -3992,23 +4425,35 @@ async function applyImport(plans) {
   };
   const newTable = async (w, module, title) => {
     const columns = w.cols.map(c => ({ id: uid('c'), name: c.name, type: c.type, emoji: c.emoji }));
-    importRoles(columns, module);
+    importRoles(columns, blockInfo(module).rsn);
     const ids = new Map(w.cols.map((c, i) => [c.key, columns[i].id]));
     const rows = await makeRows(w, c => ids.get(c.key));
-    res.rowsBy[module] += rows.length; res.tables++;
+    tally(res.rowsBy, blockInfo(module), rows.length); res.tables++;
     return { id: uid('b'), title, emoji: w.t.table.emoji || '', columns, rows };
+  };
+  const made = new Map(); // a main block to make → the one made
+  const blockFor = (plan) => {
+    if (!plan.block) return plan.module;
+    if (!made.has(plan.block)) {
+      const n = plan.block, b = makeBlock({ title: n.title.trim(), emoji: n.emoji || KINDS[n.kind].emoji, kind: n.kind, columns: n.columns });
+      S.meta.blocks.push(b); S.meta.order[b.id] = []; made.set(n, b); res.blocks.push(b);
+    }
+    return made.get(plan.block).id;
   };
   const sofar = new Map(); // subheading id → { cols: new columns by name and kind, rows: entries } this upload put there
   try {
     for (const { plan, head, tables } of work) {
       if (!head) {
-        const module = plan.module, d = plan.head, rsn = module === 'rsn', subs = [];
+        const module = blockFor(plan), d = plan.head, M = blockInfo(module), subs = [];
         for (const w of tables) subs.push(await newTable(w, module, w.t.title));
         const accent = nextAccent(), now = Date.now();
-        const made = normalizeSection({ id: uid('s'), module, title: d.title, ddr: rsn ? d.ddr : '', emmc: rsn ? d.emmc : '', emoji: d.emoji || MODULES[module].emoji, accent, note: d.note || '', subs, created: now, updated: now });
+        const head0 = normalizeSection({ id: uid('s'), module, title: d.title, ddr: d.ddr, emmc: d.emmc, emoji: d.emoji || M.emoji, accent, note: d.note || '', subs, created: now, updated: now });
         S.meta.accentCursor = (ACCENT_CYCLE.indexOf(accent) + 1) % ACCENT_CYCLE.length;
-        S.sections.set(made.id, made); S.meta.order[module].push(made.id); Saver.touch(made.id);
-        res.heads.push(made); res.first = res.first || { head: made };
+        /* new headings in a new main block start with the columns that came in */
+        const b = plan.block && plan.block.like && blockOf(module);
+        if (b && !b.columns && head0.subs[0]) { const cols = head0.subs[0].columns.filter(c => c.name.trim()); if (cols.length) b.columns = cols.map(({ id, ...c }) => ({ ...c, on: true })); }
+        S.sections.set(head0.id, head0); S.meta.order[module].push(head0.id); Saver.touch(head0.id);
+        res.heads.push(head0); res.first = res.first || { head: head0 };
         continue;
       }
       /* a heading that is already there keeps its name, emoji, colour, place
@@ -4052,10 +4497,10 @@ async function applyImport(plans) {
           } else {
             sub.rows.push(...rows);
             const was = res.appended.find(x => x.sub === sub);
-            if (was) was.n += rows.length; else res.appended.push({ sub, module, n: rows.length });
+            if (was) was.n += rows.length; else res.appended.push({ sub, n: rows.length });
           }
           for (const r of rows) mine.rows.add(r);
-          res.skipped[module] += w.skipped; res.rowsBy[module] += rows.length;
+          tally(res.skipped, blockInfo(module), w.skipped); tally(res.rowsBy, blockInfo(module), rows.length);
         }
         res.first = res.first || { head, sub };
         head.updated = Date.now(); Saver.touch(head.id);
@@ -4065,11 +4510,11 @@ async function applyImport(plans) {
   Saver.meta();
   return res;
 }
-/* Quantity columns by name; in RSN Remap the Original and Modified code
+/* Quantity columns by name; among RSN pairs the Original and Modified code
    columns, by name, else the first two code columns in order. */
-function importRoles(cols, module) {
-  rolesFor(cols, module);
-  if (module !== 'rsn') return;
+function importRoles(cols, rsn) {
+  rolesFor(cols, rsn ? 'rsn' : 'material');
+  if (!rsn) return;
   const free = cols.filter(c => c.type === 'code' && !c.role);
   if (!cols.some(c => c.role === 'orig') && free.length) free.shift().role = 'orig';
   if (!cols.some(c => c.role === 'mod') && free.length) free.shift().role = 'mod';
@@ -4080,7 +4525,7 @@ function newColumnRoles(fresh, target) {
   const has = (role) => target.columns.some(c => c.role === role) || fresh.some(c => c.role === role);
   for (const c of fresh) {
     if (c.type === 'number' && IMP.qtyName.test(c.name) && !has('qty')) c.role = 'qty';
-    if (c.type === 'code' && headOf(target).module === 'rsn') {
+    if (c.type === 'code' && (M_OF(target).rsn || target.columns.some(x => x.role === 'orig' || x.role === 'mod'))) {
       if (IMP.origName.test(c.name) && !has('orig')) c.role = 'orig';
       else if (IMP.modName.test(c.name) && !has('mod')) c.role = 'mod';
     }
@@ -4094,32 +4539,51 @@ function undoImport(res) {
   const put = (head) => { if (S.sections.has(head.id)) { head.updated = Date.now(); Saver.touch(head.id); } };
   for (const { head, sub } of res.subs) { const h = sub.head || head, i = h.subs.indexOf(sub); if (i >= 0) h.subs.splice(i, 1); put(h); }
   for (const r of res.touched) { const b = tableOf(r.id); if (b) { b.columns = r.columns; b.rows = r.rows; put(b.head); } }
+  for (const b of res.blocks) { const i = S.meta.blocks.indexOf(b); if (i >= 0 && !sectionsOf(b.id).length) { S.meta.blocks.splice(i, 1); delete S.meta.order[b.id]; } } // unless something else was put into it since
   for (const n of res.notes.slice().reverse()) { n.head.note = n.note; put(n.head); }
   if (res.photoIds.length) Store.deletePhotos(res.photoIds).catch(() => {});
   Saver.meta();
   /* back to what was open before the upload */
-  UI.module = res.was.module; Object.assign(UI.open, res.was.open); saveUi();
+  UI.module = blockOf(res.was.module) ? res.was.module : ''; Object.assign(UI.open, res.was.open); saveUi();
   renderAll(); syncHash(); scanDups();
 }
 
 /* ===================================================================
    07 · the upload dialog: one card for every heading found in the file,
-        with its tables inside. Each heading becomes a new heading or goes
-        into one already there; each table becomes a new subheading or
+        with its tables inside. Each heading goes to a main block, one on
+        the page or a new one, and there becomes a new heading or goes into
+        one already there; each table becomes a new subheading or
         goes into one of that heading's.
    =================================================================== */
-/* A draft per heading: { on, where, module, file, title, ddr, emmc, target,
+/* The main blocks an upload may have to make: news holds them by a key that
+   stands in for an id until they exist. A file made by this page brings its
+   own, by name; any other file can go to one named after it. */
+function importPlaces(found, fileName) {
+  const news = new Map(), first = found.tables[0], name = trimUnits(String(fileName).replace(/\.[^.]+$/, '').replace(/[_\s]+/g, ' ').trim(), BLOCK_NAME_MAX);
+  const own = (t) => {
+    const l = t.list || { title: OLD_LISTS[t.module], kind: t.module, emoji: '', id: t.module };
+    const there = blockTitled(l.title) || l.id && blockOf(l.id); if (there) return there.id;
+    const key = 'new:' + l.title;
+    if (!news.has(key)) news.set(key, { key, title: trimUnits(l.title, BLOCK_NAME_MAX), emoji: l.emoji || KINDS[l.kind].emoji, kind: l.kind, columns: l.columns || null, like: l.kind === 'own' });
+    return key;
+  };
+  const from = new Map(); if (found.register) for (const t of found.tables) from.set(t.group, own(t));
+  const kind = found.tables.some(t => t.module === 'rsn') ? 'rsn' : first ? kindByColumns(first.columns) : 'own';
+  news.set('new:file', { key: 'new:file', title: name, emoji: '', kind, columns: null, like: true });
+  return { news, from, info: (m) => news.has(m) ? infoOf(news.get(m)) : blockInfo(m), isNew: (m) => news.has(m) };
+}
+/* A draft per heading: { on, where, module, places, file, title, ddr, emmc, target,
    why, into, tables: [{ on, table, types, sub, title, typed, map, mode }] } */
-function importDrafts(found, into) {
+function importDrafts(found, into, places) {
   const toHead = into ? S.sections.get(into.headId) : null, toSub = toHead && into.subId ? toHead.subs.find(b => b.id === into.subId) : null;
-  /* the list that is open, or the list of the heading whose menu was used: what is in the file never moves an upload elsewhere */
-  const home = toHead ? toHead.module : UI.module, groups = new Map();
+  /* the main block that is open, or the one whose menu was used: what is in the file never moves an upload elsewhere.
+     With none open, a file of this page goes back to its own main blocks and any other to the only one there is, or a new one. */
+  const home = importHome(into) || (found.register ? '' : S.meta.blocks.length === 1 ? S.meta.blocks[0].id : 'new:file'), groups = new Map();
   for (const t of found.tables) { if (!groups.has(t.group)) groups.set(t.group, []); groups.get(t.group).push(t); }
   const drafts = [...groups.values()].map(list => {
-    const { head: f, module, where, sheet } = list[0];
-    const d = { on: true, where: where || 'the sheet ' + quote(sheet), module, from: found.register ? module : home, file: f, title: f.title, ddr: f.ddr, emmc: f.emmc, target: 'new', why: '', into: '',
+    const { head: f, group, where, sheet } = list[0], from = places.from.get(group) || home;
+    const d = { on: true, where: where || 'the sheet ' + quote(sheet), module: home || from, from, places, file: f, title: f.title, ddr: f.ddr, emmc: f.emmc, target: 'new', why: '', into: '',
       tables: list.map(t => ({ on: true, table: t, types: t.columns.map(c => c.type), sub: 'new', title: t.title, typed: false, map: null, mode: 'append' })) };
-    if (module !== home) switchModule(d, home);
     /* from a ⋯ menu: that heading; else a heading of the same name */
     if (toHead) {
       d.target = toHead.id; d.why = toSub ? 'this subheading' : 'this heading'; d.into = toSub ? toSub.id : '';
@@ -4129,16 +4593,10 @@ function importDrafts(found, into) {
   for (const d of drafts) placeTables(d, drafts);
   return drafts;
 }
+/* where an upload goes when nobody says otherwise: a main block's id, or '' */
+const importHome = (into) => into && into.headId && S.sections.has(into.headId) ? S.sections.get(into.headId).module : into && blockOf(into.blockId) ? into.blockId : blockOf(UI.module) ? UI.module : '';
 const draftHead = (d) => d.target === 'new' ? null : S.sections.get(d.target) || null;
 function pointToSame(d) { const s = sameHeading(d.module, d); d.target = s ? s.id : 'new'; d.why = s ? 'name' : ''; d.into = ''; }
-/* A heading moved to the other list: the Material List has no DDR and eMMC,
-   so there they are its name. */
-function switchModule(d, to) {
-  const combo = comboText(d);
-  if (to === 'material' && !d.title.trim()) d.title = combo;
-  if (to === 'rsn' && combo && d.title === combo) d.title = '';
-  d.module = to;
-}
 /* Where each table of a heading goes: a subheading of the same name; for a
    table without a name, the only table there or the only one without a name,
    when a column fits; else a new subheading. */
@@ -4166,13 +4624,14 @@ function sendTo(t, sub) { t.sub = sub ? sub.id : 'new'; t.map = sub ? matchColum
 
 /* What the button says: "Add 4 headings, 3 subheadings and entries to 1 subheading". */
 function importLabel(drafts) {
-  let heads = 0, subs = 0; const add = new Set(), swap = new Set();
+  let heads = 0, subs = 0; const add = new Set(), swap = new Set(), made = new Set();
   for (const d of drafts) {
     const on = d.on ? d.tables.filter(t => t.on) : []; if (!on.length) continue;
+    if (d.places.isNew(d.module)) made.add(d.module);
     if (d.target === 'new') heads++; else for (const t of on) { if (t.sub === 'new') subs++; else (t.mode === 'replace' ? swap : add).add(t.sub); }
   }
   const n = (k) => plural(k, 'subheading', 'subheadings');
-  const adds = [heads ? plural(heads, 'heading', 'headings') : '', subs ? n(subs) : '', add.size ? 'entries to ' + n(add.size) : ''].filter(Boolean);
+  const adds = [made.size ? plural(made.size, 'main block', 'main blocks') : '', heads ? plural(heads, 'heading', 'headings') : '', subs ? n(subs) : '', add.size ? 'entries to ' + n(add.size) : ''].filter(Boolean);
   if (adds.length) adds[0] = 'add ' + adds[0];
   if (swap.size) adds.push('replace the entries of ' + n(swap.size));
   const said = joinAnd(adds);
@@ -4180,31 +4639,33 @@ function importLabel(drafts) {
 }
 
 async function importDialog(found, fileName, into) {
-  const drafts = importDrafts(found, into);
+  const places = importPlaces(found, fileName), drafts = importDrafts(found, into, places);
   let addBtn = null;
   const err = h('div', { class: 'err', role: 'alert' });
-  const changed = () => { if (addBtn) addBtn.querySelector('span').textContent = importLabel(drafts); err.textContent = ''; };
+  const changed = () => { if (addBtn) addBtn.querySelector('span').textContent = importLabel(drafts); err.textContent = ''; news.draw(); };
   const cards = drafts.map(d => importCard(d, drafts, found, changed));
-  const listName = (m) => m === 'rsn' ? 'RSN Remap' : 'the Material List', home = into && S.sections.get(into.headId) ? S.sections.get(into.headId).module : UI.module;
-  /* the page's own download can hold both lists: say so, and offer to put each back where it was */
-  const strays = drafts.filter(d => d.from !== home); let back = false;
-  const strayText = h('span'), strayBtn = h('button', { class: 'btn', type: 'button' }), strayBox = strays.length && !into ? h('p', { class: 'imp-strays' }, strayText, strayBtn) : null;
+  const home = importHome(into), named = (m) => quote(places.info(m).label);
+  const news = importNews(places, drafts, () => cards.forEach(c => c.renamed())); news.draw();
+  /* the page's own download can hold several main blocks: say so, and offer to put each heading back where it was */
+  const strays = home && !(into && into.headId) ? drafts.filter(d => d.from !== home) : []; let back = false;
+  const strayText = h('span'), strayBtn = h('button', { class: 'btn', type: 'button' }), strayBox = strays.length ? h('p', { class: 'imp-strays' }, strayText, strayBtn) : null;
   const drawStrays = () => {
-    const other = listName(home === 'rsn' ? 'material' : 'rsn'), n = strays.length, one = n === 1, some = n === drafts.length ? (one ? 'The heading in this file' : 'The ' + fmtNum(n) + ' headings in this file') : fmtNum(n) + ' of the ' + fmtNum(drafts.length) + ' headings in this file';
-    strayText.textContent = some + (one ? ' was' : ' were') + ' in ' + other + '. ' + (back ? (one ? 'It goes' : 'They go') + ' back there.' : (one ? 'It goes' : 'They go') + ' into ' + listName(home) + ', the list you have open.');
-    strayBtn.textContent = 'Put ' + (one ? 'it' : 'them') + ' in ' + (back ? listName(home) : other) + ' instead';
+    const from = [...new Set(strays.map(d => d.from))], n = strays.length, one = n === 1, some = n === drafts.length ? (one ? 'The heading in this file' : 'The ' + fmtNum(n) + ' headings in this file') : fmtNum(n) + ' of the ' + fmtNum(drafts.length) + ' headings in this file';
+    const there = from.length === 1 ? named(from[0]) : from.length === 2 ? named(from[0]) + ' and ' + named(from[1]) : from.length + ' other main blocks';
+    strayText.textContent = some + (one ? ' was' : ' were') + ' in ' + there + '. ' + (back ? (one ? 'It goes' : 'They go') + ' back there.' : (one ? 'It goes' : 'They go') + ' into ' + named(home) + ', the main block you have open.');
+    strayBtn.textContent = 'Put ' + (one ? 'it' : 'them') + (back ? ' in ' + named(home) + ' instead' : from.length === 1 ? ' in ' + there + ' instead' : ' back where they were');
   };
   strayBtn.onclick = () => { back = !back; for (const c of cards) if (strays.includes(c.d)) c.moveTo(back ? c.d.from : home); drawStrays(); };
-  drawStrays();
+  if (strays.length) drawStrays();
   const tables = plural(found.tables.length, 'table', 'tables');
   const nSheets = new Set([...found.tables.map(t => t.sheet), ...found.skipped.map(s => s.sheet)]).size;
   const foundText = 'Found ' + tables + (found.kind === 'csv' ? '' : found.kind === 'pdf' ? ' on ' + plural(found.pages || 1, 'page', 'pages') : ' in ' + plural(nSheets, 'sheet', 'sheets')) + '.';
   const ok = await openDialog({
-    title: 'Add what is in ' + quote(fileName) + ' to ' + listName(home) + '?',
+    title: 'Add what is in ' + quote(fileName) + (home ? ' to ' + named(home) : '') + '?',
     sub: foundText + ' Nothing is added until you press Add.',
     icon: 'i-upload', badge: found.kind === 'excel' ? 'excel' : '', size: 'wide', label: 'without adding anything',
     body: [
-      strayBox,
+      strayBox, news.el,
       h('div', { class: 'imp-cards' }, cards.map(c => c.el)),
       found.skipped.length ? h('p', { class: 'imp-skipped' }, 'Not added: ' + found.skipped.map(s => 'the sheet ' + quote(s.sheet) + ' (' + s.why + ')').join(', ') + '.') : null,
       err,
@@ -4217,7 +4678,7 @@ async function importDialog(found, fileName, into) {
         run: () => {
           cards.forEach(c => c.clearError());
           if (!drafts.some(d => d.on)) { err.textContent = 'Tick at least one table to add.'; return false; }
-          return cards.every(c => !c.d.on || c.check());
+          return news.check() && cards.every(c => !c.d.on || c.check());
         },
       },
     ],
@@ -4225,10 +4686,39 @@ async function importDialog(found, fileName, into) {
   });
   if (!ok) return null;
   return drafts.filter(d => d.on && (d.target === 'new' || draftHead(d))).map(d => ({
-    module: d.target === 'new' ? d.module : draftHead(d).module, target: d.target,
-    head: { title: d.title.trim(), ddr: d.ddr.trim(), emmc: d.emmc.trim(), emoji: d.file.emoji, note: [d.target === 'new' && d.module === 'material' && comboText(d) && d.title.trim() !== comboText(d) ? comboText(d) : '', d.file.note].filter(Boolean).join(' · ') }, // the Material List has no DDR and eMMC: they stay as a note
+    module: d.target === 'new' ? d.module : draftHead(d).module, block: d.target === 'new' && places.news.get(d.module) || null, target: d.target,
+    head: { title: d.title.trim(), ddr: d.ddr.trim(), emmc: d.emmc.trim(), emoji: d.file.emoji, note: d.file.note || '' },
     tables: d.tables.filter(t => t.on).map(t => ({ table: t.table, types: t.types.slice(), sub: t.sub, title: t.title.trim(), map: t.map && t.map.slice(), mode: t.mode })),
   }));
+}
+
+/* The main blocks this upload makes, each with a name to check: only those a
+   ticked heading goes to. */
+function importNews(places, drafts, renamed) {
+  const el = h('div', { class: 'imp-news', hidden: true }); let shown = '';
+  const used = () => [...places.news.values()].filter(b => drafts.some(d => d.on && d.target === 'new' && d.module === b.key));
+  const row = (b) => {
+    const err = h('div', { class: 'err', role: 'alert' }), hint = h('div', { class: 'hint-t' });
+    const emo = h('button', { class: 'emo-pick', type: 'button', 'aria-label': 'Emoji for the new main block', title: 'Pick an emoji', text: infoOf(b).emoji });
+    emo.onclick = () => emojiPicker(emo, (e) => { b.emoji = e; emo.textContent = infoOf(b).emoji; renamed(); }, { allowClear: true });
+    const name = h('input', { class: 'inp', value: b.title, maxlength: BLOCK_NAME_MAX, placeholder: 'Name this main block', 'aria-label': 'Name of the new main block', autocomplete: 'off', spellcheck: 'false' });
+    const say = () => { const same = b.title.trim() && blockNamed(b.title); hint.textContent = same ? '⚠️ The main block ' + quote(infoOf(same).label) + ' already exists. Choose it under “Goes to” to add to it.' : ''; };
+    name.oninput = () => { b.title = name.value; name.classList.remove('invalid'); err.textContent = ''; say(); renamed(); };
+    const kind = h('select', { class: 'sel', 'aria-label': 'What goes in the new main block' }, KIND_ORDER.map(k => h('option', { value: k, text: KINDS[k].name }))); kind.value = b.kind;
+    kind.onchange = () => { b.kind = kind.value; b.like = true; emo.textContent = infoOf(b).emoji; renamed(); };
+    say();
+    b.complain = () => { if (b.title.trim()) return true; name.classList.add('invalid'); err.textContent = 'Type a name for the new main block.'; name.focus(); return false; };
+    return h('div', { class: 'imp-newblock' }, emo, name, kind, hint, err);
+  };
+  return {
+    el,
+    draw() {
+      const now = used(), key = now.map(b => b.key).join('|'); if (key === shown) return; shown = key;
+      el.hidden = !now.length;
+      el.replaceChildren(h('b', { class: 'flabel', text: now.length === 1 ? 'It makes a new main block' : 'It makes ' + now.length + ' new main blocks' }), ...now.map(row));
+    },
+    check: () => used().every(b => b.complain()),
+  };
 }
 
 const impPill = (n, one, many, icon) => h('span', { class: 'pill' }, icon ? ico(icon) : null, plural(n, one, many));
@@ -4236,12 +4726,12 @@ const impPill = (n, one, many, icon) => h('span', { class: 'pill' }, icon ? ico(
 /* ---------- one heading of the file ---------- */
 function importCard(d, drafts, found, changed) {
   const where = d.where, Where = where[0].toUpperCase() + where.slice(1), many = d.tables.length > 1;
-  const M = () => MODULES[d.module];
+  const M = () => d.places.info(d.module);
   const tick = h('input', { type: 'checkbox', class: 'imp-tick', checked: true, 'aria-label': 'Add ' + where });
   const emo = h('span', { class: 'imp-emo', 'aria-hidden': 'true' });
   const count = h('div', { class: 'imp-count' });
-  const modSel = h('select', { class: 'sel imp-module', 'aria-label': 'Which list ' + where + ' goes to' }, h('option', { value: 'material', text: MODULES.material.label }), h('option', { value: 'rsn', text: MODULES.rsn.label }));
-  modSel.value = d.module;
+  const modSel = h('select', { class: 'sel imp-module', 'aria-label': 'Which main block ' + where + ' goes to' });
+  const drawMods = () => { modSel.replaceChildren(...S.meta.blocks.map(b => h('option', { value: b.id, text: infoOf(b).emoji + ' ' + infoOf(b).label })), ...[...d.places.news.values()].map(b => h('option', { value: b.key, text: b.key === 'new:file' ? '➕ A new main block' : infoOf(b).emoji + ' ' + infoOf(b).label + ' (new)' }))); modSel.value = d.module; };
   const targetSel = h('select', { class: 'sel imp-target', 'aria-label': 'Which heading ' + where + ' goes into' });
   const why = h('p', { class: 'imp-why', hidden: true });
   const nameBox = h('div', { class: 'imp-name' });
@@ -4260,7 +4750,7 @@ function importCard(d, drafts, found, changed) {
     const head = draftHead(d), m = M(), on = blocks.filter(b => !many || b.t.on);
     if (!head) {
       const names = on.map(b => b.t.title.trim()).filter(Boolean).map(quote);
-      goes.textContent = 'A new heading ' + quote(headTitle(d)) + ' in ' + (d.module === 'rsn' ? 'RSN Remap' : 'the Material List') + (names.length ? ', with the ' + (names.length > 1 ? 'subheadings ' : 'subheading ') + joinAnd(names) : '');
+      goes.textContent = 'A new heading ' + quote(headTitle(d)) + ' in ' + quote(m.label) + (names.length ? ', with the ' + (names.length > 1 ? 'subheadings ' : 'subheading ') + joinAnd(names) : '');
       return;
     }
     goes.textContent = 'Into ' + quote(headTitle(head)) + ': ' + joinAnd(on.map(({ t, counts }) => {
@@ -4281,7 +4771,7 @@ function importCard(d, drafts, found, changed) {
   const recheckSame = () => {
     const same = d.target === 'new' ? sameHeading(d.module, d) : null;
     sameNote.hidden = !same;
-    if (same) sameNote.textContent = '⚠️ The heading ' + quote(headTitle(same)) + ' is already in ' + (d.module === 'rsn' ? 'RSN Remap' : 'the Material List') + '. Pick it under “Put it into” to add to it.';
+    if (same) sameNote.textContent = '⚠️ The heading ' + quote(headTitle(same)) + ' is already in ' + quote(M().label) + '. Pick it under “Put it into” to add to it.';
   };
   const drawName = () => {
     const field = (key, label, placeholder) => {
@@ -4289,7 +4779,7 @@ function importCard(d, drafts, found, changed) {
       i.oninput = () => { d[key] = i.value; drawGoes(); inputs.forEach(x => x.classList.remove('invalid')); err.textContent = ''; recheckSame(); changed(); };
       return i;
     };
-    const rsn = d.module === 'rsn', title = field('title', 'Heading name', rsn ? 'Name this heading, or give its DDR and eMMC' : 'Name this heading');
+    const rsn = M().rsn || !!comboText(d), title = field('title', 'Heading name', rsn ? 'Name this heading, or give its DDR and eMMC' : 'Name this heading');
     inputs = [title];
     nameBox.classList.toggle('with-combo', rsn);
     nameBox.replaceChildren(h('div', { class: 'field' }, h('span', { class: 'flabel', text: 'Heading name' }), title));
@@ -4298,7 +4788,7 @@ function importCard(d, drafts, found, changed) {
   /* everything that depends on where the heading goes */
   const draw = () => {
     const head = draftHead(d), m = M();
-    modSel.value = d.module;
+    drawMods();
     targetSel.replaceChildren(h('option', { value: 'new', text: 'A new heading' }), ...sectionsOf(d.module).map(s => h('option', { value: s.id, text: (s.emoji || m.emoji) + ' ' + headFull(s) + ' · ' + plural(s.subs.reduce((n, b) => n + entriesIn(b), 0), m.one, m.many) })));
     targetSel.value = d.target;
     why.hidden = !(head && d.why);
@@ -4311,7 +4801,7 @@ function importCard(d, drafts, found, changed) {
     if (many) { const any = d.tables.some(x => x.on); if (d.on !== any) { d.on = tick.checked = any; el.classList.toggle('off', !any); } }
     touched();
   }));
-  const moveTo = (m) => { switchModule(d, m); pointToSame(d); placeTables(d, drafts); draw(); touched(); };
+  const moveTo = (m) => { d.module = m; pointToSame(d); placeTables(d, drafts); draw(); touched(); };
   modSel.onchange = () => moveTo(modSel.value);
   targetSel.onchange = () => { d.target = targetSel.value; d.why = d.into = ''; placeTables(d, drafts); draw(); touched(); };
   const el = h('section', { class: 'imp-card', 'aria-label': Where },
@@ -4332,11 +4822,12 @@ function importCard(d, drafts, found, changed) {
   draw(); setOpen(drafts.length < 3);
   return {
     el, d, moveTo,
+    renamed() { drawMods(); recount(); blocks.forEach(b => b.recount()); }, // the new main block it goes to has another name or kind now
     clearError() { err.textContent = ''; inputs.forEach(i => i.classList.remove('invalid')); },
     check() {
-      if (d.target !== 'new' || d.title.trim() || (d.module === 'rsn' && comboText(d))) return true;
+      if (d.target !== 'new' || d.title.trim() || comboText(d)) return true;
       setOpen(true); inputs[0].classList.add('invalid');
-      err.textContent = 'Type a name for the heading from ' + where + (d.module === 'rsn' ? ', or its DDR and eMMC.' : '.');
+      err.textContent = 'Type a name for the heading from ' + where + (M().rsn ? ', or its DDR and eMMC.' : '.');
       inputs[0].focus();
       return false;
     },
@@ -4354,7 +4845,7 @@ function importTable(t, d, i, alone, touched) {
   const hasText = (k) => src.rows.some(r => r[k] != null && !Array.isArray(r[k]));
   const typeOptions = (k, current) => TYPE_ORDER.filter(x => x !== 'photo' || !hasText(k) || current === 'photo').map(x => h('option', { value: x, text: TYPES[x].short }));
   const sub = () => { const head = draftHead(d); return head && t.sub !== 'new' ? head.subs.find(b => b.id === t.sub) || null : null; };
-  const M = () => MODULES[d.module];
+  const M = () => d.places.info(d.module);
   const tick = many ? h('input', { type: 'checkbox', class: 'imp-tick imp-tbltick', checked: true, 'aria-label': 'Add ' + which() }) : null;
   const subSel = h('select', { class: 'sel imp-sub', 'aria-label': 'Which subheading ' + which() + ' goes into' });
   const subBox = h('div', { class: 'field' }, h('span', { class: 'flabel', text: 'Subheading' }), subSel);
@@ -4431,7 +4922,7 @@ function importTable(t, d, i, alone, touched) {
       subSel.value = t.sub;
     }
     nameText.replaceChildren(...(head ? ['Its name'] : ['Subheading name ', h('small', { text: '(optional)' })]));
-    name.value = t.title; name.placeholder = head && head.subs.length ? 'Subheading ' + (head.subs.length + 1) : many ? 'Subheading ' + (i + 1) : 'e.g. ' + (d.module === 'rsn' ? 'RVRO Testing - Pending' : 'Handed over to the QA team');
+    name.value = t.title; name.placeholder = head && head.subs.length ? 'Subheading ' + (head.subs.length + 1) : many ? 'Subheading ' + (i + 1) : 'e.g. ' + (m.rsn ? 'RVRO Testing - Pending' : 'Handed over to the QA team');
     drawMode(b); drawCols(b); recount();
   };
   subSel.onchange = () => { const head = draftHead(d); sendTo(t, head && head.subs.find(b => b.id === subSel.value) || null); draw(); touched(); };
@@ -4439,7 +4930,7 @@ function importTable(t, d, i, alone, touched) {
   const el = h('div', { class: 'imp-tbl', role: 'group', 'aria-label': 'Table ' + (i + 1) + (t.title ? ': ' + t.title : '') },
     h('div', { class: 'imp-tt' }, tick, h('div', { class: 'imp-to' }, subBox, nameBox), count),
     h('div', { class: 'imp-tb' }, modeBox, dups, photos, cols));
-  return { t, el, draw, counts };
+  return { t, el, draw, counts, recount };
 }
 
 /* ===================================================================
@@ -4536,8 +5027,8 @@ function readCsv(u8, fileName) {
         the -xlsx, -csv and -pdf readers it calls.
    =================================================================== */
 let IMPORTING = false;
-/* the heading, or one of its subheadings, whose ⋯ menu asked for the file:
-   { headId, subId }, until the file arrives; a picker opened from anywhere
+/* the main block, the heading or the subheading whose ⋯ menu asked for the
+   file: { blockId } or { headId, subId }, until the file arrives; a picker opened from anywhere
    else clears it */
 let UPLOAD_INTO = null;
 function pickUpload(into = null) { UPLOAD_INTO = into; $('#upload-input').click(); }
@@ -4581,19 +5072,19 @@ async function uploadFile(file, { into = null } = {}) {
     dropSearch();
     if (res.first) { openHead(res.first.head.id); if (res.first.sub) showSub(res.first.sub); } else renderAll({ keepScroll: true });
     scanDups();
-    const M = MODULES, mods = ['material', 'rsn'], label = (b) => secLabel(b);
-    const did = importSaid(res), skipped = mods.filter(m => res.skipped[m]);
+    const some = (map) => [...map.values()].filter(x => x.n), said1 = (x) => plural(x.n, x.one, x.many);
+    const did = importSaid(res), skipped = some(res.skipped);
     if (!did.length) { // nothing changed: all of it was already there, or every column was left out
-      const n = skipped.map(m => plural(res.skipped[m], M[m].one, M[m].many)), one = res.skipped.material + res.skipped.rsn === 1;
-      if (n.length) toast('Nothing new in ' + quote(file.name) + ': its ' + joinAnd(n) + (one ? ' is' : ' are') + ' already in ' + (res.appended.length > 2 ? plural(res.appended.length, 'subheading', 'subheadings') : joinAnd(res.appended.map(x => label(x.sub)))) + '.', { kind: 'info', ms: 9000 });
+      const n = skipped.map(said1), one = skipped.reduce((t, x) => t + x.n, 0) === 1;
+      if (n.length) toast('Nothing new in ' + quote(file.name) + ': its ' + joinAnd(n) + (one ? ' is' : ' are') + ' already in ' + (res.appended.length > 2 ? plural(res.appended.length, 'subheading', 'subheadings') : joinAnd(res.appended.map(x => secLabel(x.sub)))) + '.', { kind: 'info', ms: 9000 });
       else toast('Nothing was added from ' + quote(file.name) + '.', { kind: 'info', ms: 9000, sub: 'Its columns were left out, or hold nothing.' });
       return;
     }
-    const parts = mods.filter(m => res.rowsBy[m]).map(m => plural(res.rowsBy[m], M[m].one, M[m].many));
+    const parts = some(res.rowsBy).map(said1);
     if (res.heads.length > 1) parts.unshift(plural(res.tables, 'subheading', 'subheadings'));
     if (res.photoIds.length) parts.push(plural(res.photoIds.length, 'photo', 'photos'));
     const more = [parts.length ? joinAnd(parts) + '.' : '',
-      ...skipped.map(m => plural(res.skipped[m], M[m].one, M[m].many) + (res.skipped[m] === 1 ? ' was already there and was skipped.' : ' were already there and were skipped.')),
+      ...skipped.map(x => said1(x) + (x.n === 1 ? ' was already there and was skipped.' : ' were already there and were skipped.')),
       res.failedPhotos ? plural(res.failedPhotos, 'picture', 'pictures') + ' in the file could not be opened.' : ''].filter(Boolean).join(' ');
     const said = joinAnd(did);
     toast(said[0].toUpperCase() + said.slice(1) + ' from ' + quote(file.name) + '.', { sub: more, ms: 12000, action: 'Undo', onAction: () => undoImport(res) });
@@ -4604,16 +5095,17 @@ async function uploadFile(file, { into = null } = {}) {
 }
 /* What the upload did, as parts of one sentence. */
 function importSaid(res) {
-  const did = [], into = new Map();
+  const did = [], into = new Map(), blocks = res.blocks.length === 1 ? 'created ' + blockLabel(res.blocks[0]) : res.blocks.length ? 'created ' + plural(res.blocks.length, 'main block', 'main blocks') : '';
+  if (blocks) did.push(blocks);
   if (res.heads.length === 1) did.push('added ' + secLabel(res.heads[0]) + (res.heads[0].subs.length > 1 ? ' with ' + plural(res.heads[0].subs.length, 'subheading', 'subheadings') : ''));
   else if (res.heads.length) did.push('added ' + plural(res.heads.length, 'heading', 'headings'));
   for (const { head, sub } of res.subs) into.set(head, [...(into.get(head) || []), sub]);
   for (const [head, list] of into) did.push('added ' + (list.length === 1 ? 'the subheading ' + quote(secTitle(list[0])) : plural(list.length, 'subheading', 'subheadings')) + ' to ' + secLabel(head));
   const more = res.appended.filter(x => x.n);
-  for (const x of more) did.push('added ' + plural(x.n, MODULES[x.module].one, MODULES[x.module].many) + ' to ' + secLabel(x.sub));
+  for (const x of more) did.push('added ' + plural(x.n, M_OF(x.sub).one, M_OF(x.sub).many) + ' to ' + secLabel(x.sub));
   if (res.replaced.length) did.push('replaced the entries of ' + (res.replaced.length > 2 ? plural(res.replaced.length, 'subheading', 'subheadings') : joinAnd(res.replaced.map(secLabel))));
   if (did.length <= 3) return did;
-  return [res.heads.length ? 'added ' + plural(res.heads.length, 'heading', 'headings') : '', res.subs.length ? 'added ' + plural(res.subs.length, 'subheading', 'subheadings') : '', more.length ? 'added to ' + plural(more.length, 'subheading', 'subheadings') : '', res.replaced.length ? 'replaced the entries of ' + plural(res.replaced.length, 'subheading', 'subheadings') : ''].filter(Boolean);
+  return [blocks, res.heads.length ? 'added ' + plural(res.heads.length, 'heading', 'headings') : '', res.subs.length ? 'added ' + plural(res.subs.length, 'subheading', 'subheadings') : '', more.length ? 'added to ' + plural(more.length, 'subheading', 'subheadings') : '', res.replaced.length ? 'replaced the entries of ' + plural(res.replaced.length, 'subheading', 'subheadings') : ''].filter(Boolean);
 }
 const joinAnd = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const utcIso = (d) => d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
@@ -4705,8 +5197,9 @@ function utf8B64(b64) {
 function pdfData(groups, pages) {
   return {
     app: APP.name, version: APP.version, format: 2, pages,
-    headings: groups.flatMap(g => g.heads).map(({ head, module, items }) => ({
-      module, title: head.title || '', ddr: head.ddr || '', emmc: head.emmc || '', emoji: head.emoji || '', note: head.note || '',
+    blocks: groups.map(g => ({ id: g.module, title: g.M.label, emoji: g.M.emoji, kind: g.M.kind, columns: g.block && g.block.columns })),
+    headings: groups.flatMap((g, at) => g.heads.map(H => ({ ...H, at, rsn: g.M.rsn }))).map(({ head, at, rsn, items }) => ({
+      block: at, module: rsn ? 'rsn' : 'material', title: head.title || '', ddr: head.ddr || '', emmc: head.emmc || '', emoji: head.emoji || '', note: head.note || '',
       subs: items.map(({ sec, rows }) => ({
         title: sec.title || '', emoji: sec.emoji || '',
         columns: sec.columns.map(c => ({ name: c.name, type: c.type, emoji: c.emoji || '', role: c.role || '' })),
@@ -4728,7 +5221,8 @@ function pdfEmbedded(text) {
 }
 function embeddedTables(data) {
   return data.headings.flatMap((hd, k) => {
-    const module = hd.module === 'rsn' ? 'rsn' : 'material', str = (v) => String(v || '');
+    const module = hd.module === 'rsn' ? 'rsn' : 'material', str = (v) => String(v || ''), b = Array.isArray(data.blocks) && data.blocks[hd.block];
+    const list = b && str(b.title) ? { id: str(b.id), title: str(b.title), emoji: str(b.emoji), kind: KINDS[b.kind] ? b.kind : 'own', columns: Array.isArray(b.columns) ? b.columns : null } : null;
     const head = newHead({ title: str(hd.title), ddr: str(hd.ddr), emmc: str(hd.emmc), emoji: str(hd.emoji), note: str(hd.note) });
     return (Array.isArray(hd.subs) ? hd.subs : []).map((s, i) => {
       const columns = (s.columns || []).map(c => {
@@ -4745,7 +5239,7 @@ function embeddedTables(data) {
         if (c.type === 'number') { const n = parseNum(v); return n == null || String(n) !== String(v) ? String(v) : n; }
         return String(v);
       }));
-      return { key: 'pdf#' + k + '.' + i, group: 'pdf#' + k, sheet: headTitle(head), where: 'the heading ' + quote(headTitle(head)), module, head, title: str(s.title), emoji: str(s.emoji), columns, rows, pictures: 0, photosLeft };
+      return { key: 'pdf#' + k + '.' + i, group: 'pdf#' + k, sheet: headTitle(head), where: 'the heading ' + quote(headTitle(head)), module, list, head, title: str(s.title), emoji: str(s.emoji), columns, rows, pictures: 0, photosLeft };
     });
   });
 }
@@ -5147,6 +5641,9 @@ function pdfTables(pages, { register }) {
 
         A table: { group, head: { title, ddr, emmc, emoji, note }, title,
         emoji, module, columns, rows, pictures, photosLeft, sheet, key }.
+        module is 'rsn' for RSN pairs, else 'material'. In a file made by this
+        page, list says which main block the heading was in: { title, emoji,
+        kind, columns, id }, as far as the file tells.
         Tables with the same group belong to one heading (head); title is
         the subheading's name, '' for a table without one.
    =================================================================== */
@@ -5195,6 +5692,15 @@ async function readXlsx(buf, fileName = '') {
     const found = q.blocks.length ? q.blocks : genericTables(q.sh, { file: fileName });
     if (!found.length) { skipped.push({ sheet: q.ws.name, why: 'no table' }); continue; }
     tables.push(...found);
+  }
+  /* the Overview shows each main block with its emoji; what kind it is shows in its first table */
+  const ov = register && sheets.find(q => q.sh && q.ws.name === 'Overview'), emoji = new Map();
+  if (ov) for (let r = 1; r <= ov.sh.nRows; r++) { const e = splitLeadEmoji(ov.sh.val(r, 2), '  '); if (e.emoji && !emoji.has(e.text)) emoji.set(e.text, e.emoji); }
+  const lists = new Map();
+  for (const t of tables) if (t.list) {
+    const k = t.list.title;
+    if (!lists.has(k)) lists.set(k, Object.assign(t.list, { emoji: emoji.get(k) || '', kind: OLD_LISTS.rsn === k ? 'rsn' : OLD_LISTS.material === k ? 'material' : kindByColumns(t.columns) }));
+    t.list = lists.get(k);
   }
   return { register, tables, skipped };
 }
@@ -5310,12 +5816,14 @@ function typeByName(name) {
   if (IMP.codeName.test(name)) return 'code';
   return '';
 }
+/* Quantity by its name; Original and Modified in RSN pairs, or anywhere the two stand together. */
 function rolesFor(cols, module) {
   let orig = false, mod = false;
+  const pairs = module === 'rsn' || [IMP.origName, IMP.modName].every(re => cols.some(c => c.type === 'code' && re.test(c.name)));
   for (const c of cols) {
     delete c.role;
     if (c.type === 'number' && IMP.qtyName.test(c.name)) c.role = 'qty';
-    if (c.type === 'code' && module === 'rsn') {
+    if (c.type === 'code' && pairs) {
       if (!orig && IMP.origName.test(c.name)) { c.role = 'orig'; orig = true; }
       else if (!mod && IMP.modName.test(c.name)) { c.role = 'mod'; mod = true; }
     }
@@ -5411,14 +5919,16 @@ function registerHead(sh, r0, large) {
     b.table.title = sub.text; b.table.emoji = sub.emoji;
     tables.push(b.table); r = b.next;
   }
-  /* the foot of a printed page names the list; before 2.0.0 it did not, and
+  /* the foot of a printed page names the main block; before 2.0.0 it did not, and
      every heading of RSN Remap was called "DDR a + eMMC b" */
-  const own = parseCombo(head.title), listed = /RSN Remap · /.test(sh.foot) ? 'rsn' : /Material List · /.test(sh.foot) ? 'material' : '';
+  const foot = /^&L(?:&"[^"]*")?(?:&8)? ?(.+?) · (?:Inventory|Material &+ ?RSN Register) · Version /.exec(sh.foot), title = foot ? foot[1].replace(/&&/g, '&') : '';
+  const own = parseCombo(head.title), listed = title === OLD_LISTS.rsn ? 'rsn' : title === OLD_LISTS.material ? 'material' : '';
   const paired = tables.some(t => [IMP.origName, IMP.modName].every(re => t.columns.some(c => c.type === 'code' && re.test(c.name))));
   const module = listed || (own && own.ddr && own.emmc || combo || (!/RSN Register|Inventory · Version/.test(sh.foot) && paired) ? 'rsn' : 'material');
-  if (module === 'rsn') { if (own) Object.assign(head, own, { title: '' }); else if (combo) Object.assign(head, combo); }
+  if (own && (module === 'rsn' || own.ddr && own.emmc)) Object.assign(head, own, { title: '' }); else if (combo) Object.assign(head, combo);
   if (head.title === 'Untitled heading') head.title = '';
-  for (const t of tables) { Object.assign(t, { module, head, group: sh.name + '#' + r0 }); rolesFor(t.columns, module); }
+  const list = title ? { title } : null;
+  for (const t of tables) { Object.assign(t, { module, head, list, group: sh.name + '#' + r0 }); rolesFor(t.columns, module); }
   return { tables, next: Math.max(r, r0 + 1) };
 }
 function registerTable(sh, hr, large) {
@@ -5675,8 +6185,8 @@ const PDFC = {
   ink: '#001b48', ink2: '#263d63', muted: '#4a6282', faint: '#8094ad', line: '#e2e6ee', vline: '#edf0f5',
   brand: '#0069c8', warn: '#8a5300', warnBg: '#fff4dc', warnTag: '#ffe2a6', ok: '#0a7a3d',
   /* the palette's blues; every band ends no lighter than #016e98, where small white text still reads at 5.7:1 */
-  grad: { brand: ['#001b48', '#02457a', '#016e98'], material: ['#001b48', '#02457a'], rsn: ['#02457a', '#016e98'] },
-  mod: { material: '#02457a', rsn: '#016e98' },
+  grad: { brand: ['#001b48', '#02457a', '#016e98'] },
+  tiles: ['#001b48', '#02457a', '#018abe', '#97cadb'], mark: { warn: '#d97706', ok: '#059669' },
 };
 const PDF_SUB = {
   '‘': "'", '’': "'", '‚': "'", '‛': "'", '′': "'", '“': '"', '”': '"', '„': '"', '″': '"',
@@ -5891,8 +6401,7 @@ async function exportPdf(opts, progress) {
     doc.setDrawColor('#e3e8f0'); doc.setLineWidth(0.5); doc.line(M, 33, pageW - M, 33);
   }
   function newPage(label, color) { doc.addPage('a4', orient); pageNo = doc.getNumberOfPages(); runningHeader(label, color); y = TOP; }
-  const modColor = (m) => PDFC.mod[m];
-  const modTitle = (g) => g.M.label + (g.module === 'rsn' ? ' · Modified RSN' : '');
+  const modColor = (g) => g.tone.ink;
 
   /* ---------- cover ---------- */
   function drawCover() {
@@ -5907,16 +6416,13 @@ async function exportPdf(opts, progress) {
     y = bh + 22;
   }
   function drawTiles() {
-    const t = exportTotals(groups);
-    const rowsDef = [];
-    if (groups.some(g => g.module === 'material')) rowsDef.push({ label: 'Material List', color: PDFC.mod.material, tiles: [['Headings', t.material.headings, '#001b48'], ['Entries', t.material.rows, '#02457a'], ['Total quantity', t.material.qty, '#018abe'], ['Photos', t.material.photos, '#97cadb']] });
-    if (groups.some(g => g.module === 'rsn')) rowsDef.push({ label: 'RSN Remap · Modified RSN', color: PDFC.mod.rsn, tiles: [['Headings', t.rsn.headings, '#001b48'], ['RSN pairs', t.rsn.rows, '#02457a'], ['Changed RSNs', t.rsn.changed, '#018abe'], ['Repeated RSNs', t.rsn.dups, t.rsn.dups ? '#d97706' : '#059669', t.rsn.dups ? 'Check these' : 'None repeated']] });
+    const rowsDef = tileRows(groups, 3);
     const gap = 10, th = 48;
     for (const rd of rowsDef) {
-      pen.text(rd.label, M, y + 8, ST({ s: 'bold', z: 9, c: rd.color })); y += 15;
+      pen.text(rd.name, M, y + 8, ST({ s: 'bold', z: 9, c: rd.tone.ink }), { maxW: CW }); y += 15;
       const n = rd.tiles.length, tw = (CW - gap * (n - 1)) / n;
-      rd.tiles.forEach(([label, val, color, sub], i) => {
-        const x = M + i * (tw + gap);
+      rd.tiles.forEach(([label, val, mark], i) => {
+        const x = M + i * (tw + gap), color = PDFC.mark[mark] || PDFC.tiles[i], sub = mark === 'warn' ? 'Check these' : mark ? 'None repeated' : '';
         doc.setFillColor('#f2f8fa'); doc.setDrawColor('#d6e8ee'); doc.setLineWidth(0.6); doc.roundedRect(x, y, tw, th, 7, 7, 'FD');
         doc.setFillColor(color); doc.roundedRect(x + 9, y + 10, 3.4, th - 20, 1.7, 1.7, 'F');
         pen.text(label, x + 20, y + 18, ST({ s: 'bold', z: 8.5, c: PDFC.muted }), { maxW: tw - 26 });
@@ -5926,7 +6432,7 @@ async function exportPdf(opts, progress) {
       y += th + 12;
     }
   }
-  /* contents lines: a list, its headings, and under each its subheadings */
+  /* contents lines: a main block, its headings, and under each its subheadings */
   const contentLines = [];
   for (const g of groups) {
     contentLines.push({ kind: 'mod', g });
@@ -5944,21 +6450,22 @@ async function exportPdf(opts, progress) {
     doc.addImage(logoW.dataUrl, 'PNG', M, 19, 130, 130 * LOGO_R, 'logoW', 'FAST');
     pen.text(APP.name, M, 50, ST({ s: 'bold', z: 15, c: '#ffffff' }));
     pen.text('Downloaded ' + longDateTime(now), pageW - M, 29, ST({ z: 8.5, c: '#d3e6f6' }), { align: 'right' });
-    pen.text(modTitle(g), pageW - M, 48, ST({ s: 'bold', z: 9.5, c: '#ffffff' }), { align: 'right' });
+    pen.text(g.M.label, pageW - M, 48, ST({ s: 'bold', z: 9.5, c: '#ffffff' }), { align: 'right' });
     y = bh + 20;
   }
   function moduleBand(g) {
     const bh = 48;
-    const b = bandJpeg(CW, bh, PDFC.grad[g.module], { r: 11 });
+    const b = bandJpeg(CW, bh, g.tone.band, { r: 11 });
     doc.addImage(b.url, 'JPEG', M, y, CW, bh, b.alias);
-    const x = exportTotals([g])[g.module];
+    const x = exportTotals([g]);
     const r1 = plural(x.headings, 'heading', 'headings') + '   ·   ' + plural(x.rows, g.M.one, g.M.many);
-    const r2 = g.module === 'material' ? 'Total quantity ' + fmtNum(x.qty) + '   ·   ' + plural(x.photos, 'photo', 'photos') : plural(x.changed, 'changed RSN', 'changed RSNs') + '   ·   ' + plural(x.dups, 'repeated RSN', 'repeated RSNs');
+    const r2 = !g.M.rsn ? 'Total quantity ' + fmtNum(x.qty) + '   ·   ' + plural(x.photos, 'photo', 'photos') : plural(x.changed, 'changed RSN', 'changed RSNs') + '   ·   ' + plural(x.dups, 'repeated RSN', 'repeated RSNs');
     const w1 = pen.text(r1, M + CW - 14, y + 21, ST({ s: 'bold', z: 9.5, c: '#ffffff' }), { align: 'right' });
     const w2 = pen.text(r2, M + CW - 14, y + 36, ST({ z: 8.5, c: '#ffffff' }), { align: 'right' });
     const room = CW - 28 - Math.max(w1, w2) - 20;
-    pen.text(g.M.emoji + '  ' + modTitle(g), M + 14, y + 22, ST({ s: 'bold', z: 16, c: '#ffffff' }), { maxW: room });
-    if (pen.width(g.M.sub, ST({ z: 8.5 })) <= room) pen.text(g.M.sub, M + 14, y + 37, ST({ z: 8.5, c: '#ffffff' }));
+    const about = g.M.about && pen.width(g.M.about, ST({ z: 8.5 })) <= room; // without it the name stands in the middle
+    pen.text(g.M.emoji + '  ' + g.M.label, M + 14, y + (about ? 22 : 30), ST({ s: 'bold', z: 16, c: '#ffffff' }), { maxW: room });
+    if (about) pen.text(g.M.about, M + 14, y + 37, ST({ z: 8.5, c: '#ffffff' }));
     y += bh + 16;
   }
 
@@ -6130,7 +6637,7 @@ async function exportPdf(opts, progress) {
       for (const q of b.items) {
         doc.setFillColor('#eaf3f7'); doc.rect(tx, top, b.bw, b.bh, 'F');
         if (q.more) {
-          pen.text('+' + q.more, tx + b.bw / 2, top + b.bh / 2 + 2, ST({ s: 'bold', z: 17, c: PDFC.mod.material }), { align: 'center' });
+          pen.text('+' + q.more, tx + b.bw / 2, top + b.bh / 2 + 2, ST({ s: 'bold', z: 17, c: '#02457a' }), { align: 'center' });
           pen.text('on the photo pages', tx + b.bw / 2, top + b.bh / 2 + 16, ST({ z: 8, c: PDFC.muted }), { align: 'center', maxW: b.bw - 6 });
         } else if (!drawPhoto(q.p.id, tx, top, b.bw, b.bh)) pen.text('Could not be read', tx + b.bw / 2, top + b.bh / 2 + 3, ST({ s: 'italic', z: 8, c: PDFC.warn }), { align: 'center', maxW: b.bw - 6 });
         doc.setDrawColor('#c3d3de'); doc.setLineWidth(0.5); doc.rect(tx, top, b.bw, b.bh, 'S');
@@ -6260,7 +6767,7 @@ async function exportPdf(opts, progress) {
   async function drawHeading(H, g) {
     const p = planHead(H);
     const plans = H.items.map((it, k) => ({ it, T: k ? null : layoutTable(it), sub: planSub(it) }));
-    if (y + p.h + (plans[0] ? startOf(plans[0].T, plans[0].sub) : 20) > BOTTOM && y > TOP + 1) newPage(g.M.label, modColor(g.module));
+    if (y + p.h + (plans[0] ? startOf(plans[0].T, plans[0].sub) : 20) > BOTTOM && y > TOP + 1) newPage(g.M.label, modColor(g));
     headPage.set(H.head.id, pageNo);
     drawHeadBand(H, p);
     if (!plans.length) { pen.text('No subheadings yet.', M + PH, y + 10, ST({ s: 'italic', z: 9, c: PDFC.muted })); y += 18; }
@@ -6268,10 +6775,10 @@ async function exportPdf(opts, progress) {
     y += 10;
   }
   async function drawTable({ it, T, sub }, H, g) {
-    if (y + startOf(T, sub) > BOTTOM && y > TOP + 1) { newPage(g.M.label, modColor(g.module)); continued(H, null); }
+    if (y + startOf(T, sub) > BOTTOM && y > TOP + 1) { newPage(g.M.label, modColor(g)); continued(H, null); }
     secPage.set(it.sec.id, pageNo);
     if (sub) drawSubBand(it, sub);
-    const cont = () => { newPage(g.M.label, modColor(g.module)); continued(H, it); drawHead(T); };
+    const cont = () => { newPage(g.M.label, modColor(g)); continued(H, it); drawHead(T); };
     drawHead(T);
     if (!T.rows.length) {
       pen.text('No ' + it.M.many + ' yet.', M + PH, y + 14, ST({ s: 'italic', z: T.z, c: PDFC.muted }));
@@ -6374,7 +6881,7 @@ async function exportPdf(opts, progress) {
     for (let p = 2; p <= K; p++) newPage('Contents', PDFC.brand);
     for (const g of groups) {
       if (!g.heads.length) continue;
-      newPage(g.M.label, modColor(g.module));
+      newPage(g.M.label, modColor(g));
       modPage.set(g.module, pageNo);
       moduleBand(g);
       for (const H of g.heads) await drawHeading(H, g);
@@ -6396,9 +6903,9 @@ async function exportPdf(opts, progress) {
       const base = yy + hh - 5;
       if (ln.kind === 'mod' || ln.kind === 'photos') {
         const isPh = ln.kind === 'photos';
-        const color = isPh ? PDFC.brand : modColor(ln.g.module);
+        const color = isPh ? PDFC.brand : modColor(ln.g);
         doc.setFillColor(color); doc.circle(M + 4, base - 3.4, 3.4, 'F');
-        pen.text(isPh ? 'Photos' : modTitle(ln.g), M + 14, base, ST({ s: 'bold', z: 10.5 }));
+        pen.text(isPh ? 'Photos' : ln.g.M.label, M + 14, base, ST({ s: 'bold', z: 10.5 }), { maxW: CW - 150 });
         const pg = isPh ? photosPage : modPage.get(ln.g.module);
         const right = isPh ? plural(occ.length, 'photo', 'photos') : plural(ln.g.heads.length, 'heading', 'headings');
         const pw = pg ? pen.text(String(pg), pageW - M, base, ST({ s: 'bold', z: 9.5 }), { align: 'right' }) : 0;
@@ -6443,7 +6950,7 @@ async function exportPdf(opts, progress) {
     if (!compact) doc.outline.add(null, 'Cover and contents', { pageNumber: 1 });
     for (const g of groups) {
       if (!g.heads.length) continue;
-      const node = doc.outline.add(null, latin1(modTitle(g)), { pageNumber: modPage.get(g.module) || 1 });
+      const node = doc.outline.add(null, latin1(g.M.label) || 'Main block', { pageNumber: modPage.get(g.module) || 1 });
       for (const H of g.heads) {
         const hn = doc.outline.add(node, latin1(H.title) || 'Heading', { pageNumber: headPage.get(H.head.id) || 1 });
         for (const it of H.items) if (it.name) doc.outline.add(hn, latin1(it.name) || 'Subheading', { pageNumber: secPage.get(it.sec.id) || 1 });
@@ -6452,7 +6959,7 @@ async function exportPdf(opts, progress) {
     if (photosPage) doc.outline.add(null, 'Photos', { pageNumber: photosPage });
     doc.setDisplayMode('fullwidth', 'continuous', 'UseOutlines');
   } catch (e) { /* bookmarks are a nicety */ }
-  doc.setProperties({ title: latin1(APP.name + ' - ' + scopeText(opts.scope)), subject: latin1(scopeText(opts.scope)), author: APP.owner, creator: APP.name + ' ' + APP.version, keywords: 'SKYWORTH, Material List, RSN Remap' });
+  doc.setProperties({ title: latin1(APP.name + ' - ' + scopeText(opts.scope)), subject: latin1(scopeText(opts.scope)), author: APP.owner, creator: APP.name + ' ' + APP.version, keywords: latin1(['SKYWORTH', ...groups.map(g => g.M.label)].join(', ')) });
   try { doc.setLanguage('en-US'); } catch (e) {}
   /* the entries ride along, out of sight, so the register can read this PDF
      back exactly (photos as a count): the pages already show all of it */
@@ -6482,18 +6989,18 @@ async function boot() {
       toast('Some saved data could not be read.', { kind: 'err', ms: 12000, sub: 'Nothing has been deleted. Reload the page; if this keeps happening, download a backup from the ⋮ menu.' });
     }
   }
-  const restored = applyJournal();
-  reconcileOrder();
-  { const m = /^#\/h\/(.+)$/.exec(location.hash), at = m && S.sections.get(m[1]); if (at) { UI.module = at.module; UI.open[at.module] = at.id; } }
+  const restored = applyJournal(), made = reconcileOrder();
+  goByHash();
   bindEvents();
   renderAll();
   syncHash();
   scanDups();
   setSaveState('saved');
-  if (restored) Saver.flush();
+  if (made) Saver.meta();
+  if (restored || made) Saver.flush();
   Sync.init();
   setTimeout(gcPhotos, 4000);
-  window.__mrr = { S, UI, Saver, Store, version: APP.version, readXlsx, readUpload, matchColumns, makePhotoRecord, normalizeSection, renderAll, scanDups };
+  window.__mrr = { S, UI, Saver, Store, version: APP.version, readXlsx, readUpload, matchColumns, makePhotoRecord, blockInfo, normalizeSection, renderAll, scanDups };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
