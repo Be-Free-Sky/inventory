@@ -386,6 +386,24 @@ body[data-rail="mini"] .hb-in{display:inline-flex}
 .gbody>.gr:nth-child(even){background:color-mix(in srgb,var(--at) 42%,#fff)}
 .gbody>.gr:hover{background:color-mix(in srgb,var(--at) 70%,#fff)}
 .gbody>.gr:focus-within{background:color-mix(in srgb,var(--at) 85%,#fff)}
+/* a coloured row: its own colour from end to end, whatever the pointer does, with words that read on it */
+.gbody>.gr.filled,.gbody>.gr.filled:hover,.gbody>.gr.filled:focus-within{background:var(--fill);border-bottom-color:color-mix(in srgb,var(--fill) 78%,#001b48);transition:none;
+  --text:var(--ink);--num:var(--ink);--ad:var(--ink);--muted:var(--ink);--faint:var(--ink);--line:color-mix(in srgb,var(--fill) 78%,#001b48)}
+.gr.filled .ci:focus,.gr.filled .code-wrap:focus-within .ci,.gr.filled .cell-emo,.gr.filled .date-clear,.gr.filled .thumb.more{color:var(--navy)}
+.gr.filled .date-btn .i,.gr.filled .date-btn.bad .dt{color:inherit}
+.gr.filled .add-photo{border-color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.gr.filled .add-photo:hover,.gr.filled .row-btn:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+/* selected rows, as Excel shows them: the number on solid blue, a line around the row, and its colour still in sight */
+.gbody>.gr.picked{outline:2px solid var(--navy);outline-offset:-2px}
+.gbody>.gr.picked:not(.filled){background:#c9e5f1;transition:none}
+.gbody>.gr.picked>.gut,.gbody>.gr.picked>.t-serial{background:var(--deep);--muted:#fff;--ad:#fff;--text:#fff}
+.gbody .gut,.gbody .t-serial,.gh .gut{cursor:pointer}
+.gbody .gut:hover,.gbody .t-serial:hover{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ar,var(--a)) 45%,transparent)}
+.gh .gut::after{content:"";position:absolute;right:4px;bottom:4px;border:5px solid;border-color:transparent var(--sky) var(--sky) transparent} /* Excel's corner: all rows */
+.gh .gut:hover{background:rgba(255,255,255,.17)}
+body.selecting .gbody>.gr{scroll-margin-block:calc(var(--bar-h) + 46px) calc(var(--foot-h) + 76px)}
+body.picking .gbody>.gr,body.picking .gbody>.gr *{cursor:pointer}
+body.dragrows,body.dragrows *{user-select:none;cursor:default}
 .gr.new{animation:row-in .5s var(--ease)}
 @keyframes row-in{from{background:color-mix(in srgb,var(--a) 22%,#fff)}}
 .gc{position:relative;min-width:0;border-right:1px solid var(--line)}
@@ -696,7 +714,7 @@ dialog::backdrop{background:rgba(0,27,72,.44);backdrop-filter:blur(5px)}
 .toast .tx{grid-area:1/3;width:32px;height:32px;margin-top:-5px;border:0;border-radius:8px;background:transparent;color:var(--muted);display:grid;place-items:center}
 .toast .tx:hover{background:rgba(0,27,72,.07);color:var(--text)}
 .toast .progress{width:100%;margin-top:8px}
-@media (min-width:901px){body[data-rail="mini"] .toasts{left:8px;bottom:calc(var(--foot-h) + 8px);width:min(420px,calc(100vw - 16px))}}
+@media (min-width:901px){body[data-rail="mini"] .toasts{left:8px;bottom:calc(var(--foot-h) + 8px);width:min(420px,calc(100vw - 16px))}body[data-rail="mini"] .selbar{left:0}body.selecting[data-rail="mini"] .toasts{bottom:calc(var(--foot-h) + 72px)}}
 
 /* ---------- photo viewer ---------- */
 dialog.lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#00122F;color:#fff;overflow:hidden}
@@ -729,6 +747,31 @@ dialog.lb::backdrop{background:#00122F}
 .lb-th[aria-current]{opacity:1;box-shadow:0 0 0 3px var(--sky)}
 .lb-acts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 
+/* ---------- the bar with the row colours ---------- */
+.selbar{position:fixed;left:var(--rail-w);right:0;bottom:calc(var(--foot-h) + 8px);z-index:36;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
+.selbar[hidden]{display:none}
+.sel-in{pointer-events:auto;display:flex;align-items:center;gap:4px;max-width:100%;padding:6px 6px 6px 16px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:0 18px 40px -14px rgba(0,27,72,.75),0 0 0 1px rgba(151,202,219,.4);animation:selbar-in .18s var(--ease)}
+@keyframes selbar-in{from{opacity:0;translate:0 8px}}
+body.dragrows .sel-in{pointer-events:none}
+.sel-n{min-width:122px;margin-right:6px;font:750 14px/1.25 var(--font);font-variant-numeric:tabular-nums}
+.sel-sw{display:flex}
+.swb{width:40px;height:40px;padding:0;border:0;border-radius:11px;background:transparent;display:grid;place-items:center}
+.swb i{width:28px;height:28px;border-radius:8px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,27,72,.3);transition:scale .12s var(--ease)}
+.swb:hover i{scale:1.14}.swb:active i{scale:.94}
+.swb[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--navy),0 0 0 4px #fff}
+.sb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;height:40px;padding:0 11px;border:0;border-radius:11px;background:transparent;color:#fff;font:700 13.5px/1 var(--font);white-space:nowrap}
+.sb:hover{background:rgba(151,202,219,.22)}
+.sb .i{width:18px;height:18px;color:var(--sky)}
+.sb:disabled{color:var(--sky);cursor:default}.swb:disabled{cursor:default}.swb:disabled i{opacity:.5;scale:none}.sb:disabled:hover{background:transparent}
+.selbar :focus-visible{outline-color:var(--sky);outline-offset:1px}
+.no-fill{width:22px;height:22px;border-radius:6px;background:linear-gradient(to top right,#fff 46%,#e11d48 46% 54%,#fff 54%)}
+.fillpop{display:grid;gap:2px;padding:6px;width:min(340px,calc(100vw - 30px))}
+.fillpop .sel-sw{display:grid;grid-template-columns:repeat(8,40px)}
+.fill-own{display:flex;align-items:center;gap:11px;min-height:44px;margin-top:4px;padding:0 8px;border-radius:11px;font-weight:650;cursor:pointer}
+.fill-own:hover{background:var(--ice)}
+.fill-own input{width:40px;height:32px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar */
+
 /* ---------- footer (fixed, slim) ---------- */
 .site-foot{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--foot-h);display:flex;align-items:center;gap:14px;padding:0 14px;background:#fff;border-top:1px solid var(--line-2);font-size:12px;line-height:1.3;color:var(--text-2)}
 .site-foot .sky-logo{height:11px;width:122px}
@@ -741,11 +784,17 @@ dialog.lb::backdrop{background:#00122F}
 @media (max-width:1400px){body{--rail-w:244px}.save-rest{display:none}.cap-btn,.cap-t{padding:0 6px}.cap-btn .i{display:none}.rail .btn-add,.rail .btn-new{padding:0 10px 0 7px}}
 @media (max-width:700px){.brand-rule,.brand-name{display:none}}
 @media (max-width:1240px){.sec-foot .hint{display:none}.rail-open span{display:none}.btn.rail-open{padding:0 11px}}
+@media (max-width:1240px){.selbar .w{display:none}.sel-in .sb{padding:0}}
+@media (max-width:1000px){ /* the count and the buttons, then the colours under them */
+  .sel-in{flex-wrap:wrap;width:340px;gap:0;padding:4px 6px 6px}.sel-n{flex:1;min-width:0;margin:0;padding-left:8px}.sel-in .sel-sw{order:9;width:100%;justify-content:space-between}
+  body.selecting #view{padding-bottom:104px}body.selecting .gbody>.gr{scroll-margin-bottom:calc(var(--foot-h) + 116px)}
+}
 @media (max-width:1240px){.bar-acts .btn .w{display:none}} /* "Excel" and "PDF": room for the search box beside the name */
 @media (max-width:1160px){:root{--foot-h:40px}}
 @media (max-width:1100px){.bar-acts .btn{padding:0 11px;font-size:13.5px}.search kbd{display:none}.search input{padding-right:12px}}
 @media (max-width:980px){.bar-acts .btn span{display:none}}
 @media (max-width:900px){
+  .selbar{left:0}
   :root{--bar-h:52px}
   .appbar{gap:8px;padding:0 8px 0 12px}
   .save-txt{display:none}.save-pill{min-width:40px;justify-content:center}
@@ -814,13 +863,13 @@ dialog.lb::backdrop{background:#00122F}
   .lb-acts .btn{height:44px;padding:0 12px;font-size:13.5px}
   .lb-nav{width:44px;height:44px}
 }
-@media (max-width:560px){.sky-logo{width:112px;height:11px}.appbar .search input{padding-left:36px}
+@media (max-width:560px){.colour-btn{width:40px;padding:0}.colour-btn span{display:none}.sky-logo{width:112px;height:11px}.appbar .search input{padding-left:36px}
   :root{--foot-h:52px}.site-foot{font-size:10.5px}}
 /* a phone on its side: every row of height counts */
 @media (max-height:480px){:root{--foot-h:36px;--bar-h:48px}.rail{overflow-y:auto}.rl-list,.bk-list{flex:none;overflow:visible}.lb-bot{gap:8px;padding:8px 14px 10px}.lb-top{padding:6px 14px}.lb-strip{display:none}}
 @media (hover:none){.sec .row-btn{opacity:1}.sec .date-clear{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media print{.appbar,.rail,.site-foot,.toasts,.hb-tools,.sec-tools,.sec-foot,.add-sub{display:none!important}main{margin:0}body{padding:0;background:#fff}body::before{display:none}.gwrap{overflow:visible}}
+@media print{.selbar,.appbar,.rail,.site-foot,.toasts,.hb-tools,.sec-tools,.sec-foot,.add-sub{display:none!important}main{margin:0}body{padding:0;background:#fff}body::before{display:none}.gwrap{overflow:visible}}
 
 </style>
 </head>
@@ -890,6 +939,7 @@ dialog.lb::backdrop{background:#00122F}
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
     <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
     <symbol id="i-columns-plus" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="18" rx="2"/><path d="M9.5 3v18M20 9v6M17 12h6"/></symbol>
+    <symbol id="i-list-check" viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol>
     <symbol id="i-list-plus" viewBox="0 0 24 24"><path d="M11 12H3M16 6H3M16 18H3M18 9v6M21 12h-6"/></symbol>
     <symbol id="i-row-above" viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="9" rx="2"/><path d="M12 3v6M9 6h6"/></symbol>
     <symbol id="i-row-below" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="9" rx="2"/><path d="M12 15v6M9 18h6"/></symbol>
@@ -944,7 +994,7 @@ dialog.lb::backdrop{background:#00122F}
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
     <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>3.0.0</b></div>
+  <div class="sf-ver">Version <b>3.1.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -960,7 +1010,7 @@ dialog.lb::backdrop{background:#00122F}
    =================================================================== */
 const APP = {
   name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
-  version: '3.0.0',
+  version: '3.1.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
@@ -1267,7 +1317,7 @@ function normalizeSub(b, head) {
   b.columns = Array.isArray(b.columns) ? b.columns : [];
   b.rows = Array.isArray(b.rows) ? b.rows : [];
   for (const c of b.columns) { if (!TYPES[c.type]) c.type = 'text'; c.name = c.name ?? ''; c.emoji = c.emoji || ''; }
-  for (const r of b.rows) { r.c = r.c || {}; if (!r.id) r.id = uid('r'); }
+  for (const r of b.rows) { r.c = r.c || {}; if (!r.id) r.id = uid('r'); if ('fill' in r) { const f = cleanFill(r.fill); if (f) r.fill = f; else delete r.fill; } }
   return linkSub(b, head);
 }
 /* Every heading passes through here: from the browser's storage, another
@@ -1922,6 +1972,7 @@ function renderView(opts = {}) {
   renderBanners();
   renderRail();
   hydrate(v);
+  refreshSel();
   if (opts.keepScroll) window.scrollTo(0, y);
 }
 /* The search looks in every main block, the open one first. */
@@ -2191,6 +2242,7 @@ function buildSecFoot(sec) {
   return h('div', { class: 'sec-foot' },
     h('button', { class: 'btn btn-sm btn-tint', type: 'button', 'data-act': 'add-row' }, ico('i-list-plus'), h('span', { text: 'Add ' + M.one })),
     h('button', { class: 'btn btn-sm', type: 'button', 'data-act': 'add-col' }, ico('i-columns-plus'), h('span', { text: 'Add a column' })),
+    h('button', { class: 'btn btn-sm colour-btn', type: 'button', 'data-act': 'colour-rows', 'aria-label': 'Colour rows', title: 'Colour several rows at once. You can also select rows by their numbers first: click, drag, Shift or Ctrl.' }, ico('i-palette'), h('span', { text: 'Colour rows' })),
     h('div', { class: 'hint' }, h('kbd', {}, 'Enter'), 'next row', h('kbd', {}, 'Shift'), '+', h('kbd', {}, 'Enter'), 'new line', h('kbd', {}, 'Tab'), 'next cell', h('span', { text: '· Paste a block from Excel to fill many rows' })));
 }
 
@@ -2220,7 +2272,7 @@ function buildGridWrap(sec, rowsView) {
 }
 function buildHeaderRow(sec) {
   const row = h('div', { class: 'gr gh', role: 'row' });
-  row.append(h('div', { class: 'gc gut', role: 'columnheader', 'aria-label': 'Row number' }, h('span', { text: '#' })));
+  row.append(h('div', { class: 'gc gut', role: 'columnheader', 'aria-label': 'Row number', title: 'Select all rows of this table' }, h('span', { text: '#' })));
   for (const c of sec.columns) {
     row.append(h('div', { class: 'gc ghc t-' + c.type, role: 'columnheader', 'data-col': c.id },
       h('button', { class: 'col-btn', type: 'button', 'data-act': 'col-menu', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: (c.name || 'Untitled column') + ' · ' + TYPES[c.type].short + '. Click to rename, change the type, sort, move or delete.' },
@@ -2239,6 +2291,8 @@ function buildRow(sec, row, idx) {
     h('button', { class: 'row-btn', type: 'button', 'data-act': 'row-menu', 'aria-haspopup': 'menu', 'aria-label': 'Options for ' + M.one + ' ' + (idx + 1) }, ico('i-dots-v'))));
   for (const c of sec.columns) el.append(buildCell(sec, c, row, idx));
   el.append(h('div', { class: 'gc gend', role: 'cell' }));
+  if (row.fill) dressRow(el, row.fill);
+  if (SEL.rows.has(rowKey(sec.id, row.id))) el.classList.add('picked');
   return el;
 }
 function buildCell(sec, col, row, idx) {
@@ -2369,6 +2423,7 @@ function rerenderSection(id, focus) {
   hydrate(fresh);
   if (f) restoreFocus(f);
   refreshCounts();
+  refreshSel();
 }
 function captureFocus(root) {
   const a = document.activeElement; if (!a || !root.contains(a)) return null;
@@ -2455,7 +2510,7 @@ function moveRow(sec, row, d) {
 }
 function duplicateRow(sec, row) {
   const i = sec.rows.indexOf(row);
-  const copy = { id: uid('r'), c: clone(row.c) };
+  const copy = { ...clone(row), id: uid('r') };
   sec.rows.splice(i + 1, 0, copy); touch(sec);
   UI.limit.set(sec.id, Math.max(UI.limit.get(sec.id) || ROW_BATCH, i + 2));
   rerenderSection(sec.id, null); scanDups();
@@ -2469,6 +2524,7 @@ function rowMenu(btn) {
     { label: 'Insert a new ' + M.one + ' above', icon: 'i-row-above', run: () => addRowAt(sec, i) },
     { label: 'Insert a new ' + M.one + ' below', icon: 'i-row-below', run: () => addRowAt(sec, i + 1) },
     { label: 'Duplicate this ' + M.one, icon: 'i-copy', run: () => duplicateRow(sec, row) },
+    { label: 'Colour this ' + M.one + '…', icon: 'i-palette', run: () => takeRow(sec, row) },
     '-',
     { label: 'Move up', icon: 'i-arrow-up', disabled: i === 0, run: () => moveRow(sec, row, -1) },
     { label: 'Move down', icon: 'i-arrow-down', disabled: i === sec.rows.length - 1, run: () => moveRow(sec, row, 1) },
@@ -2593,7 +2649,7 @@ function onPaste(e) {
   const editable = sec.columns.filter(c => c.type !== 'serial' && c.type !== 'photo');
   const c0 = editable.indexOf(col); if (c0 < 0) return;
   const r0 = sec.rows.indexOf(row);
-  const before = clone(sec.rows);
+  const before = clone(sec.rows), fills = pastedFills(e.clipboardData.getData('text/html'), grid.length);
   let made = 0;
   grid.forEach((vals, i) => {
     let r = sec.rows[r0 + i];
@@ -2604,6 +2660,7 @@ function onPaste(e) {
       if (c.type === 'date') v = v ? (parseLooseDate(v) || v) : '';
       r.c[c.id] = v;
     });
+    if (fills && fills[i]) r.fill = fills[i];
   });
   touch(sec);
   UI.limit.set(sec.id, Math.max(UI.limit.get(sec.id) || ROW_BATCH, r0 + grid.length));
@@ -2978,6 +3035,7 @@ function secMenu(btn) {
     { label: 'Rename', icon: 'i-pencil', run: () => { const t = $('#sec-' + CSS.escape(sec.id) + ' .sec-title'); if (t) { t.focus(); t.select(); } } },
     { label: 'Pick an emoji…', icon: 'i-smile', run: () => emojiPicker(btn.closest('.sec').querySelector('.sec-emoji'), (e) => setSubEmoji(sec, e), { allowClear: true }) },
     { label: 'Add a column…', icon: 'i-columns-plus', run: () => addColumnDialog(sec) },
+    { label: 'Colour rows…', icon: 'i-palette', disabled: UI.collapsed.has(sec.id), run: pickRows },
     { label: 'Duplicate this subheading…', icon: 'i-copy', run: () => duplicateSub(sec) },
     '-',
     { label: 'Move up', icon: 'i-arrow-up', disabled: i <= 0, run: () => moveSub(sec, -1) },
@@ -3040,7 +3098,7 @@ async function moveSubDialog(sec) {
 function copySub(sec, withRows, head) {
   const ids = {};
   const b = normalizeSub({ id: uid('b'), title: sec.title, emoji: sec.emoji, columns: clone(sec.columns).map(c => { ids[c.id] = uid('c'); c.id = ids[c.id]; return c; }), rows: [] }, head);
-  if (withRows) b.rows = sec.rows.filter(r => rowHasData(sec, r)).map(r => { const c = {}; for (const k in r.c) if (ids[k]) c[ids[k]] = clone(r.c[k]); return { id: uid('r'), c }; });
+  if (withRows) b.rows = sec.rows.filter(r => rowHasData(sec, r)).map(r => { const c = {}; for (const k in r.c) if (ids[k]) c[ids[k]] = clone(r.c[k]); return { id: uid('r'), c, ...(r.fill ? { fill: r.fill } : {}) }; });
   if (!b.rows.length) b.rows.push(newRow(b));
   return b;
 }
@@ -3214,6 +3272,9 @@ function shortcutsDialog() {
       row(['T'], 'On a date: set it to today'),
       row(['Delete'], 'On a date: clear it'),
       row(['Ctrl', 'V'], 'Paste a block from Excel, a list of RSNs, or a photo into a Photo cell'),
+      row(['Shift', 'click'], 'On a row number: select all rows up to it, to colour them together'),
+      row(['Ctrl', 'click'], 'Select one more row, or let one go'),
+      row(['Shift', '↓'], 'With rows selected: one row more (Esc lets go of them)'),
       row(['/'], 'Search every main block'),
       row(['Ctrl', 'S'], 'Save now (it also saves by itself)'),
       row(['Win', '.'], 'Windows emoji panel, in any cell')),
@@ -3286,6 +3347,7 @@ function onClick(e) {
   if (!b) { // the empty part of a tall cell leads to its field
     const f = e.target.matches('#view .gbody .gc') && e.target.querySelector(':scope>.ci');
     if (f) { f.focus(); if (f.setSelectionRange) f.setSelectionRange(f.value.length, f.value.length); }
+    const corner = e.target.closest('#view .gh .gut'); if (corner) takeTable(corner.closest('[data-sec]'), e.ctrlKey || e.metaKey || SEL.pick);
     return;
   }
   const act = b.dataset.act;
@@ -3320,6 +3382,12 @@ function onClick(e) {
     case 'col-menu': colMenu(b); break;
     case 'add-col': addColumnDialog(c.sec); break;
     case 'row-menu': rowMenu(b); break;
+    case 'colour-rows': pickRows(); break;
+    case 'fill': { const f = b.dataset.fill; if (b.closest('.pop')) closePop(); colourRows(f); break; }
+    case 'fill-none': colourRows(''); break;
+    case 'fill-more': moreFills(b); break;
+    case 'sel-all': takeAll(); break;
+    case 'sel-clear': dropSel(); break;
     case 'pick-date': pickDate(b); break;
     case 'clear-date': { const btn = b.parentElement.querySelector('.date-btn'); setDate(btn, ''); break; }
     case 'add-photo': PHOTO_TARGET = { sec: c.sec.id, row: c.row.id, col: c.col.id }; $('#photo-input').value = ''; $('#photo-input').click(); break;
@@ -3338,6 +3406,7 @@ function bindEvents() {
   v.addEventListener('dragover', onDrag); v.addEventListener('dragleave', onDrag); v.addEventListener('drop', onDrag);
   v.addEventListener('pointerdown', onPointerDown);
   v.addEventListener('dblclick', onDblClick);
+  bindRowSelecting();
   v.addEventListener('mousedown', (e) => { if (e.target.closest('.cell-emo')) e.preventDefault(); });
   v.addEventListener('focusout', (e) => { if (e.target.matches && e.target.matches('[data-f]')) refreshCounts(); });
   document.addEventListener('click', onClick);
@@ -3497,6 +3566,252 @@ async function moveHeadDialog(head) {
   const put = (b, i) => { const o = S.meta.order[head.module]; o.splice(o.indexOf(head.id), 1); head.module = b.id; S.meta.order[b.id].splice(i, 0, head.id); Saver.meta(); touch(head); openHead(head.id); scanDups(); };
   put(to, S.meta.order[to.id].length);
   toast('Moved the heading ' + quote(headTitle(head)) + ' to ' + blockLabel(to) + '.', { ms: 9000, action: 'Undo', onAction: () => { if (blockOf(from.id)) put(from, at); } });
+}
+
+/* ===================================================================
+   05 · colouring rows: choosing several rows the way Excel does it (row
+        numbers, dragging, Shift, Ctrl, or by tapping), the bar with the
+        colours, and the colours a file or a pasted block brings along.
+        A row keeps its colour as row.fill, "#rrggbb"; none means no colour.
+   =================================================================== */
+const FILLS = [['#ffff00', 'yellow'], ['#ffc000', 'gold'], ['#ed7d31', 'orange'], ['#ff5050', 'red'], ['#92d050', 'light green'], ['#00b050', 'green'], ['#00b0f0', 'light blue'], ['#0070c0', 'blue']];
+const SOFT_FILLS = [['#fff2cc', 'pale yellow'], ['#ffe699', 'pale gold'], ['#f8cbad', 'pale orange'], ['#ffc7ce', 'pale red'], ['#c6efce', 'pale green'], ['#b7ecec', 'pale teal'], ['#ddebf7', 'pale blue'], ['#9dc3e6', 'soft blue']];
+const fillName = (hex) => (FILLS.concat(SOFT_FILLS).find(x => x[0] === hex) || [])[1] || '';
+/* A colour as the page keeps it, or '' for white and for anything that is not one. */
+function cleanFill(v) { const s = typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : ''; return s === '#ffffff' ? '' : s; }
+/* The words on a coloured row: the page's navy where it reads well, else white, else black. */
+function inkOn(fill) { return ['#001b48', '#ffffff'].find(c => contrast(c, fill) >= 4.5) || '#000000'; }
+/* The one colour of a row whose filled cells have these ('' for none): shared by at least
+   half of them, and by two or more. A single coloured cell among others is not a row's colour. */
+function rowFill(list) {
+  const by = new Map(); let best = '', n = 0;
+  for (const c of list) if (c) { const k = (by.get(c) || 0) + 1; by.set(c, k); if (k > n) { n = k; best = c; } }
+  return n && n >= Math.max(Math.min(2, list.length), list.length / 2) ? best : '';
+}
+function dressRow(el, fill) {
+  el.classList.toggle('filled', !!fill);
+  if (fill) { el.style.setProperty('--fill', fill); el.style.setProperty('--ink', inkOn(fill)); } else { el.style.removeProperty('--fill'); el.style.removeProperty('--ink'); }
+}
+
+/* ---------- which rows are selected ---------- */
+/* rows: a row's key (its table's id and its own: a backup added twice gives two
+   tables the same row ids) → its table's id. anchor and edge are the two ends of the last
+   stretch, base what was selected besides it; pick: a click or tap anywhere on
+   a row takes it (the "Colour rows" button, and any tap on a touch screen). */
+const SEL = { rows: new Map(), anchor: '', edge: '', base: new Map(), pick: false, page: '', drag: null, eat: false, ptr: '' };
+let SELBAR = null;
+const drawnRows = () => [...document.querySelectorAll('#view .sec:not(.collapsed) .gbody>.gr[data-row]')];
+const tableIdOf = (el) => el.closest('[data-sec]').dataset.sec, rowKey = (sid, id) => sid + '|' + id, keyOf = (el) => rowKey(tableIdOf(el), el.dataset.row);
+function selectedRows() {
+  const out = [];
+  for (const sid of new Set(SEL.rows.values())) { const t = tableOf(sid); if (t) for (const row of t.rows) if (SEL.rows.has(rowKey(sid, row.id))) out.push({ sec: t, row }); }
+  return out;
+}
+function paintSel() {
+  for (const el of document.querySelectorAll('#view .gbody>.gr[data-row]')) el.classList.toggle('picked', SEL.rows.size > 0 && SEL.rows.has(keyOf(el)));
+  drawSelBar();
+}
+function dropSel() { SEL.rows = new Map(); SEL.base = new Map(); SEL.anchor = SEL.edge = ''; SEL.pick = false; paintSel(); }
+/* After the page is drawn again: another heading or another search lets go; rows that are gone or folded away leave the selection. */
+function refreshSel() {
+  const page = [UI.module, UI.open[UI.module] || '', UI.q].join('|');
+  if (page !== SEL.page) { SEL.page = page; if (SEL.rows.size || SEL.pick) dropSel(); return; }
+  if (!SEL.rows.size) return;
+  const here = new Set(); for (const sid of new Set(SEL.rows.values())) { const t = tableOf(sid); if (t && !UI.collapsed.has(sid)) for (const r of t.rows) here.add(rowKey(sid, r.id)); }
+  for (const id of [...SEL.rows.keys()]) if (!here.has(id)) SEL.rows.delete(id);
+  paintSel();
+}
+/* Everything between the anchor and this row, in the order on the page, besides (or, off, out of) the base. */
+function stretchTo(el, off = false) {
+  const list = drawnRows(), b = list.indexOf(el); if (b < 0) return;
+  let a = list.findIndex(x => keyOf(x) === SEL.anchor); if (a < 0) { a = b; SEL.anchor = keyOf(el); }
+  const rows = new Map(SEL.base);
+  for (const x of list.slice(Math.min(a, b), Math.max(a, b) + 1)) if (off) rows.delete(keyOf(x)); else rows.set(keyOf(x), tableIdOf(x));
+  SEL.rows = rows; SEL.edge = keyOf(el); paintSel();
+}
+/* Every row of a table, also those not drawn yet; while searching, the ones found. */
+const allRowsOf = (secEl) => { const t = tableOf(secEl.dataset.sec); return UI.q ? [...secEl.querySelectorAll('.gbody>.gr[data-row]')].map(keyOf) : t ? t.rows.map(r => rowKey(t.id, r.id)) : []; };
+function takeTable(secEl, besides) {
+  const ids = allRowsOf(secEl), sid = secEl.dataset.sec, all = ids.length && ids.every(id => SEL.rows.has(id));
+  const rows = besides || all ? new Map(SEL.rows) : new Map();
+  for (const id of ids) if (all) rows.delete(id); else rows.set(id, sid);
+  leaveCell(); SEL.rows = rows; SEL.base = new Map(rows); SEL.anchor = SEL.edge = ids[0] || ''; paintSel();
+}
+function takeAll() {
+  const rows = new Map(); for (const s of document.querySelectorAll('#view .sec:not(.collapsed)')) for (const id of allRowsOf(s)) rows.set(id, s.dataset.sec);
+  SEL.rows = rows; SEL.base = new Map(rows); paintSel();
+}
+function takeRow(sec, row) {
+  const k = rowKey(sec.id, row.id); SEL.rows = new Map([[k, sec.id]]); SEL.base = new Map(); SEL.anchor = SEL.edge = k; paintSel();
+  const f = selBar().querySelector('.swb'); if (f) f.focus({ preventScroll: true });
+}
+function pickRows() { leaveCell(); SEL.pick = true; SEL.base = new Map(SEL.rows); drawSelBar(); }
+function leaveCell() { const a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); const s = getSelection(); if (s) s.removeAllRanges(); }
+
+/* ---------- mouse, touch and keys ---------- */
+function onRowDown(e) {
+  if (e.button !== 0) return;
+  const t = e.target;
+  if (t.closest('.gh .gut')) { e.preventDefault(); return; } // the corner: its click takes the whole table
+  const el = t.closest('.gbody>.gr[data-row]'); if (!el) return;
+  const touch = SEL.ptr === 'touch', mod = e.ctrlKey || e.metaKey, num = t.closest('.gut, .t-serial'), id = keyOf(el);
+  if (t.closest('.row-btn') && !SEL.pick && !mod && !e.shiftKey) { if (!touch) SEL.drag = { from: el, wait: true, y0: e.clientY }; return; } // its menu, unless the pointer goes on into other rows
+  const live = document.activeElement, edited = live && live.closest && live.closest('#view .gbody>.gr[data-row]');
+  const from = SEL.rows.size ? SEL.anchor : edited ? keyOf(edited) : '';
+  let off = false;
+  if (e.shiftKey && (num || SEL.rows.size || (from && from !== id))) { // up to here
+    SEL.anchor = from || id; SEL.base = mod || SEL.pick ? new Map(SEL.rows) : new Map();
+  } else if (mod || SEL.pick || (num && touch)) { // this one too, or no longer
+    if (num && touch) SEL.pick = true;
+    off = SEL.rows.has(id); SEL.anchor = id; SEL.base = new Map(SEL.rows);
+  } else if (num) { SEL.anchor = id; SEL.base = new Map(); }
+  else { // a cell: a plain click edits it; dragging on into other rows selects them
+    if (SEL.rows.size) dropSel();
+    if (touch || (t === live && t.matches('.ci'))) return; // dragging in the cell being edited selects its text
+    SEL.drag = { from: el, wait: true, y0: e.clientY };
+    return;
+  }
+  e.preventDefault(); leaveCell(); SEL.eat = true;
+  SEL.drag = { from: el, off, y0: e.clientY };
+  stretchTo(el, off);
+}
+/* The row under the pointer, or the nearest one when it is over something else. */
+function rowAt(x, y) {
+  const v = $('#view').getBoundingClientRect(), hit = document.elementFromPoint(clamp(x, v.left + 14, v.right - 14), y), on = hit && hit.closest('#view .gbody>.gr[data-row]');
+  if (on) return on;
+  let best = null, d = Infinity;
+  for (const el of drawnRows()) { const b = el.getBoundingClientRect(), k = y < b.top ? b.top - y : y > b.bottom ? y - b.bottom : 0; if (k < d) { d = k; best = el; } }
+  return best;
+}
+function onRowMove(e) {
+  const d = SEL.drag; if (!d) return;
+  if (!(e.buttons & 1) || !d.from.isConnected) { endRowDrag(); return; }
+  d.x = e.clientX; d.y = e.clientY;
+  if (d.wait) {
+    const r = d.from.getBoundingClientRect(); if (d.y > r.top - 6 && d.y < r.bottom + 6) return;
+    d.wait = false; leaveCell(); SEL.eat = true; SEL.anchor = keyOf(d.from); SEL.base = new Map();
+  }
+  document.body.classList.add('dragrows');
+  const s = getSelection(); if (s && !s.isCollapsed) s.removeAllRanges();
+  dragTo(d); rollPage(d);
+}
+function dragTo(d) { const el = rowAt(d.x, d.y); if (el && keyOf(el) !== SEL.edge) stretchTo(el, d.off); else if (el && !SEL.rows.size && !d.off) stretchTo(el); }
+/* Near the top or the bottom of the window the page moves on under the pointer. */
+function rollPage(d) {
+  if (d.roll) return;
+  const top = $('.appbar').getBoundingClientRect().bottom + 24, bottom = $('.site-foot').getBoundingClientRect().top - 44;
+  const step = () => {
+    d.roll = 0; if (SEL.drag !== d) return;
+    const by = d.y > bottom && d.y > d.y0 ? d.y - bottom : d.y < top && d.y < d.y0 ? d.y - top : 0; if (!by) return;
+    const was = window.scrollY; window.scrollBy({ top: clamp(by / 3, -20, 20), behavior: 'instant' });
+    if (window.scrollY !== was) dragTo(d);
+    d.roll = requestAnimationFrame(step);
+  };
+  d.roll = requestAnimationFrame(step);
+}
+function endRowDrag() {
+  const d = SEL.drag; if (!d) return;
+  SEL.drag = null; if (d.roll) cancelAnimationFrame(d.roll);
+  document.body.classList.remove('dragrows');
+  if (SEL.eat) setTimeout(() => { SEL.eat = false; }, 80); // the click that ends it opens nothing
+  clearOfBar();
+}
+/* On a small screen the bar is as wide as the page: the row just taken moves out from under it. */
+function clearOfBar() {
+  if (!SELBAR || SELBAR.hidden || innerWidth > 1000) return;
+  const el = drawnRows().find(x => keyOf(x) === SEL.edge); if (!el) return;
+  const by = el.getBoundingClientRect().bottom + 8 - SELBAR.firstChild.getBoundingClientRect().top; if (by > 0) window.scrollBy({ top: by, behavior: 'instant' });
+}
+function onSelKey(e) {
+  if (!SEL.rows.size && !SEL.pick) return;
+  if (document.querySelector('dialog[open], .pop') || document.body.dataset.drawer === 'open' || (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]'))) return;
+  if (e.key === 'Escape') { e.preventDefault(); dropSel(); return; }
+  if (!e.shiftKey || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !SEL.rows.size) return;
+  e.preventDefault();
+  const list = drawnRows(), i = list.findIndex(x => keyOf(x) === SEL.edge), to = list[i + (e.key === 'ArrowDown' ? 1 : -1)];
+  if (i >= 0 && to) { stretchTo(to); to.scrollIntoView({ block: 'nearest', behavior: 'instant' }); }
+}
+function bindRowSelecting() {
+  const v = $('#view');
+  window.addEventListener('pointerdown', (e) => { SEL.ptr = e.pointerType; SEL.eat = false; }, true);
+  v.addEventListener('mousedown', onRowDown);
+  window.addEventListener('mousemove', onRowMove);
+  window.addEventListener('mouseup', endRowDrag);
+  v.addEventListener('dragstart', (e) => { if (SEL.drag) e.preventDefault(); }); // a photo is not picked up on the way
+  window.addEventListener('click', (e) => { if (SEL.eat && v.contains(e.target)) { SEL.eat = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('keydown', onSelKey);
+}
+
+/* ---------- the bar with the colours ---------- */
+const swatchBtn = ([hex, name]) => h('button', { class: 'swb', type: 'button', 'data-act': 'fill', 'data-fill': hex, 'aria-label': name[0].toUpperCase() + name.slice(1), title: name[0].toUpperCase() + name.slice(1), style: '--sw:' + hex }, h('i', { 'aria-hidden': 'true' }));
+function selBar() {
+  if (SELBAR) return SELBAR;
+  const btn = (act, icon, text, title) => h('button', { class: 'sb', type: 'button', 'data-act': act, 'aria-label': title || text, title: title || text }, icon, h('span', { class: 'w', text }));
+  SELBAR = h('div', { class: 'selbar', role: 'toolbar', 'aria-label': 'Colour the selected rows', hidden: true }, h('div', { class: 'sel-in' },
+    h('span', { class: 'sel-n', role: 'status' }),
+    h('div', { class: 'sel-sw' }, FILLS.map(swatchBtn)),
+    btn('fill-more', ico('i-palette'), 'More', 'More colours'),
+    btn('fill-none', h('i', { class: 'no-fill', 'aria-hidden': 'true' }), 'No colour'),
+    btn('sel-all', ico('i-list-check'), 'Select all', 'Select all rows'),
+    h('button', { class: 'sb', type: 'button', 'data-act': 'sel-clear', 'aria-label': 'Done: let go of the rows', title: 'Done (Esc)' }, ico('i-x'))));
+  document.body.append(SELBAR);
+  return SELBAR;
+}
+function drawSelBar() {
+  const n = SEL.rows.size, on = n > 0 || SEL.pick; if (!on && !SELBAR) return;
+  const bar = selBar(); bar.hidden = !on;
+  document.body.classList.toggle('selecting', on); document.body.classList.toggle('picking', SEL.pick);
+  if (!on) return;
+  bar.querySelector('.sel-n').textContent = n ? plural(n, 'row', 'rows') + ' selected' : (matchMedia('(hover:none)').matches ? 'Tap' : 'Click') + ' the rows to colour';
+  const used = new Set(selectedRows().map(x => x.row.fill || '')), one = used.size === 1 ? [...used][0] : '';
+  bar.querySelectorAll('[data-fill]').forEach(b => { b.disabled = !n; b.setAttribute('aria-pressed', String(b.dataset.fill === one)); });
+  bar.querySelector('[data-act="fill-more"]').disabled = !n;
+  bar.querySelector('[data-act="fill-none"]').disabled = !n || (used.size === 1 && !one);
+}
+function moreFills(btn) {
+  const known = new Set(FILLS.concat(SOFT_FILLS).map(x => x[0])), count = new Map();
+  for (const s of S.sections.values()) for (const b of s.subs) for (const r of b.rows) if (r.fill && !known.has(r.fill)) count.set(r.fill, (count.get(r.fill) || 0) + 1);
+  const used = [...count].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([hex]) => [hex, 'colour ' + hex.toUpperCase()]);
+  const own = h('input', { type: 'color', value: used[0] ? used[0][0] : '#ffd966', 'aria-label': 'Any other colour' });
+  let chosen = ''; // Chrome says "change" only when its colour window closes, and that can close this menu first
+  own.oninput = () => { chosen = own.value; };
+  own.onchange = () => { chosen = own.value; closePop(); };
+  showPop(btn, h('div', { class: 'fillpop' },
+    h('div', { class: 'mlabel', text: 'Softer colours' }), h('div', { class: 'sel-sw' }, SOFT_FILLS.map(swatchBtn)),
+    used.length ? [h('div', { class: 'mlabel', text: 'Also used in your lists' }), h('div', { class: 'sel-sw' }, used.map(swatchBtn))] : null,
+    h('label', { class: 'fill-own' }, own, h('span', { text: 'Any other colour…' }))), { align: 'end', onClose: () => { if (chosen) colourRows(cleanFill(chosen)); } });
+  const f = POP && POP.el.querySelector('.swb'); if (f) f.focus({ preventScroll: true });
+}
+
+/* ---------- colouring ---------- */
+/* list: [{ sec: a table's id, id: a row's id, fill }] */
+function putFills(list) {
+  const by = new Map(); for (const x of list) { if (!by.has(x.sec)) by.set(x.sec, new Map()); by.get(x.sec).set(x.id, x.fill); }
+  for (const [sid, m] of by) {
+    const t = tableOf(sid); if (!t) continue;
+    for (const r of t.rows) if (m.has(r.id)) { if (m.get(r.id)) r.fill = m.get(r.id); else delete r.fill; }
+    touch(t);
+    for (const el of document.querySelectorAll('#sec-' + CSS.escape(sid) + ' .gbody>.gr[data-row]')) if (m.has(el.dataset.row)) dressRow(el, m.get(el.dataset.row));
+  }
+  drawSelBar();
+}
+function colourRows(fill) {
+  const list = selectedRows(), was = list.filter(x => (x.row.fill || '') !== fill).map(x => ({ sec: x.sec.id, id: x.row.id, fill: x.row.fill || '' }));
+  if (!was.length) return;
+  putFills(was.map(x => ({ ...x, fill })));
+  toast(fill ? 'Coloured ' + plural(list.length, 'row', 'rows') + (fillName(fill) ? ' ' + fillName(fill) : '') + '.' : 'Took the colour off ' + plural(was.length, 'row', 'rows') + '.', { action: 'Undo', onAction: () => putFills(was) });
+}
+
+/* The row colours of a block copied in Excel, which puts the cells on the clipboard as a web page
+   too. One for each of n rows ('' for none), or null when there are none to be had. */
+function pastedFills(html, n) {
+  if (!html || !/background|bgcolor/i.test(html)) return null;
+  const doc = new DOMParser().parseFromString(html, 'text/html'), trs = [...doc.querySelectorAll('tr')]; if (trs.length !== n) return null;
+  const css = new Map(), cx = document.createElement('canvas').getContext('2d');
+  for (const st of doc.querySelectorAll('style')) for (const m of st.textContent.matchAll(/\.([\w-]+)\s*\{([^}]*)\}/g)) css.set(m[1], m[2]);
+  const hex = (s) => { const m = /background(?:-color)?\s*:\s*(#[0-9a-f]{3,6}\b|rgb\([^)]*\)|[a-z]+)/i.exec(s || ''); if (!m) return null; cx.fillStyle = '#ffffff'; cx.fillStyle = m[1]; return cleanFill(cx.fillStyle); };
+  const fills = trs.map(tr => rowFill([...tr.children].filter(td => td.textContent.trim()).map(td => hex(td.getAttribute('style')) ?? hex('background:' + (td.getAttribute('bgcolor') || '')) ?? hex(css.get(td.className.trim())) ?? '')));
+  return fills.some(Boolean) ? fills : null;
 }
 
 /* ===================================================================
@@ -4042,6 +4357,7 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
           lines = Math.max(lines, estLines(text, widths[i] || 16));
         }
       }
+      if (row.fill) { cell.fill = solid(row.fill); cell.font = { ...(cell.font || base), color: { argb: argb(inkOn(row.fill)) } }; }
     });
     ws.getRow(r).height = Math.min(XL_MAX_ROW, Math.max(20, photoH, lines * 13 + 7));
   });
@@ -4342,7 +4658,7 @@ function fileEntries(t, cols) {
       const val = importValue({ type: c.type, order: c.order }, v);
       if (val !== undefined && val !== '') { vals[c.key] = val; any = true; }
     }
-    if (any) out.push({ k, vals, pics });
+    if (any) out.push({ k, vals, pics, fill: (t.fills && t.fills[k]) || '' });
   });
   return out;
 }
@@ -4359,27 +4675,28 @@ function entryKey(cols, get, loose = false) {
   }).join('\u0001');
 }
 /* Entries of the file that the table already holds, counted one for one:
-   two copies in the file and one in the table means one is skipped. */
+   two copies in the file and one in the table means one is skipped. A skipped
+   one gives its colour to the row on the page that has none (fills). */
 function splitDuplicates(target, cols, entries, loose = false) {
   const have = new Map();
   for (const r of target.rows) {
     if (!rowHasData(target, r)) continue;
     const k = entryKey(cols, key => key.startsWith('new:') ? null : r.c[key], loose);
-    have.set(k, (have.get(k) || 0) + 1);
+    have.set(k, [...(have.get(k) || []), r]);
   }
-  const keep = []; let skipped = 0;
+  const keep = [], fills = []; let skipped = 0;
   for (const e of entries) {
     const k = entryKey(cols, key => e.vals[key], loose);
-    const n = have.get(k) || 0;
-    if (n) { have.set(k, n - 1); skipped++; } else keep.push(e);
+    const same = have.get(k) || [];
+    if (same.length) { const row = same.shift(); skipped++; if (e.fill && !row.fill) fills.push({ row, fill: e.fill }); } else keep.push(e);
   }
-  return { keep, skipped };
+  return { keep, skipped, fills };
 }
 /* What a table of the file would bring into a subheading, for the dialog's counts. */
 function intoPreview(t, target, map, types, mode) {
   const cols = plannedColumns(t, target, map, types), entries = fileEntries(t, cols);
-  const { keep, skipped } = mode === 'replace' ? { keep: entries, skipped: 0 } : splitDuplicates(target, cols, entries, !!t.loose);
-  return { cols, keep, skipped, pics: keep.reduce((n, e) => n + Object.values(e.pics).reduce((m, p) => m + p.length, 0), 0) };
+  const { keep, skipped, fills } = mode === 'replace' ? { keep: entries, skipped: 0, fills: [] } : splitDuplicates(target, cols, entries, !!t.loose);
+  return { cols, keep, skipped, fills, pics: keep.reduce((n, e) => n + Object.values(e.pics).reduce((m, p) => m + p.length, 0), 0) };
 }
 
 /* plans, one for every heading of the file:
@@ -4387,10 +4704,10 @@ function intoPreview(t, target, map, types, mode) {
        tables: [{ table, types, sub: 'new' or a subheading's id, title, map, mode: 'append' | 'replace' }] } */
 async function applyImport(plans) {
   const res = { was: { module: UI.module, open: { ...UI.open } }, first: null, blocks: [], heads: [], subs: [], touched: [], notes: [], appended: [], replaced: [], tables: 0,
-    skipped: new Map(), rowsBy: new Map(), photoIds: [], failedPhotos: 0 };
+    skipped: new Map(), rowsBy: new Map(), coloured: [], photoIds: [], failedPhotos: 0 };
   /* counted by what they are called: 3 entries, 5 RSN pairs */
   const tally = (map, M, n) => { const x = map.get(M.many) || { one: M.one, many: M.many, n: 0 }; x.n += n; map.set(M.many, x); };
-  const asNew = (t) => { const cols = t.table.columns.map((c, i) => ({ key: 'n:' + i, type: t.types[i], name: c.name, emoji: c.emoji || '', src: i, order: c.order || '' })); return { cols, keep: fileEntries(t.table, cols), skipped: 0 }; };
+  const asNew = (t) => { const cols = t.table.columns.map((c, i) => ({ key: 'n:' + i, type: t.types[i], name: c.name, emoji: c.emoji || '', src: i, order: c.order || '' })); return { cols, keep: fileEntries(t.table, cols), skipped: 0, fills: [] }; };
   /* first what each table keeps, so the photo count is right before any is made */
   const work = plans.map(plan => {
     const head = plan.target === 'new' ? null : S.sections.get(plan.target);
@@ -4403,7 +4720,7 @@ async function applyImport(plans) {
   const makeRows = async (w, idOf) => {
     const rows = [];
     for (const e of w.keep) {
-      const row = { id: uid('r'), c: {} };
+      const row = { id: uid('r'), c: {} }; if (e.fill) row.fill = e.fill;
       for (const c of w.cols) {
         const id = idOf(c);
         if (e.vals[c.key] !== undefined) row.c[id] = e.vals[c.key];
@@ -4499,6 +4816,7 @@ async function applyImport(plans) {
             const was = res.appended.find(x => x.sub === sub);
             if (was) was.n += rows.length; else res.appended.push({ sub, n: rows.length });
           }
+          for (const x of w.fills) { x.row.fill = x.fill; res.coloured.push(sub); }
           for (const r of rows) mine.rows.add(r);
           tally(res.skipped, blockInfo(module), w.skipped); tally(res.rowsBy, blockInfo(module), rows.length);
         }
@@ -4863,13 +5181,13 @@ function importTable(t, d, i, alone, touched) {
 
   const counts = () => {
     const b = sub(); if (!b) return importCounts(src, t.types);
-    const p = intoPreview(src, b, t.map, t.types, t.mode); return { rows: p.keep.length, pics: p.pics, skipped: p.skipped };
+    const p = intoPreview(src, b, t.map, t.types, t.mode); return { rows: p.keep.length, pics: p.pics, skipped: p.skipped, fills: p.fills.length };
   };
   const recount = () => {
     const b = sub(), m = M(), c = counts();
     if (count) count.replaceChildren(...[c.rows ? impPill(c.rows, m.one, m.many) : h('span', { class: 'pill', text: 'No ' + m.many }), c.pics ? impPill(c.pics, 'photo', 'photos', 'i-camera') : null].filter(Boolean));
     dups.hidden = !(b && t.mode === 'append' && c.skipped);
-    if (!dups.hidden) dups.textContent = plural(c.skipped, m.one, m.many) + (c.skipped === 1 ? ' is already in it, word for word, and is skipped.' : ' are already in it, word for word, and are skipped.');
+    if (!dups.hidden) dups.textContent = plural(c.skipped, m.one, m.many) + (c.skipped === 1 ? ' is already in it, word for word, and is skipped.' : ' are already in it, word for word, and are skipped.') + (c.fills ? ' ' + plural(c.fills, 'row', 'rows') + ' there ' + (c.fills === 1 ? 'takes its' : 'take their') + ' colour from the file.' : '');
     const have = b && t.mode === 'replace' ? secStats(b).photos : 0; // replacing takes the photos already there too: say so
     photos.hidden = !have;
     if (have) photos.textContent = 'If you replace, its ' + plural(have, 'photo', 'photos') + (c.pics ? (have === 1 ? ' becomes ' : ' become ') + 'the ' + plural(c.pics, 'photo', 'photos') + ' in the file.' : (have === 1 ? ' is' : ' are') + ' removed: the file holds no photos.');
@@ -5073,7 +5391,8 @@ async function uploadFile(file, { into = null } = {}) {
     if (res.first) { openHead(res.first.head.id); if (res.first.sub) showSub(res.first.sub); } else renderAll({ keepScroll: true });
     scanDups();
     const some = (map) => [...map.values()].filter(x => x.n), said1 = (x) => plural(x.n, x.one, x.many);
-    const did = importSaid(res), skipped = some(res.skipped);
+    const did = importSaid(res), skipped = some(res.skipped), tinged = res.coloured.length;
+    if (tinged && !did.length) did.push('gave ' + plural(tinged, 'row', 'rows') + ' of ' + [...new Set(res.coloured)].slice(0, 2).map(secLabel).join(' and ') + (new Set(res.coloured).size > 2 ? ' and others' : '') + ' ' + (tinged === 1 ? 'its colour' : 'their colours'));
     if (!did.length) { // nothing changed: all of it was already there, or every column was left out
       const n = skipped.map(said1), one = skipped.reduce((t, x) => t + x.n, 0) === 1;
       if (n.length) toast('Nothing new in ' + quote(file.name) + ': its ' + joinAnd(n) + (one ? ' is' : ' are') + ' already in ' + (res.appended.length > 2 ? plural(res.appended.length, 'subheading', 'subheadings') : joinAnd(res.appended.map(x => secLabel(x.sub)))) + '.', { kind: 'info', ms: 9000 });
@@ -5085,6 +5404,7 @@ async function uploadFile(file, { into = null } = {}) {
     if (res.photoIds.length) parts.push(plural(res.photoIds.length, 'photo', 'photos'));
     const more = [parts.length ? joinAnd(parts) + '.' : '',
       ...skipped.map(x => said1(x) + (x.n === 1 ? ' was already there and was skipped.' : ' were already there and were skipped.')),
+      tinged && res.appended.some(x => x.n) ? plural(tinged, 'row', 'rows') + ' already there took ' + (tinged === 1 ? 'its' : 'their') + ' colour from the file.' : '',
       res.failedPhotos ? plural(res.failedPhotos, 'picture', 'pictures') + ' in the file could not be opened.' : ''].filter(Boolean).join(' ');
     const said = joinAnd(did);
     toast(said[0].toUpperCase() + said.slice(1) + ' from ' + quote(file.name) + '.', { sub: more, ms: 12000, action: 'Undo', onAction: () => undoImport(res) });
@@ -5204,6 +5524,7 @@ function pdfData(groups, pages) {
         title: sec.title || '', emoji: sec.emoji || '',
         columns: sec.columns.map(c => ({ name: c.name, type: c.type, emoji: c.emoji || '', role: c.role || '' })),
         rows: rows.map(r => sec.columns.map(c => c.type === 'photo' ? (Array.isArray(r.c[c.id]) ? r.c[c.id].length : 0) : r.c[c.id] ?? null)),
+        fills: rows.some(r => r.fill) ? rows.map(r => r.fill || '') : undefined,
       })),
     })),
   };
@@ -5239,7 +5560,7 @@ function embeddedTables(data) {
         if (c.type === 'number') { const n = parseNum(v); return n == null || String(n) !== String(v) ? String(v) : n; }
         return String(v);
       }));
-      return { key: 'pdf#' + k + '.' + i, group: 'pdf#' + k, sheet: headTitle(head), where: 'the heading ' + quote(headTitle(head)), module, list, head, title: str(s.title), emoji: str(s.emoji), columns, rows, pictures: 0, photosLeft };
+      return { key: 'pdf#' + k + '.' + i, group: 'pdf#' + k, sheet: headTitle(head), where: 'the heading ' + quote(headTitle(head)), module, list, head, title: str(s.title), emoji: str(s.emoji), columns, rows, fills: rows.map((_, j) => cleanFill((s.fills || [])[j])), pictures: 0, photosLeft };
     });
   });
 }
@@ -5762,7 +6083,31 @@ const oneLine = (v) => String(v).replace(/\s*\n\s*/g, ' ').trim();
 /* any value as a line of text, for a heading's name or note */
 const asText = (sh, r, c) => { const v = sh.val(r, c); return v instanceof Date ? importValue({ type: 'text' }, v) : typeof v === 'number' ? sh.shown(r, c) || importValue({ type: 'text' }, v) : v == null ? '' : oneLine(v); };
 
+/* A cell's own colour as "#rrggbb": Excel writes it out, or points to one of the workbook's theme
+   colours, lighter or darker, or to a place in its old list of 64. '' for none, for white and for patterns. */
+const OFFICE_THEME = ['ffffff', '000000', 'e7e6e6', '44546a', '4472c4', 'ed7d31', 'a5a5a5', 'ffc000', '5b9bd5', '70ad47', '0563c1', '954f72'];
+const OLD_COLOURS = ('000000ffffffff000000ff000000ffffff00ff00ff00ffff'.repeat(2) + '80000000800000008080800080008000' + '8080c0c0c08080809999ff993366ffffccccffff660066ff80800066ccccccff000080ff00ffffff0000ffff8000808000000080800000ff00ccffccffffccffccffff9999ccffff99cccc99ffffcc993366ff33cccc99cc00ffcc00ff9900ff6600666699969696003366339966003300333300993300993366333399333333').match(/.{6}/g);
+function themeColours(wb) {
+  const xml = String(Object.values(wb._themes || {})[0] || ''), set = (/<a:clrScheme[\s\S]*?<\/a:clrScheme>/.exec(xml) || [''])[0];
+  return ['lt1', 'dk1', 'lt2', 'dk2', 'accent1', 'accent2', 'accent3', 'accent4', 'accent5', 'accent6', 'hlink', 'folHlink'].map((k, i) => { const m = new RegExp('<a:' + k + '>\\s*<a:[^>]*?(?:lastClr|srgbClr val)="([0-9a-fA-F]{6})"').exec(set); return '#' + (m ? m[1].toLowerCase() : OFFICE_THEME[i]); });
+}
+/* lighter (tint above 0) or darker, as Excel does it: only the lightness of the colour changes */
+function tinted(hex, tint) {
+  if (!tint) return hex;
+  const [r, g, b] = hexRgb(hex).map(v => v / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo, l0 = (hi + lo) / 2;
+  const sat = d ? d / (1 - Math.abs(2 * l0 - 1)) : 0, hue = !d ? 0 : hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  const l = clamp(tint < 0 ? l0 * (1 + tint) : l0 * (1 - tint) + tint, 0, 1), a = sat * Math.min(l, 1 - l);
+  const f = (n) => { const k = (n + hue * 2) % 12; return (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255; };
+  return rgbHex(f(0), f(8), f(4));
+}
+function cellFill(cell, theme) {
+  const f = cell && cell.fill, c = f && f.type === 'pattern' && f.pattern === 'solid' && f.fgColor; if (!c) return '';
+  if (c.argb) return cleanFill('#' + String(c.argb).slice(-6));
+  if (c.theme != null) return theme[c.theme] ? cleanFill(tinted(theme[c.theme], +c.tint || 0)) : '';
+  return c.indexed != null && OLD_COLOURS[c.indexed] ? cleanFill('#' + OLD_COLOURS[c.indexed]) : '';
+}
 function readSheet(wb, ws) {
+  const theme = themeColours(wb);
   const nRows = ws.rowCount || 0, nCols = ws.columnCount || 0;
   const vals = [], cells = [];
   for (let r = 1; r <= nRows; r++) {
@@ -5790,6 +6135,7 @@ function readSheet(wb, ws) {
     name: ws.name, nRows, nCols, picRows, lastPicRow, lastPicCol, foot: String(ws.headerFooter && ws.headerFooter.oddFooter || ''),
     val: (r, c) => (vals[r] && vals[r][c] != null ? vals[r][c] : null),
     cell: (r, c) => (cells[r] && cells[r][c]) || null,
+    fillAt: (r, c) => cellFill(cells[r] && cells[r][c], theme),
     picsAt: (r, c) => pics.get(r + ',' + c) || [],
     shown: (r, c) => { const v = vals[r] && vals[r][c]; return typeof v === 'number' && cells[r][c] ? shownNumber(v, cells[r][c].numFmt) : null; },
     /* a cell merged downwards shows its value once, beside every entry it covers: the row that holds it, or 0 */
@@ -5964,7 +6310,18 @@ function registerTable(sh, hr, large) {
     if (col.type !== 'photo') return sh.val(rr, col.c);
     const { pics, n } = photosOfCell(sh, rr, col.c, large); pictures += pics.length; photosLeft += n - pics.length; return pics;
   }));
-  return { next: r, table: { key: sh.name + '#' + hr, sheet: sh.name, columns: cols.map(({ c, ...rest }) => rest), rows, pictures, photosLeft } };
+  return { next: r, table: { key: sh.name + '#' + hr, sheet: sh.name, columns: cols.map(({ c, ...rest }) => rest), rows, fills: ownFills(sh, hr, rowNums, width), pictures, photosLeft } };
+}
+/* The page's own downloads: every other row has a light band in the heading's colour, which is no
+   colour somebody gave it. A heading from before the five blues has a band of its own: the light
+   colour that only every other row has. */
+function ownFills(sh, hr, rowNums, width) {
+  const fills = rowNums.map(r => rowFill(sh.filled(r, width).map(c => sh.fillAt(r, c)))), bands = new Set(ACCENTS.map(a => mixHex(a.tint, '#ffffff', 0.25)));
+  if (!ACCENTS.some(a => a.deep.toLowerCase() === sh.fillAt(hr, 1))) {
+    const n = new Map(); fills.forEach((f, k) => { if (f && k % 2 && luminance(f) > 0.7) n.set(f, (n.get(f) || 0) + 1); });
+    const top = [...n].sort((a, b) => b[1] - a[1])[0]; if (top && !fills.some((f, k) => f === top[0] && k % 2 === 0)) bands.add(top[0]);
+  }
+  return fills.map(f => bands.has(f) ? '' : f);
 }
 function registerType(sh, c, rowNums, name, hr) {
   const vals = rowNums.map(r => sh.val(r, c)), filled = vals.filter(v => v != null);
@@ -6156,7 +6513,7 @@ function genericTable(sh, hr, to, lastC) {
     if (col.type !== 'photo') return col.out[i];
     const p = sh.picsAt(r, col.c); pictures += p.length; return p;
   }));
-  return { key: sh.name + '#' + (hr || 1), sheet: sh.name, title: '', under, columns: cols.map(({ c, spill: _s, pics, out, ...rest }) => rest), rows, pictures, photosLeft: 0 };
+  return { key: sh.name + '#' + (hr || 1), sheet: sh.name, title: '', under, columns: cols.map(({ c, spill: _s, pics, out, ...rest }) => rest), rows, fills: rowNums.map(r => sh.fillAt ? rowFill(sh.filled(r, lastC).map(c => sh.fillAt(r, c))) : ''), pictures, photosLeft: 0 };
 }
 function genericType(name, vals, pics, order) {
   const filled = vals.filter(v => v != null), n = filled.length;
@@ -6600,11 +6957,12 @@ async function exportPdf(opts, progress) {
     const headH = Math.max(...head.map(c => c.blocks.length)) * hlh + 2 * PV + 2;
     const band = mixHex(it.acc.tint, '#ffffff', 0.3);
     const rows = it.rows.map((row, ri) => {
-      const cells = it.cols.map((c, i) => cellBlocks(it, c, row, ri, widths[i] - 2 * PH, z, lh));
+      let cells = it.cols.map((c, i) => cellBlocks(it, c, row, ri, widths[i] - 2 * PH, z, lh));
+      const ink = row.fill && inkOn(row.fill); if (ink) cells = cells.map(cl => ({ ...cl, fill: null, blocks: cl.blocks.map(b => b.st ? { ...b, st: { ...b.st, c: ink, ...(b.k === 'code' ? { s: 'bold' } : {}) } } : b) })); // thin letters are lost on a strong colour
       const photo = cells.some(cl => cl.kind === 'photo');
       const pad = photo ? PH : PV;
       const h = Math.max(lh, ...cells.map(cl => cl.blocks.reduce((a, b) => a + b.h, 0))) + 2 * pad;
-      return { h, pad, photo, id: row.id, fill: ri % 2 ? band : null, cells };
+      return { h, pad, photo, id: row.id, ink, fill: row.fill || (ri % 2 ? band : null), cells };
     });
     let totals = null;
     if (rows.length && it.cols.some(c => c.type === 'number') && !hasOwnTotal(it)) {
@@ -6676,7 +7034,7 @@ async function exportPdf(opts, progress) {
     if (room < T.lh) return null;
     let any = false; const a = [], b = [];
     for (const cell of r.cells) {
-      if (cell.kind === 'serial') { a.push(cell); b.push({ kind: 'serial', blocks: cell.blocks.map(x => ({ ...x, st: { ...x.st, c: PDFC.faint } })) }); continue; }
+      if (cell.kind === 'serial') { a.push(cell); b.push({ kind: 'serial', blocks: cell.blocks.map(x => ({ ...x, st: { ...x.st, c: r.ink || PDFC.faint } })) }); continue; }
       let used = 0, k = 0;
       while (k < cell.blocks.length && used + cell.blocks[k].h <= room) { used += cell.blocks[k].h; k++; }
       if (k > 0) any = true;
