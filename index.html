@@ -11,7 +11,7 @@
 <style>
 /* =====================================================================
    Inventory · styles
-   White and near-white surfaces, dark words. Blue (#02457A, and #018ABE for thin
+   White surfaces on a pale blue page with a quiet line drawing, dark words. Blue (#02457A, and #018ABE for thin
    marks and the ring round what is being edited) stands only where it has a job:
    the logo, the main button, what is open or selected, links.
    Green, amber and red stay for saved / check this / problem only.
@@ -20,7 +20,12 @@
   /* the one font of the page, which every Windows computer has. It comes in 400, 600 and 700; 750 or 800 would turn into its Black. */
   --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Microsoft YaHei UI",sans-serif,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji";
   --blue:#02457A; --blue-d:#01335C; --ocean:#018ABE; --sel:#EDF5F9; /* sel: behind what is open or chosen */
-  --bg:#F6F7F9; --soft:#F2F4F6; /* the page; chips, column names and what the pointer is on */
+  --bg:#F6F7F9; --soft:#F2F4F6; /* panels in a window; chips, column names and what the pointer is on */
+  /* the page behind everything: a pale blue with a line drawing of what the app is about, an inventory of electronics (cartons,
+     barcode labels, chips, set-top boxes and stock lists, joined by circuit lines). Only the page itself and the left side have it: whatever holds data is solid white. */
+  --ground:#EAF2F8; --side:#F7FAFC;
+  --drawing:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='440' viewBox='0 0 560 440' fill='none' stroke='%23018ABE' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg opacity='.24'%3E%3Cpath d='M118 94h66l24-24h50'/%3E%3Cpath d='M44 82H26L0 56M560 56h-60'/%3E%3Cpath d='M350 74h70l34 34v44'/%3E%3Cpath d='M508 196h52M0 196h34l26 26v84'/%3E%3Cpath d='M206 184v-34l-26-26'/%3E%3Cpath d='M240 226h58l40 40v36l22 22'/%3E%3Cpath d='M404 380v60M404 0v18l-22 22'/%3E%3Cpath d='M102 350h60l26 26v64M188 0v26'/%3E%3Cpath d='M474 224v40l-34 34v20'/%3E%3Cg transform='translate(84 88) scale(2.5) translate(-12 -12)' stroke-width='0.6'%3E%3Cpath d='M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6v3'/%3E%3C/g%3E%3Cg transform='translate(318 74) scale(2.3) translate(-12 -12)' stroke-width='0.65'%3E%3Crect x='6' y='6' width='12' height='12' rx='1'/%3E%3Ccircle cx='8.8' cy='8.8' r='0.8'/%3E%3Cpath d='M9 6V2.5M9 18v3.5M6 9H2.5M18 9h3.5'/%3E%3Cpath d='M12 6V2.5M12 18v3.5M6 12H2.5M18 12h3.5'/%3E%3Cpath d='M15 6V2.5M15 18v3.5M6 15H2.5M18 15h3.5'/%3E%3C/g%3E%3Cg transform='translate(474 196) scale(2.3) translate(-12 -12)' stroke-width='0.65'%3E%3Crect x='1' y='5' width='22' height='14' rx='2'/%3E%3Cpath d='M5 9v6M7.4 9v6M9 9v6M11.6 9v6M13.2 9v6M16 9v6M17.5 9v6M19.5 9v6'/%3E%3C/g%3E%3Cg transform='translate(206 218) scale(2.1) translate(-12 -12)' stroke-width='0.71'%3E%3Crect x='4' y='4' width='16' height='18' rx='2'/%3E%3Crect x='9' y='2' width='6' height='4' rx='1'/%3E%3Cpath d='M7 11l1.5 1.5 2.5-3M14 11h3M7 17l1.5 1.5 2.5-3M14 17h3'/%3E%3C/g%3E%3Cg transform='translate(404 346) scale(2.4) translate(-12 -12)' stroke-width='0.63'%3E%3Crect x='2' y='9' width='20' height='8' rx='2'/%3E%3Cpath d='M5 13h6M5 17v2M19 17v2'/%3E%3Ccircle cx='18' cy='13' r='1'/%3E%3C/g%3E%3Cg transform='translate(72 344) scale(1.9) translate(-12 -12)' stroke-width='0.79'%3E%3Cpath d='M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6v3'/%3E%3C/g%3E%3Cg fill='%23EAF2F8'%3E%3Ccircle cx='262' cy='70' r='4'/%3E%3Ccircle cx='496' cy='56' r='4'/%3E%3Ccircle cx='454' cy='156' r='4'/%3E%3Ccircle cx='60' cy='310' r='4'/%3E%3Ccircle cx='177' cy='121' r='4'/%3E%3Ccircle cx='362' cy='326' r='4'/%3E%3Ccircle cx='380' cy='42' r='4'/%3E%3Ccircle cx='188' cy='30' r='4'/%3E%3Ccircle cx='440' cy='322' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --drawing-side:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='440' viewBox='0 0 560 440' fill='none' stroke='%23018ABE' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg opacity='.13'%3E%3Cpath d='M118 94h66l24-24h50'/%3E%3Cpath d='M44 82H26L0 56M560 56h-60'/%3E%3Cpath d='M350 74h70l34 34v44'/%3E%3Cpath d='M508 196h52M0 196h34l26 26v84'/%3E%3Cpath d='M206 184v-34l-26-26'/%3E%3Cpath d='M240 226h58l40 40v36l22 22'/%3E%3Cpath d='M404 380v60M404 0v18l-22 22'/%3E%3Cpath d='M102 350h60l26 26v64M188 0v26'/%3E%3Cpath d='M474 224v40l-34 34v20'/%3E%3Cg transform='translate(84 88) scale(2.5) translate(-12 -12)' stroke-width='0.6'%3E%3Cpath d='M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6v3'/%3E%3C/g%3E%3Cg transform='translate(318 74) scale(2.3) translate(-12 -12)' stroke-width='0.65'%3E%3Crect x='6' y='6' width='12' height='12' rx='1'/%3E%3Ccircle cx='8.8' cy='8.8' r='0.8'/%3E%3Cpath d='M9 6V2.5M9 18v3.5M6 9H2.5M18 9h3.5'/%3E%3Cpath d='M12 6V2.5M12 18v3.5M6 12H2.5M18 12h3.5'/%3E%3Cpath d='M15 6V2.5M15 18v3.5M6 15H2.5M18 15h3.5'/%3E%3C/g%3E%3Cg transform='translate(474 196) scale(2.3) translate(-12 -12)' stroke-width='0.65'%3E%3Crect x='1' y='5' width='22' height='14' rx='2'/%3E%3Cpath d='M5 9v6M7.4 9v6M9 9v6M11.6 9v6M13.2 9v6M16 9v6M17.5 9v6M19.5 9v6'/%3E%3C/g%3E%3Cg transform='translate(206 218) scale(2.1) translate(-12 -12)' stroke-width='0.71'%3E%3Crect x='4' y='4' width='16' height='18' rx='2'/%3E%3Crect x='9' y='2' width='6' height='4' rx='1'/%3E%3Cpath d='M7 11l1.5 1.5 2.5-3M14 11h3M7 17l1.5 1.5 2.5-3M14 17h3'/%3E%3C/g%3E%3Cg transform='translate(404 346) scale(2.4) translate(-12 -12)' stroke-width='0.63'%3E%3Crect x='2' y='9' width='20' height='8' rx='2'/%3E%3Cpath d='M5 13h6M5 17v2M19 17v2'/%3E%3Ccircle cx='18' cy='13' r='1'/%3E%3C/g%3E%3Cg transform='translate(72 344) scale(1.9) translate(-12 -12)' stroke-width='0.79'%3E%3Cpath d='M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6v3'/%3E%3C/g%3E%3Cg fill='%23F7FAFC'%3E%3Ccircle cx='262' cy='70' r='4'/%3E%3Ccircle cx='496' cy='56' r='4'/%3E%3Ccircle cx='454' cy='156' r='4'/%3E%3Ccircle cx='60' cy='310' r='4'/%3E%3Ccircle cx='177' cy='121' r='4'/%3E%3Ccircle cx='362' cy='326' r='4'/%3E%3Ccircle cx='380' cy='42' r='4'/%3E%3Ccircle cx='188' cy='30' r='4'/%3E%3Ccircle cx='440' cy='322' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --text:#1B1F24; --text-2:#3B424B; --muted:#454D57; --faint:#505963; /* the lightest still reads at 7:1 on white */
   --line:#E6E9ED; --line-2:#D8DDE3; --line-3:#B9C1CB;
   --r-xl:22px; --r-lg:18px; --r:14px; --r-md:12px; --r-sm:9px;
@@ -35,7 +40,8 @@ b,strong{font-weight:700} /* bold inside bold would otherwise become the Black *
 html{scroll-padding-top:calc(var(--bar-h) + 10px);-webkit-text-size-adjust:100%}
 /* steady scrolling: no springy stretch at the top or bottom of the page */
 html,body{overscroll-behavior-y:none}
-body{margin:0;min-height:100vh;font:400 15px/1.5 var(--font);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:calc(var(--foot-h) + 20px)}
+body{margin:0;min-height:100vh;font:400 15px/1.5 var(--font);color:var(--text);background:var(--ground);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:calc(var(--foot-h) + 20px)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--drawing) 0 0/560px 440px}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
@@ -100,7 +106,7 @@ body{--rail-w:252px}
 main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;transition:margin-left .22s var(--ease)}
 #view{outline:none}
 .scrim{display:none}
-.rail{position:fixed;left:0;top:var(--bar-h);bottom:var(--foot-h);width:var(--rail-w);z-index:35;display:flex;flex-direction:column;gap:9px;padding:10px 10px 6px;color:var(--text);background:#fff;border-right:1px solid var(--line-2);transition:width .22s var(--ease)}
+.rail{position:fixed;left:0;top:var(--bar-h);bottom:var(--foot-h);width:var(--rail-w);z-index:35;display:flex;flex-direction:column;gap:9px;padding:10px 10px 6px;color:var(--text);background:var(--side);border-right:1px solid var(--line-2);transition:width .22s var(--ease)}
 /* the open main block: one row, always there, with all the others behind it */
 .bk-now{flex:none;display:flex;align-items:stretch;border-radius:12px;border:1px solid var(--line-2);background:#fff}
 .bk-sw{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:60px;padding:4px 2px 5px 7px;border:0;border-radius:11px;background:transparent;color:inherit;text-align:left}
@@ -143,6 +149,8 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 .rail .btn-new{flex:none;height:40px;padding:0 12px 0 9px;gap:5px;font-size:13.5px}
 .rail .btn-new .i{width:16px;height:16px;stroke-width:2.4;color:var(--blue)}
 .rl-list{flex:1 1 0;min-height:96px;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px 0 -4px;padding:2px 8px 6px 4px;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin;scrollbar-color:var(--line-3) transparent}
+/* the drawing goes on in the room that is left under the last heading, never behind one */
+.rl-list::after{content:"";flex:1 0 0;margin:0 -8px -6px -4px;pointer-events:none;background:var(--drawing-side) -14px 0/560px 440px;-webkit-mask:linear-gradient(transparent,#000 56px);mask:linear-gradient(transparent,#000 56px)}
 .rl-none{margin:8px 4px;color:var(--muted);font-size:13.5px}
 .rl-item{position:relative;flex:none;border-radius:12px;transition:background .15s}
 .rl-head{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:0 9px;width:100%;min-height:46px;padding:4px 8px 4px 6px;border:0;border-radius:12px;background:transparent;color:var(--text);text-align:left;transition:background .15s}
@@ -236,6 +244,8 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 
 /* ---------- all main blocks ---------- */
 .home-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:4px 2px 14px}
+/* a title right on the page: the drawing stops around it */
+.home-top,.found-block{width:fit-content;max-width:100%;background:var(--ground);box-shadow:0 0 10px 10px var(--ground)}
 .home-n{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;align-items:stretch}
 .bc{display:flex;flex-direction:column;min-width:0;border-radius:14px;background:#fff;border:1px solid var(--line-2);overflow:clip}
@@ -255,8 +265,8 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 .bc-more{justify-self:start;min-height:40px;padding:0 12px 0 42px;border:0;background:none;color:var(--blue);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .bc-none{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 12px 8px 16px;color:var(--text-2)}
 .bc-foot{margin-top:auto;padding:7px 16px 11px;font-size:13px;color:var(--muted)}
-.bc-new{display:grid;justify-items:center;align-content:center;gap:3px;min-height:170px;padding:16px;border:1.5px dashed var(--line-3);border-radius:14px;background:transparent;color:var(--text);transition:background .15s,border-color .15s}
-.bc-new:hover{background:#fff;border-color:var(--blue)}
+.bc-new{display:grid;justify-items:center;align-content:center;gap:3px;min-height:170px;padding:16px;border:1.5px dashed var(--line-3);border-radius:14px;background:#fff;color:var(--text);transition:background .15s,border-color .15s}
+.bc-new:hover{background:var(--sel);border-color:var(--blue)}
 .bc-plus{display:grid;place-items:center;width:44px;height:44px;margin-bottom:5px;border-radius:13px;background:#fff;border:1px solid var(--line-2);color:var(--blue)}
 .bc-new b{font:700 16.5px/1.25 var(--font)}
 .bc-new small{font-size:13.5px;color:var(--text-2)}
@@ -305,8 +315,8 @@ body[data-rail="mini"] .hb-in{display:inline-flex}
 .secs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:9px;align-items:start}
 @media (min-width:1700px){.secs.pack{grid-template-columns:repeat(2,minmax(0,1fr))}.secs.pack .hint{display:none}}
 .sec:not(:last-child) .hint{display:none}
-.add-sub{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:12px;padding:6px 16px;border-radius:12px;border:1.5px dashed var(--line-3);background:transparent;color:var(--text-2);font-size:14.5px;font-weight:600;transition:background .15s,border-color .15s}
-.add-sub:hover{background:#fff;border-color:var(--blue);color:var(--blue)}
+.add-sub{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:12px;padding:6px 16px;border-radius:12px;border:1.5px dashed var(--line-3);background:#fff;color:var(--text-2);font-size:14.5px;font-weight:600;transition:background .15s,border-color .15s}
+.add-sub:hover{background:var(--sel);border-color:var(--blue);color:var(--blue)}
 .no-subs{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;padding:34px 18px;border-radius:14px;background:#fff;border:1px solid var(--line-2);color:var(--text-2)}
 .no-subs p{margin:0}
 .no-subs .i{width:24px;height:24px;color:var(--muted)}
@@ -981,7 +991,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
     <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>3.6.0</b></div>
+  <div class="sf-ver">Version <b>3.7.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -997,7 +1007,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
    =================================================================== */
 const APP = {
   name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
-  version: '3.6.0',
+  version: '3.7.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
