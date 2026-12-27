@@ -28,6 +28,7 @@
   --drawing-side:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='440' viewBox='0 0 560 440' fill='none' stroke='%23018ABE' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg opacity='.13'%3E%3Cpath d='M118 94h66l24-24h50'/%3E%3Cpath d='M44 82H26L0 56M560 56h-60'/%3E%3Cpath d='M350 74h70l34 34v44'/%3E%3Cpath d='M508 196h52M0 196h34l26 26v84'/%3E%3Cpath d='M206 184v-34l-26-26'/%3E%3Cpath d='M240 226h58l40 40v36l22 22'/%3E%3Cpath d='M404 380v60M404 0v18l-22 22'/%3E%3Cpath d='M102 350h60l26 26v64M188 0v26'/%3E%3Cpath d='M474 224v40l-34 34v20'/%3E%3Cg transform='translate(84 88) scale(2.5) translate(-12 -12)' stroke-width='0.6'%3E%3Cpath d='M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6v3'/%3E%3C/g%3E%3Cg transform='translate(318 74) scale(2.3) translate(-12 -12)' stroke-width='0.65'%3E%3Crect x='6' y='6' width='12' height='12' rx='1'/%3E%3Ccircle cx='8.8' cy='8.8' r='0.8'/%3E%3Cpath d='M9 6V2.5M9 18v3.5M6 9H2.5M18 9h3.5'/%3E%3Cpath d='M12 6V2.5M12 18v3.5M6 12H2.5M18 12h3.5'/%3E%3Cpath d='M15 6V2.5M15 18v3.5M6 15H2.5M18 15h3.5'/%3E%3C/g%3E%3Cg transform='translate(474 196) scale(2.3) translate(-12 -12)' stroke-width='0.65'%3E%3Crect x='1' y='5' width='22' height='14' rx='2'/%3E%3Cpath d='M5 9v6M7.4 9v6M9 9v6M11.6 9v6M13.2 9v6M16 9v6M17.5 9v6M19.5 9v6'/%3E%3C/g%3E%3Cg transform='translate(206 218) scale(2.1) translate(-12 -12)' stroke-width='0.71'%3E%3Crect x='4' y='4' width='16' height='18' rx='2'/%3E%3Crect x='9' y='2' width='6' height='4' rx='1'/%3E%3Cpath d='M7 11l1.5 1.5 2.5-3M14 11h3M7 17l1.5 1.5 2.5-3M14 17h3'/%3E%3C/g%3E%3Cg transform='translate(404 346) scale(2.4) translate(-12 -12)' stroke-width='0.63'%3E%3Crect x='2' y='9' width='20' height='8' rx='2'/%3E%3Cpath d='M5 13h6M5 17v2M19 17v2'/%3E%3Ccircle cx='18' cy='13' r='1'/%3E%3C/g%3E%3Cg transform='translate(72 344) scale(1.9) translate(-12 -12)' stroke-width='0.79'%3E%3Cpath d='M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6v3'/%3E%3C/g%3E%3Cg fill='%23F7FAFC'%3E%3Ccircle cx='262' cy='70' r='4'/%3E%3Ccircle cx='496' cy='56' r='4'/%3E%3Ccircle cx='454' cy='156' r='4'/%3E%3Ccircle cx='60' cy='310' r='4'/%3E%3Ccircle cx='177' cy='121' r='4'/%3E%3Ccircle cx='362' cy='326' r='4'/%3E%3Ccircle cx='380' cy='42' r='4'/%3E%3Ccircle cx='188' cy='30' r='4'/%3E%3Ccircle cx='440' cy='322' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --text:#1B1F24; --text-2:#3B424B; --muted:#454D57; --faint:#505963; /* the lightest still reads at 7:1 on white */
   --line:#E6E9ED; --line-2:#D8DDE3; --line-3:#B9C1CB;
+  --grid:#000; /* the line round every cell of a table, its names and a main block, as in the downloads; the lines above are for windows and buttons */
   --r-xl:22px; --r-lg:18px; --r:14px; --r-md:12px; --r-sm:9px;
   --ease:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
   --shadow-1:0 1px 2px rgba(20,26,33,.08);
@@ -248,8 +249,8 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 .home-top,.found-block{width:fit-content;max-width:100%;background:var(--ground);box-shadow:0 0 10px 10px var(--ground)}
 .home-n{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;align-items:stretch}
-.bc{display:flex;flex-direction:column;min-width:0;border-radius:14px;background:#fff;border:1px solid var(--line-2);overflow:clip}
-.bc-top{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 6px;border-bottom:1px solid var(--line)}
+.bc{display:flex;flex-direction:column;min-width:0;border-radius:14px;background:#fff;border:1px solid var(--grid);overflow:clip}
+.bc-top{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 6px;border-bottom:1px solid var(--grid)}
 .bc-top :focus-visible{outline-offset:-3px}
 .bc-open{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:58px;padding:5px 8px;border:0;border-radius:13px;background:transparent;color:inherit;text-align:left}
 .bc-open:hover{background:var(--soft)}
@@ -273,7 +274,7 @@ main{margin-left:var(--rail-w);padding:10px clamp(10px,.8vw,16px) 0;min-width:0;
 
 /* ---------- the opened heading ---------- */
 .head+.head{margin-top:22px}
-.hband{position:relative;container:band/inline-size;display:flex;align-items:center;gap:10px;padding:5px 7px;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.hband{position:relative;container:band/inline-size;display:flex;align-items:center;gap:10px;padding:5px 7px;border-radius:12px;border:1px solid var(--grid);background:#fff}
 .hband::before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--a)} /* the colour chosen for the heading */
 .hb-list{display:none}
 .hb-emoji{flex:none;margin-left:4px;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:22px;line-height:1;background:var(--soft);border:0;transition:transform .16s var(--ease)}
@@ -324,7 +325,7 @@ body[data-rail="mini"] .hb-in{display:inline-flex}
 /* ---------- names somebody coloured ---------- */
 /* Words and signs take the ink that reads on the colour; what stands on white inside it keeps its own. */
 .hband.filled,.sec-head.filled,.gh.filled,.ghc.filled,.bk-now.filled,.bc-top.filled,.hb-in.filled{background:var(--fill);color:var(--ink);--text:var(--ink);--text-2:var(--ink);--muted:var(--ink);--faint:var(--ink);--soft:var(--hov)}
-.hband.filled,.bk-now.filled{border-color:color-mix(in srgb,var(--fill) 82%,#1B1F24)}
+.bk-now.filled{border-color:color-mix(in srgb,var(--fill) 82%,#1B1F24)}
 .hband.filled::before{display:none}
 .filled .btn,.filled .combo,.filled .head-title:focus,.filled .head-note:focus,.filled .sec-title:focus{--text:#1B1F24;--text-2:#3B424B;--muted:#454D57;--faint:#505963;--soft:#F2F4F6}
 .filled .btn-onband{background:#fff;color:var(--text)}.filled .btn-onband:hover{background:var(--soft)}
@@ -340,7 +341,7 @@ body.picking :is(.hband,.sec-head,.ghc),body.picking :is(.hband,.sec-head,.ghc) 
 body.picking :is(.hband,.sec-head,.ghc):not(.picked):hover{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ocean) 55%,transparent)}
 
 /* ---------- one subheading: a titled table ---------- */
-.sec{position:relative;min-width:0;border-radius:12px;background:#fff;border:1px solid var(--line-2);overflow:clip;scroll-margin-top:calc(var(--bar-h) + 14px);animation:sec-in .28s var(--ease) both}
+.sec{position:relative;min-width:0;border-radius:12px;background:#fff;border:1px solid var(--grid);overflow:clip;scroll-margin-top:calc(var(--bar-h) + 14px);animation:sec-in .28s var(--ease) both}
 @keyframes sec-in{from{opacity:0;translate:0 8px}}
 .sec.flash{animation:flash 1.1s var(--ease)}
 @keyframes flash{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,var(--ocean) 45%,transparent)}}
@@ -368,17 +369,17 @@ body.picking :is(.hband,.sec-head,.ghc):not(.picked):hover{box-shadow:inset 0 0 
    scrolls up and down (a table with its own scroll box caught the scroll
    under the pointer and bounced at its end). Wide tables still scroll
    sideways; a sideways swipe stops at the table's edge. */
-.gwrap{position:relative;overflow-x:auto;overflow-y:hidden;border-top:1px solid var(--line);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line-3) transparent}
+.gwrap{position:relative;overflow-x:auto;overflow-y:hidden;border-top:1px solid var(--grid);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line-3) transparent}
 /* A table that fits needs no scroll box, so its column names can stay in
    sight under the bar while the page goes by. */
 .gwrap.fits{overflow:visible}
 .gwrap.fits .gh{top:var(--bar-h)}
 .grid{font-size:15px;font-weight:400;font-variant-numeric:tabular-nums} /* every entry is written this way, whatever its column holds */
-.gr{display:grid;grid-template-columns:var(--cols);border-bottom:1px solid var(--line);background:#fff;transition:background .2s}
+.gr{display:grid;grid-template-columns:var(--cols);border-bottom:1px solid var(--grid);background:#fff;transition:background .2s}
 .gbody>.gr:hover,.gbody>.gr:focus-within{background:#F9FAFB}
 /* a coloured row: its own colour from end to end, whatever the pointer does, with words that read on it */
-.gbody>.gr.filled,.gbody>.gr.filled:hover,.gbody>.gr.filled:focus-within{background:var(--fill);border-bottom-color:color-mix(in srgb,var(--fill) 78%,var(--text));transition:none;
-  --text:var(--ink);--muted:var(--ink);--faint:var(--ink);--line:color-mix(in srgb,var(--fill) 78%,var(--text))}
+.gbody>.gr.filled,.gbody>.gr.filled:hover,.gbody>.gr.filled:focus-within{background:var(--fill);transition:none;
+  --text:var(--ink);--muted:var(--ink);--faint:var(--ink)}
 .gr.filled .ci:focus,.gr.filled .code-wrap:focus-within .ci,.gr.filled .cell-emo,.gr.filled .date-clear,.gr.filled .thumb.more{color:#1B1F24}
 .gr.filled .date-btn .i,.gr.filled .date-btn.bad .dt{color:inherit}
 .gr.filled .add-photo{border-color:color-mix(in srgb,var(--ink) 60%,transparent)}
@@ -396,13 +397,12 @@ body.picking .gbody>.gr,body.picking .gbody>.gr *{cursor:pointer}
 body.dragrows,body.dragrows *{user-select:none;cursor:default}
 .gr.new{animation:row-in .5s var(--ease)}
 @keyframes row-in{from{background:#DDEEF6}}
-.gc{position:relative;min-width:0;border-right:1px solid var(--line)}
-.gh{position:sticky;top:0;z-index:4;background:var(--soft);color:var(--text);border-bottom:1px solid var(--line-3)}
-.gh .gc{border-right-color:var(--line-2)}
+.gc{position:relative;min-width:0;border-right:1px solid var(--grid)}
+.gh{position:sticky;top:0;z-index:4;background:var(--soft);color:var(--text)}
 .gh :focus-visible{outline-offset:-3px}
 .gh .gc{display:flex;align-items:stretch}
-.gut{position:sticky;left:0;z-index:2;background:inherit;display:flex;align-items:center;justify-content:center;gap:0;color:var(--muted);font-size:12.5px;font-weight:400;font-variant-numeric:tabular-nums;box-shadow:inset -1px 0 0 var(--line)}
-.gh .gut{z-index:5;color:var(--text-2);box-shadow:none}
+.gut{position:sticky;left:0;z-index:2;background:inherit;display:flex;align-items:center;justify-content:center;gap:0;color:var(--muted);font-size:12.5px;font-weight:400;font-variant-numeric:tabular-nums}
+.gh .gut{z-index:5;color:var(--text-2)}
 .gh .gut,.gh .gend{align-items:center}
 .gbody .gut{align-items:flex-start}
 .gbody .gut .rn{line-height:46px}
@@ -426,8 +426,6 @@ body.dragrows,body.dragrows *{user-select:none;cursor:default}
 .col-btn .col-chev{position:absolute;right:3px;bottom:2px;width:13px;height:13px;opacity:0;transition:opacity .15s}
 .col-btn:hover .col-chev,.col-btn:focus-visible .col-chev{opacity:.7}
 .t-number .col-btn,.ghc.t-number .col-btn{justify-content:flex-end}
-.gh.filled,.ghc.filled{border-color:color-mix(in srgb,var(--fill) 80%,var(--ink))}
-.gh.filled .gc{border-right-color:color-mix(in srgb,var(--fill) 80%,var(--ink))}
 .gh.filled .gut::after{border-color:transparent color-mix(in srgb,var(--fill) 45%,var(--ink)) color-mix(in srgb,var(--fill) 45%,var(--ink)) transparent}
 .ghc.filled .col-btn:hover,.ghc.filled .col-btn[aria-expanded="true"],.gh.filled .gut:hover,.gh.filled .gend .icon-btn:hover{background:var(--hov)}
 .ghc.filled .col-ti,.ghc.filled .col-btn:hover .col-chev{opacity:1}
@@ -489,7 +487,7 @@ input.ci{height:46px;min-height:46px}
 .add-photo:active{transform:scale(.96)}
 
 .more-row{display:flex;justify-content:center;padding:14px}
-.sec-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border-top:1px solid var(--line)}
+.sec-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px}
 .sec-foot .hint{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .no-rows{padding:22px 18px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
 
@@ -991,7 +989,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
     <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>3.7.0</b></div>
+  <div class="sf-ver">Version <b>3.8.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -1007,7 +1005,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
    =================================================================== */
 const APP = {
   name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
-  version: '3.7.0',
+  version: '3.8.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
@@ -4161,8 +4159,8 @@ const XL = {
   font: 'Segoe UI', oldCode: 'Consolas', // up to 3.3.0 codes were written in Consolas, which told them apart in an upload
   text: '@', // now it is their number format: Text, which also keeps a long RSN whole when somebody types one in Excel
   dateFmt: '[$-409]dddd, mmmm d, yyyy',
-  /* dark words on white paper; blue is for links and for the line under a heading's name */
-  ink: 'FF1B1F24', logo: '#0069C8', ink2: 'FF454D57', link: 'FF02457A', line: 'FFDDE1E6', strong: 'FF8A939E', head: '#F2F4F6',
+  /* dark words on white paper, a thin black line round every cell; blue is for links */
+  ink: 'FF1B1F24', logo: '#0069C8', ink2: 'FF454D57', link: 'FF02457A', grid: 'FF000000', head: '#F2F4F6',
   /* a photo in a cell fills this box; Excel hands other programs a copied
      picture at the size it is shown, so the box is also the quality of a copy */
   photo: [320, 240], gap: 8, across: 2, maxInCell: 4,
@@ -4283,7 +4281,7 @@ async function exportXlsx(opts, progress) {
         done++;
         progress('Making the Excel file… ' + done + ' of ' + items.length + ' done', 0.55 + 0.35 * done / Math.max(1, items.length));
       }
-      if (!H.items.length) { const e = ws.getCell(r, 1); e.value = 'No subheadings yet.'; e.font = { name: XL.font, size: 10, italic: true, color: { argb: XL.ink2 } }; e.alignment = { indent: 1, vertical: 'middle' }; ws.getRow(r).height = 22; r += 2; }
+      if (!H.items.length) { boxRow(ws, r, 1, widths.length); const e = ws.getCell(r, 1); e.value = 'No subheadings yet.'; e.font = { name: XL.font, size: 10, italic: true, color: { argb: XL.ink2 } }; e.alignment = { indent: 1, vertical: 'middle' }; ws.getRow(r).height = 22; r += 2; }
       r++;
     }
     if (keep) ws.pageSetup.printTitlesRow = '1:' + keep;
@@ -4361,20 +4359,23 @@ const paper = { type: 'gradient', gradient: 'angle', degree: 0, stops: [{ positi
 const solid = (hex) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: argb(hex) } });
 /* the words on a colour somebody chose, or on none */
 const onFill = (fill, usual = XL.ink) => ({ argb: fill ? argb(inkOn(fill)) : usual });
-const thinBox = (c) => ({ top: { style: 'thin', color: { argb: c } }, left: { style: 'thin', color: { argb: c } }, bottom: { style: 'thin', color: { argb: c } }, right: { style: 'thin', color: { argb: c } } });
+/* the line round a cell; a total has a thicker one on top, by which an upload tells it from an entry called Total */
+const cellBox = (top = 'thin') => { const line = (style) => ({ style, color: { argb: XL.grid } }); return { top: line(top), left: line('thin'), bottom: line('thin'), right: line('thin') }; };
+/* the same round cells c0 to c1 of a row, joined or not: Excel wants it on each of them */
+const boxRow = (ws, r, c0, c1) => { for (let i = c0; i <= c1; i++) ws.getCell(r, i).border = cellBox(); };
 
 /* The rows a heading takes before its first table: its name, its DDR and
    eMMC when it has a name besides them, and its note. */
 const headRowsOf = (H) => 1 + (H.combo ? 1 : 0) + (H.note ? 1 : 0);
 function writeHead(ws, H, r0, widths, logo) {
-  const { acc } = H, n = widths.length;
-  // the name over a thin blue line, or on the colour the heading was given, with the SKYWORTH logo at its right end when there is room
+  const n = widths.length;
+  // the name, on the colour the heading was given if it has one, with the SKYWORTH logo at its right end when there is room
   ws.mergeCells(r0, 1, r0, n);
   const b = ws.getCell(r0, 1);
   b.value = headBanner(H);
   b.font = { name: XL.font, size: 15, bold: true, color: onFill(H.fill) };
   b.fill = H.fill ? solid(H.fill) : paper;
-  if (!H.fill) for (let i = 1; i <= n; i++) ws.getCell(r0, i).border = { bottom: { style: 'medium', color: { argb: argb(acc.vivid) } } };
+  boxRow(ws, r0, 1, n);
   b.alignment = { vertical: 'middle', horizontal: 'left', indent: 1, wrapText: true };
   const pxs = widths.map(colPx), total = pxs.reduce((a, x) => a + x, 0), tpx = bannerPx(H);
   // a name longer than the sheet is wide wraps rather than being cut off
@@ -4388,6 +4389,7 @@ function writeHead(ws, H, r0, widths, logo) {
     ws.mergeCells(r, 1, r, n);
     const c = ws.getCell(r, 1);
     c.value = text; c.font = { name: XL.font, size, color: onFill(H.fill, XL.ink2), ...font }; if (H.fill) c.fill = solid(H.fill);
+    boxRow(ws, r, 1, n);
     c.alignment = { vertical: 'middle', horizontal: 'left', indent: 1, wrapText: true };
     ws.getRow(r).height = Math.min(XL_MAX_ROW, Math.max(20, estLines(text, 0, { px: total, bold: font.bold, size }) * 13.5 + 8));
     r++;
@@ -4408,6 +4410,7 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
     const b = ws.getCell(r0, 1), px = widths.slice(0, n).reduce((a, w) => a + colPx(w), 0);
     b.value = subBanner(it);
     b.font = { name: XL.font, size: 12, bold: true, color: onFill(it.fill) };
+    boxRow(ws, r0, 1, n);
     b.fill = solid(it.fill || '#FFFFFF'); // white on purpose: an upload knows a subheading's name by its size and a plain colour
     b.alignment = { vertical: 'middle', horizontal: 'left', indent: 1, wrapText: true };
     ws.getRow(r0).height = Math.min(XL_MAX_ROW, Math.max(26, estLines(b.value, 0, { px, bold: true, size: 12 }) * 16.5 + 9));
@@ -4420,12 +4423,12 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
     cell.font = { name: XL.font, size: 10, bold: true, color: onFill(c.fill) };
     cell.fill = solid(c.fill || XL.head); if (c.type === 'code') cell.numFmt = XL.text; // tells an upload what the column holds, also while it is empty
     cell.alignment = { vertical: 'middle', horizontal: c.type === 'number' ? 'right' : c.type === 'serial' ? 'center' : 'left', wrapText: true, indent: c.type === 'serial' ? 0 : 1 };
-    cell.border = { ...thinBox(XL.line), bottom: { style: 'thin', color: { argb: XL.strong } } };
+    cell.border = cellBox();
   });
   ws.getRow(hr).height = Math.min(XL_MAX_ROW, Math.max(24, Math.max(...cols.map((c, i) => estLines((c.emoji ? c.emoji + ' ' : '') + (c.name || ''), widths[i] || 12, { bold: true, indent: c.type !== 'number' && c.type !== 'serial' }))) * 13 + 8));
   // rows
   if (!rows.length) {
-    ws.mergeCells(hr + 1, 1, hr + 1, n);
+    ws.mergeCells(hr + 1, 1, hr + 1, n); boxRow(ws, hr + 1, 1, n);
     const e = ws.getCell(hr + 1, 1); e.value = 'No ' + it.M.many + ' yet.'; e.font = { name: XL.font, size: 10, italic: true, color: { argb: XL.ink2 } }; e.alignment = { indent: 1, vertical: 'middle' }; ws.getRow(hr + 1).height = 22;
     return hr + 2;
   }
@@ -4439,7 +4442,7 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
       const cell = ws.getCell(r, i + 1);
       const v = c.synthetic ? null : row.c[c.id];
       const base = { name: XL.font, size: 10, color: { argb: XL.ink } };
-      cell.border = thinBox(XL.line);
+      cell.border = cellBox();
       cell.alignment = { vertical: at, horizontal: 'left', wrapText: true, indent: 1 };
       switch (c.type) {
         case 'serial':
@@ -4495,7 +4498,7 @@ function writeTable(ws, it, r0, widths, { pics, opts, large, where, sheet, alone
     const tr = end + 1;
     cols.forEach((c, i) => {
       const cell = ws.getCell(tr, i + 1);
-      cell.border = { top: { style: 'medium', color: { argb: XL.strong } } };
+      cell.border = cellBox('medium');
       cell.font = { name: XL.font, size: 10, bold: true, color: { argb: XL.ink } };
     });
     if (cols[0].type !== 'number') { const l = ws.getCell(tr, 1); l.value = 'Total'; l.alignment = { horizontal: cols[0].type === 'serial' ? 'center' : 'left', indent: cols[0].type === 'serial' ? 0 : 1, vertical: 'middle' }; }
@@ -4532,7 +4535,7 @@ function planLarge(all, heads) {
   return { list, at, end: r };
 }
 function writeLarge(ws, large, pics, where, logo) {
-  const [bw, bh] = XL.large, wide = (bw - 5) / 7;
+  const [bw] = XL.large, edge = 8, wide = (bw + 2 * edge - 5) / 7; // the photo stands clear of the line round it
   [2, wide, 3, wide].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
   ws.mergeCells(1, 1, 1, 4);
   const b = ws.getCell(1, 1);
@@ -4540,14 +4543,14 @@ function writeLarge(ws, large, pics, where, logo) {
   b.fill = paper;
   b.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
   ws.getRow(1).height = 56;
-  { const a = pxAnchor([2, wide, 3, wide].map(colPx), 2 * bw - 280); ws.addImage(logo, { tl: { nativeCol: a.col, nativeColOff: px2emu(a.off), nativeRow: 0, nativeRowOff: px2emu(26) }, ext: { width: 260, height: 23.4 }, editAs: 'oneCell' }); }
+  { const a = pxAnchor([2, wide, 3, wide].map(colPx), 2 * (bw + 2 * edge) - 280); ws.addImage(logo, { tl: { nativeCol: a.col, nativeColOff: px2emu(a.off), nativeRow: 0, nativeRowOff: px2emu(26) }, ext: { width: 260, height: 23.4 }, editAs: 'oneCell' }); }
   const tip = ws.getCell(2, 2);
   tip.value = 'Right-click a photo and choose Copy to use it somewhere else, or Save as Picture to keep it as a file. A caption leads back to its entry.';
   tip.font = { name: XL.font, size: 15, color: { argb: XL.ink2 } }; tip.alignment = { vertical: 'middle' };
   ws.getRow(2).height = 34;
   for (const x of large.blocks.list) {
     if (x.kind === 'head') {
-      ws.mergeCells(x.r, 2, x.r, 4);
+      ws.mergeCells(x.r, 2, x.r, 4); boxRow(ws, x.r, 2, 4);
       const c = ws.getCell(x.r, 2);
       c.value = headBanner(x.H) + '   ·   ' + plural(x.n, 'photo', 'photos');
       c.font = { name: XL.font, size: 20, bold: true, color: onFill(x.H.fill) }; c.fill = solid(x.H.fill || XL.head); c.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
@@ -4562,10 +4565,11 @@ function writeLarge(ws, large, pics, where, logo) {
       cap.value = w ? goTo(w.sheet, 'A' + w.row, text) : text;
       cap.font = { name: XL.font, size: 17, underline: !!w, color: { argb: w ? XL.link : XL.ink } };
       sub.value = o.p.name || 'Photo'; sub.font = { name: XL.font, size: 14, color: { argb: XL.ink2 } };
-      for (const c of [cap, sub]) c.alignment = { vertical: 'middle', horizontal: 'left' };
+      for (const c of [cap, sub]) c.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+      ws.mergeCells(x.r + 2, col, x.r + 3, col); for (let k = 0; k < 4; k++) boxRow(ws, x.r + k, col, col);
       if (!j) { const m = ws.getCell(x.r + 2, col); m.value = 'This photo could not be read.'; m.font = { name: XL.font, size: 14, italic: true, color: { argb: XL.ink2 } }; return; }
       const size = fitBox(j, XL.large); tallest = Math.max(tallest, size.height);
-      ws.addImage(j.img, { tl: { nativeCol: col - 1, nativeColOff: 0, nativeRow: x.r + 1, nativeRowOff: px2emu(8) }, ext: size, editAs: 'oneCell' });
+      ws.addImage(j.img, { tl: { nativeCol: col - 1, nativeColOff: px2emu(edge), nativeRow: x.r + 1, nativeRowOff: px2emu(edge) }, ext: size, editAs: 'oneCell' });
     });
     ws.getRow(x.r).height = 30; ws.getRow(x.r + 1).height = 24;
     for (const k of [2, 3]) ws.getRow(x.r + k).height = Math.max(20, (tallest + 16) / 2 * 0.75);
@@ -4584,7 +4588,7 @@ function writeOverview(ws, groups, where, { logoB, now, large, photos }) {
   const longest = Math.max(0, ...lists.flatMap(g => [g.M.label.length * 1.15 + 4, ...g.heads.map(H => nameOf(H).length)]));
   const widths = [2.5, clamp(Math.ceil(longest * 1.12) + 4, 46, 62), 34, 15, ...(qty ? [18] : [])];
   widths.forEach((w, i) => { ws.getColumn(i + 1).width = w; });
-  const L = 2, last = widths.length, line = { style: 'thin', color: { argb: XL.line } };
+  const L = 2, last = widths.length;
   ws.pageSetup = { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: 0.45, right: 0.45, top: 0.5, bottom: 0.6, header: 0.2, footer: 0.25 } };
   ws.headerFooter = { oddFooter: '&L&8' + APP.name + ' · Version ' + APP.version + '&R&8Page &P of &N' };
   ws.mergeCells(1, L, 1, last);
@@ -4592,7 +4596,7 @@ function writeOverview(ws, groups, where, { logoB, now, large, photos }) {
   b.value = APP.name + '   ';
   b.font = { name: XL.font, size: 18, bold: true, color: { argb: XL.ink } };
   b.fill = paper;
-  for (let i = L; i <= last; i++) ws.getCell(1, i).border = { bottom: { style: 'thin', color: { argb: XL.strong } } };
+  boxRow(ws, 1, L, last);
   b.alignment = { horizontal: 'right', vertical: 'middle' };
   ws.getRow(1).height = 50;
   ws.addImage(logoB, { tl: { nativeCol: L - 1, nativeColOff: px2emu(14), nativeRow: 0, nativeRowOff: px2emu(24) }, ext: { width: 240, height: 22 }, editAs: 'oneCell' });
@@ -4604,8 +4608,8 @@ function writeOverview(ws, groups, where, { logoB, now, large, photos }) {
   let r = 4;
   for (const g of lists) {
     const own = g.block && g.block.fill || '', many = g.M.many.charAt(0).toUpperCase() + g.M.many.slice(1);
-    [g.M.emoji + '  ' + g.M.label, 'Last updated', many, ...(qty ? [hasQty(g) ? 'Total quantity' : null] : [])].forEach((x, i) => {
-      const c = ws.getCell(r, L + i); if (x) c.value = x;
+    [g.M.emoji + '  ' + g.M.label, 'Last updated', many, ...(hasQty(g) ? ['Total quantity'] : [])].forEach((x, i) => {
+      const c = ws.getCell(r, L + i); c.value = x; c.border = cellBox();
       c.font = { name: XL.font, size: i ? 10 : 12, bold: true, color: onFill(own) }; c.fill = solid(own || XL.head);
       c.alignment = { vertical: 'middle', horizontal: i > 1 ? 'right' : 'left', indent: 1, wrapText: !i };
     });
@@ -4613,10 +4617,10 @@ function writeOverview(ws, groups, where, { logoB, now, large, photos }) {
     r++;
     for (const H of g.heads) {
       const u = new Date(H.head.updated), w = where.get(H.head.id), name = nameOf(H);
-      [goTo(w.sheet, 'A' + w.row, name), new Date(Date.UTC(u.getFullYear(), u.getMonth(), u.getDate())), H.st.rows, ...(qty ? [H.st.qtyCols ? H.st.qty : null] : [])].forEach((v, i) => {
+      [goTo(w.sheet, 'A' + w.row, name), new Date(Date.UTC(u.getFullYear(), u.getMonth(), u.getDate())), H.st.rows, ...(hasQty(g) ? [H.st.qtyCols ? H.st.qty : null] : [])].forEach((v, i) => {
         const c = ws.getCell(r, L + i); if (v != null) c.value = v;
         c.font = { name: XL.font, size: 11, ...(i ? {} : { underline: true }), color: { argb: i ? XL.ink : XL.link } };
-        c.border = { bottom: line };
+        c.border = cellBox();
         c.alignment = { vertical: 'middle', horizontal: i > 1 ? 'right' : 'left', indent: 1, wrapText: !i };
         if (typeof v === 'number') c.numFmt = numFmtOf(v);
         if (v instanceof Date) c.numFmt = XL.dateFmt;
@@ -6639,8 +6643,8 @@ function genericType(name, vals, pics, order) {
    transparent picture in the same spot and at the same size.
    =================================================================== */
 const PDFC = {
-  /* dark words on white paper; blue only for the logo and the line under the name of a main block */
-  ink: '#1b1f24', ink2: '#454d57', line: '#dde1e6', strong: '#8a939e', head: '#f2f4f6', blue: '#02457a',
+  /* dark words on white paper, a thin black line round every cell; blue only for the logo */
+  ink: '#1b1f24', ink2: '#454d57', line: '#dde1e6', grid: '#000000', head: '#f2f4f6',
   warn: '#8a5300', warnTag: '#ffe2a6',
 };
 const PDF_SUB = {
@@ -6873,12 +6877,18 @@ async function exportPdf(opts, progress) {
     }
   }
   /* the whole photo, as large as the box allows, from the top left corner of it */
-  function drawPhoto(id, x, top, w, h) {
+  function drawPhoto(id, x, top, w, h, edge = PDFC.line) {
     const j = pics.get(id); if (!j) return false;
     const s = Math.min(w / j.w, h / j.h), iw = j.w * s, ih = j.h * s;
     doc.addImage(j.dataUrl, j.ext === 'png' ? 'PNG' : 'JPEG', x, top, iw, ih, j.alias, j.ext === 'png' ? 'FAST' : undefined);
-    doc.setDrawColor(PDFC.line); doc.setLineWidth(0.5); doc.rect(x, top, iw, ih, 'S');
+    doc.setDrawColor(edge); doc.setLineWidth(0.5); doc.rect(x, top, iw, ih, 'S');
     return true;
+  }
+
+  /* the line round a row of cells as wide as the page, and between them where the next one starts */
+  function box(top, h, xs = []) {
+    doc.setDrawColor(PDFC.grid); doc.setLineWidth(0.6); doc.rect(M, top, CW, h, 'S');
+    for (const x of xs) doc.line(x, top, x, top + h);
   }
 
   /* ---------- pages ---------- */
@@ -6901,17 +6911,17 @@ async function exportPdf(opts, progress) {
   function drawTitle(text, fill) {
     const st = ST({ s: 'bold', z: 18, ...(fill ? { c: inkOn(fill) } : {}) }), lines = pen.wrap(text, st, CW - (fill ? 2 * BAND : 0));
     if (fill) { // on its own colour instead
-      const h = lines.length * 22 + 10; doc.setFillColor(fill); doc.rect(M, y - 6, CW, h, 'F');
+      const h = lines.length * 22 + 10; doc.setFillColor(fill); doc.rect(M, y - 6, CW, h, 'F'); box(y - 6, h);
       lines.forEach((t, k) => pen.draw(t, M + BAND, y + 15 + k * 22, st));
       y += h + 12; return;
     }
     for (const t of lines) { pen.draw(t, M, y + 15, st); y += 22; }
-    doc.setDrawColor(PDFC.blue); doc.setLineWidth(1.2); doc.line(M, y + 3, M + CW, y + 3);
+    doc.setDrawColor(PDFC.grid); doc.setLineWidth(0.6); doc.line(M, y + 3, M + CW, y + 3);
     y += 25;
   }
 
   /* ---------- contents: each main block, and a line for each of its headings ---------- */
-  const TOC_NAME = CW - 150, TST = ST({ z: 11 });
+  const TOC_X = [pageW - M - 132, pageW - M - 52], TOC_NAME = TOC_X[0] - M - 2 * BAND, TST = ST({ z: 11 }); // where the count and the page number start
   const tocLines = groups.flatMap(g => [{ kind: 'mod', g, h: 28 }].concat(g.heads.map(H => {
     const lines = pen.wrap(withEmoji(H.head, H.title + (H.combo ? '   ·   ' + H.combo : '')), TST, TOC_NAME);
     return { kind: 'head', g, H, lines, h: lines.length * 14.5 + 12 };
@@ -6931,22 +6941,21 @@ async function exportPdf(opts, progress) {
     const right = (t, x, base, st) => pen.text(t, x, base, st, { align: 'right' });
     for (const ln of tocLines) {
       doc.setPage(ln.p);
-      const base = ln.y + 15.5; let pg;
+      const base = ln.y + (ln.kind === 'head' ? 17 : 18.5), xn = M + BAND, xc = TOC_X[1] - BAND, xp = pageW - M - BAND; let pg;
       if (ln.kind === 'head') {
         pg = headPage.get(ln.H.head.id);
-        ln.lines.forEach((t, k) => pen.draw(t, M, base + k * 14.5, TST));
-        right(fmtNum(ln.H.st.rows), pageW - M - 62, base, TST);
-        right(String(pg), pageW - M, base, ST({ s: 'bold', z: 11 }));
-        doc.setDrawColor(PDFC.line); doc.setLineWidth(0.6); doc.line(M, ln.y + ln.h - 2, pageW - M, ln.y + ln.h - 2);
+        ln.lines.forEach((t, k) => pen.draw(t, xn, base + k * 14.5, TST));
+        right(fmtNum(ln.H.st.rows), xc, base, TST);
+        right(String(pg), xp, base, ST({ s: 'bold', z: 11 }));
       } else {
-        const ph = ln.kind === 'photos', fill = !ph && ln.g.block && ln.g.block.fill || '', ink = fill ? { c: inkOn(fill) } : {}, small = ST({ z: 9, c: PDFC.ink2, ...ink }), many = ph ? '' : cap1(ln.g.M.many);
+        const ph = ln.kind === 'photos', fill = !ph && ln.g.block && ln.g.block.fill || '', ink = fill ? { c: inkOn(fill) } : {}, small = ST({ s: 'bold', z: 9, ...ink }), many = ph ? '' : cap1(ln.g.M.many);
         pg = ph ? photosPage : modPage.get(ln.g.module);
-        if (fill) { doc.setFillColor(fill); doc.rect(M - BAND, ln.y - 2, CW + 2 * BAND, ln.h - 2, 'F'); } // a little wider than the list, so its words stay in line with it
-        pen.text(ph ? '📷  Photos' : ln.g.M.emoji + '  ' + ln.g.M.label, M, base, ST({ s: 'bold', z: 13, ...ink }), { maxW: TOC_NAME });
-        right(ph ? String(occ.length) : many, pageW - M - 62, base, ph ? TST : small);
-        right(ph ? String(pg) : 'Page', pageW - M, base, ph ? ST({ s: 'bold', z: 11 }) : small);
-        if (!fill) { doc.setDrawColor(PDFC.strong); doc.setLineWidth(0.8); doc.line(M, ln.y + ln.h - 4, pageW - M, ln.y + ln.h - 4); }
+        if (!ph) { doc.setFillColor(fill || PDFC.head); doc.rect(M, ln.y, CW, ln.h, 'F'); }
+        pen.text(ph ? '📷  Photos' : ln.g.M.emoji + '  ' + ln.g.M.label, xn, base, ST({ s: 'bold', z: 13, ...ink }), { maxW: TOC_NAME });
+        right(ph ? String(occ.length) : many, xc, base, ph ? TST : small);
+        right(ph ? String(pg) : 'Page', xp, base, ph ? ST({ s: 'bold', z: 11 }) : small);
       }
+      box(ln.y, ln.h, TOC_X);
       if (pg) doc.link(M, ln.y, CW, ln.h, { pageNumber: pg });
     }
   }
@@ -7088,15 +7097,15 @@ async function exportPdf(opts, progress) {
       i = k;
     }
     drawCells(T, T.head, y + PV);
+    box(y, T.headH, T.xs.slice(1));
     y += T.headH;
-    doc.setDrawColor(PDFC.strong); doc.setLineWidth(0.8); doc.line(M, y, M + T.w, y);
   }
   function drawRow(T, r) {
     const key = T.it.sec.id + '|' + r.id;
     if (!ROW_PAGE.has(key)) ROW_PAGE.set(key, pageNo);
     if (r.fill) { doc.setFillColor(r.fill); doc.rect(M, y, T.w, r.h, 'F'); }
     drawCells(T, r.cells, y + r.pad);
-    doc.setDrawColor(PDFC.line); doc.setLineWidth(0.6); doc.line(M, y + r.h, M + T.w, y + r.h);
+    box(y, r.h, T.xs.slice(1));
     y += r.h;
   }
   /* A row too tall for what is left of the page, in two parts; null when the
@@ -7118,8 +7127,8 @@ async function exportPdf(opts, progress) {
     return [{ ...r, h: r.photo ? tall(a) : avail, cells: a }, { ...r, h: tall(b), cells: b }];
   }
   function drawTotals(T) {
-    doc.setDrawColor(PDFC.strong); doc.setLineWidth(1); doc.line(M, y, M + T.w, y);
     drawCells(T, T.totals.cells, y + PV);
+    box(y, T.totals.h, T.xs.slice(1)); doc.setLineWidth(1); doc.line(M, y, M + CW, y); // a little thicker on top, as in the Excel
     y += T.totals.h;
   }
 
@@ -7128,32 +7137,35 @@ async function exportPdf(opts, progress) {
   let photosPage = 0, done = 0;
   const HST = () => ST({ s: 'bold', z: 14.5 }), SST = ST({ s: 'bold', z: 11 }), NST = ST({ c: PDFC.ink2 });
   function planHead(H) {
-    const pad = H.fill ? BAND : 0, w = CW - 2 * pad, ink = H.fill ? { c: inkOn(H.fill) } : {}, nst = { ...NST, ...ink };
+    const w = CW - 2 * BAND, ink = H.fill ? { c: inkOn(H.fill) } : {}, nst = { ...NST, ...ink };
     const lines = pen.wrap(headBanner(H), HST(), w), labelW = pen.width('Note: ', { ...NST, s: 'bold' });
     const note = H.note ? pen.wrap(H.note, NST, w - labelW) : [];
-    const band = lines.length * 18 + (H.combo ? 15 : 0) + note.length * 13.5 + (H.fill ? 12 : 0);
-    return { lines, note, labelW, pad, w, ink, nst, band, h: band + 8 };
+    const h1 = lines.length * 18 + 11, h2 = H.combo ? 21 : 0, h3 = note.length ? note.length * 13.5 + 8 : 0;
+    return { lines, note, labelW, w, ink, nst, h1, h2, h3, h: h1 + h2 + h3 };
   }
-  /* its name, its DDR and eMMC and its note: on the page's white, or together on the colour the heading was given */
+  /* each in a box as wide as the table, white or in the colour the heading was given */
   function drawHeadName(H, p) {
-    const x = M + p.pad;
-    if (H.fill) { doc.setFillColor(H.fill); doc.rect(M, y, CW, p.band, 'F'); y += 6; }
-    for (const t of p.lines) { pen.draw(t, x, y + 13, { ...HST(), ...p.ink }); y += 18; }
-    if (H.combo) { pen.text(H.combo, x, y + 10.5, { ...p.nst, s: 'bold' }, { maxW: p.w }); y += 15; }
-    if (p.note.length) pen.draw('Note:', x, y + 10, { ...p.nst, s: 'bold' });
-    for (const t of p.note) { pen.draw(t, x + p.labelW, y + 10, p.nst); y += 13.5; }
-    y += H.fill ? 14 : 8;
+    const x = M + BAND;
+    if (H.fill) { doc.setFillColor(H.fill); doc.rect(M, y, CW, p.h, 'F'); }
+    p.lines.forEach((t, k) => pen.draw(t, x, y + 19 + k * 18, { ...HST(), ...p.ink }));
+    box(y, p.h1); y += p.h1;
+    if (H.combo) { pen.text(H.combo, x, y + 14, { ...p.nst, s: 'bold' }, { maxW: p.w }); box(y, p.h2); y += p.h2; }
+    if (!p.h3) return;
+    pen.draw('Note:', x, y + 14, { ...p.nst, s: 'bold' });
+    p.note.forEach((t, k) => pen.draw(t, x + p.labelW, y + 14 + k * 13.5, p.nst));
+    box(y, p.h3); y += p.h3;
   }
   /* a subheading's name, over its table */
   function planSub(it) {
     if (!it.name) return null;
-    const f = it.fill, lines = pen.wrap(subBanner(it), SST, CW - (f ? 2 * PH : 0));
-    return { lines, fill: f, h: lines.length * 14 + (f ? 8 : 6) };
+    const lines = pen.wrap(subBanner(it), SST, CW - 2 * BAND);
+    return { lines, fill: it.fill, h: lines.length * 14 + 9 };
   }
   function drawSubName(p) {
     if (p.fill) { doc.setFillColor(p.fill); doc.rect(M, y, CW, p.h, 'F'); } // right on top of the column names, as on the page
     const st = p.fill ? { ...SST, c: inkOn(p.fill) } : SST;
-    p.lines.forEach((t, k) => pen.draw(t, M + (p.fill ? PH : 0), y + (p.fill ? 14 : 10.5) + k * 14, st)); y += p.h;
+    p.lines.forEach((t, k) => pen.draw(t, M + BAND, y + 15 + k * 14, st));
+    box(y, p.h); y += p.h;
   }
   const continued = (H, it) => {
     pen.text(headBanner(H) + (it && it.name ? '   ·   ' + subBanner(it) : '') + '   ·   continued', M, y + 9, ST({ s: 'bold' }), { maxW: CW });
@@ -7180,7 +7192,7 @@ async function exportPdf(opts, progress) {
     if (turnFor(p.h + (q0 ? sub0 + q0.T.all : 20), p.h + (q0 ? startOf(q0.T, q0.sub) : 20))) nextPage(g);
     headPage.set(H.head.id, pageNo);
     drawHeadName(H, p);
-    if (!plans.length) { pen.text('No subheadings yet.', M, y + 10, ST({ s: 'italic', c: PDFC.ink2 })); y += 34; atStart = false; }
+    if (!plans.length) { pen.text('No subheadings yet.', M + BAND, y + 15, ST({ s: 'italic', c: PDFC.ink2 })); box(y, 24); y += 46; atStart = false; }
     for (const q of plans) { q.T = q.T || layoutTable(q.it); await drawTable(q, H, g, q === q0); q.T = null; }
   }
   async function drawTable({ it, T, sub }, H, g, first) {
@@ -7191,7 +7203,7 @@ async function exportPdf(opts, progress) {
     drawHead(T);
     if (!T.rows.length) {
       pen.text('No ' + it.M.many + ' yet.', M + PH, y + 15, ST({ s: 'italic', z: T.z, c: PDFC.ink2 }));
-      y += 24; doc.setDrawColor(PDFC.line); doc.setLineWidth(0.6); doc.line(M, y, M + CW, y);
+      box(y, 24); y += 24;
     }
     const fresh = freshOf(T), whole = wholeOf(T);
     for (let i = 0; i < T.rows.length; i++) {
@@ -7235,7 +7247,7 @@ async function exportPdf(opts, progress) {
       pen.text(headBanner(o.it.H), sx, sy + 10, ST({ s: 'bold', z: 11 }), { maxW: sw });
       pen.text((o.it.name ? place : cap1(place)) + more, sx, sy + 24, NST, { maxW: sw });
       const sp = ROW_PAGE.get(rowKey) || secPage.get(o.it.sec.id); if (sp) doc.link(sx, sy, sw, capH - 6, { pageNumber: sp });
-      if (!drawPhoto(o.p.id, sx, sy + capH, sw, sh - capH)) pen.text('This photo could not be read.', sx, sy + capH + 14, ST({ s: 'italic', c: PDFC.warn }));
+      if (!drawPhoto(o.p.id, sx, sy + capH, sw, sh - capH, PDFC.grid)) pen.text('This photo could not be read.', sx, sy + capH + 14, ST({ s: 'italic', c: PDFC.warn }));
       slot++;
     }
   }
