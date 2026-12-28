@@ -581,6 +581,9 @@ dialog::backdrop{background:rgba(20,26,33,.42)}
 .msg{margin:0;font-size:15px;color:var(--text-2);line-height:1.55}
 .msg b{color:var(--text)}
 /* automatic backup */
+.dlg-tell{display:flex;gap:10px;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.5;color:var(--text);background:var(--soft)}
+.dlg-tell .i{flex:none;margin-top:2px}
+.dlg-tell.bad{background:var(--bad-bg)}.dlg-tell.bad .i,.dlg-tell.bad b{color:var(--bad)}
 .bk-steps{margin:0;padding:0;list-style:none;counter-reset:bk;display:grid;gap:12px}
 .bk-steps li{counter-increment:bk;display:flex;gap:12px;font-size:15px;line-height:1.5;color:var(--text-2)}
 .bk-steps li::before{content:counter(bk);flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--text);color:var(--text);font-weight:700;font-size:14px;display:grid;place-items:center}
@@ -1003,7 +1006,7 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
     <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>3.9.0</b></div>
+  <div class="sf-ver">Version <b>3.10.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -1019,11 +1022,11 @@ body.selecting #view{padding-bottom:64px} /* the end of the page clears the bar 
    =================================================================== */
 const APP = {
   name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
-  version: '3.9.0',
+  version: '3.10.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
-const LS = { ui: 'mrr-ui', journal: 'mrr-journal', recent: 'mrr-emoji-recent', offer: 'mrr-backup-offer' };
+const LS = { ui: 'mrr-ui', journal: 'mrr-journal', recent: 'mrr-emoji-recent', offer: 'mrr-backup-offer', hello: 'mrr-hello' };
 const BACKUP_FORMAT = 'skyworth-material-rsn-register-backup';
 const TAB_ID = Math.random().toString(36).slice(2);
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -1546,7 +1549,7 @@ function setMultiTab() { if (UI.multiTab) return; UI.multiTab = true; renderBann
 const PhotoURL = {
   m: new Map(),
   get(id) {
-    if (!this.m.has(id)) this.m.set(id, Store.getPhoto(id).then(rec => rec ? URL.createObjectURL(rec.thumb || rec.blob) : '').catch(() => ''));
+    if (!this.m.has(id)) this.m.set(id, Store.getPhoto(id).then(rec => rec ? URL.createObjectURL(rec.thumb || rec.blob) : '').catch(() => '').then(u => { if (!u) this.m.delete(id); return u; })); // one that is missing may still come in
     return this.m.get(id);
   },
 };
@@ -2123,7 +2126,7 @@ function buildWelcome() {
         level('l1', 'Main block', 'Material handovers', level('l2', 'Heading', 'Boxes for Pune', level('l3', 'Subheading', 'Given to the QA team', h('div', { class: 'lv-rows' }, h('i'), h('i'), h('i'))))))),
     h('h2', { text: 'What goes in it?' }),
     h('div', { class: 'starts' }, KIND_ORDER.map(k => h('button', { class: 'start', type: 'button', 'data-act': 'new-block', 'data-kind': k }, h('span', { class: 'start-em', 'aria-hidden': 'true', text: KINDS[k].emoji }), h('span', { class: 'start-t' }, h('b', { text: KINDS[k].name }), h('small', { text: KINDS[k].holds })), ico('i-chevron-right')))),
-    h('div', { class: 'wl-or' }, h('span', { text: 'Already have the data?' }), uploadBtn(''), h('button', { class: 'btn', type: 'button', 'data-act': 'restore', title: 'Bring back everything from a backup file' }, ico('i-restore'), h('span', { text: 'Restore from a backup' })), h('button', { class: 'btn', type: 'button', 'data-act': 'backup', title: 'Choose the folder with your automatic backup and bring it in' }, ico('i-shield'), h('span', { text: 'Bring it in from OneDrive' }))));
+    h('div', { class: 'wl-or' }, h('span', { text: 'Already have the data?' }), uploadBtn(''), h('button', { class: 'btn', type: 'button', 'data-act': 'restore', title: 'Bring back everything from a backup file' }, ico('i-restore'), h('span', { text: 'Restore from a backup' })), h('button', { class: 'btn', type: 'button', 'data-act': 'hello', title: 'Bring back everything from the backup in your OneDrive' }, ico('i-shield'), h('span', { text: 'Bring it in from OneDrive' }))));
 }
 /* All main blocks, each a card with its headings. */
 const CARD_HEADS = 5;
@@ -2404,6 +2407,12 @@ function hydrate(root) {
   if (!SUPPORTS_FIELD_SIZING) for (const ta of $$('textarea.ci, textarea.grow', root)) autosize(ta);
 }
 function autosize(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
+
+/* photos that came in later: their pictures appear where they stand, without building the table again under the cursor */
+function photosCameIn(ids) {
+  for (const img of $$('img[data-photo]')) if (ids.has(img.dataset.photo) && !img.getAttribute('src')) { const t = img.closest('.thumb'); if (t && /missing/.test(t.title)) t.removeAttribute('title'); }
+  hydrate($('#view'));
+}
 
 /* Rebuild one table in place and put the cursor back where it was. */
 function rerenderSection(id, focus) {
@@ -3369,7 +3378,7 @@ function onClick(e) {
     case 'export-pdf': exportDialog('pdf'); break;
     case 'app-menu': appMenu(b); break;
     case 'storage': if (Backup.state === 'ask') Backup.allow(); else if (['other', 'gone', 'fail'].includes(Backup.state)) backupDialog(); else storageDialog(); break;
-    case 'backup': backupDialog(); break;
+    case 'hello': helloDialog(); break;
     case 'clear-search': clearSearch(); break;
     case 'sec-emoji': emojiPicker(b, (em) => setSubEmoji(c.sec, em), { allowClear: true }); break;
     case 'add-row': addRowAt(c.sec, c.sec.rows.length); break;
@@ -3977,12 +3986,13 @@ function pastedFills(html, n) {
        Photos/               every photo once, never taken away
        Older copies/         how each day ended, and what was there before
                              something big was replaced
-       Inventory.html        this page, in case the computer itself is lost
    =================================================================== */
-const BK = { folder: 'Inventory backup', data: 'Inventory data.json', photos: 'Photos', older: 'Older copies', page: 'Inventory.html', days: 30, extras: 20 };
+const BK = { folder: 'Inventory backup', data: 'Inventory data.json', photos: 'Photos', older: 'Older copies', days: 30, extras: 20 };
 const BK_COPY = /^Inventory data - ([A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}, \d{4})( at \d{1,2}\.\d{2} [AP]M)?( \(\d+\))?\.json$/;
 const PHOTO_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/bmp': 'bmp', 'image/avif': 'avif', 'image/heic': 'heic', 'image/heif': 'heif', 'image/tiff': 'tif', 'image/svg+xml': 'svg' };
 const photoFile = (r) => r.id + '.' + (PHOTO_EXT[r.type] || (/\.([a-z0-9]{1,5})$/i.exec(r.name || '') || [])[1] || 'img').toLowerCase();
+/* a phone cannot keep a OneDrive folder open for the page: there the backup comes in as files */
+const onPhone = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const browserName = () => /\bEdg\//.test(navigator.userAgent) ? 'Edge' : 'Chrome';
 const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
 /* a short mark of a text: the same text always gives the same one */
@@ -4009,12 +4019,11 @@ const hereText = () => holdsText(S.meta, [...S.sections.values()], photoRefs().s
 const pageIsEmpty = () => !S.sections.size && !S.meta.blocks.length;
 
 const Backup = {
-  page: '',            // this page as it was opened, before anything was drawn
-  cfg: null,           // { dir, name, within, device, at, sig, rows, wrote, page, take }, kept in the browser's storage
+  cfg: null,           // { dir, name, within, device, at, sig, rows, wrote, take, late }, kept in the browser's storage
   state: 'off',        // off · on · ask (the browser wants a click first) · other (written elsewhere) · gone · fail
-  why: '', other: null, idle: 2500, most: 20000,
+  why: '', other: null, idle: 2500, most: 20000, every: 30000, later: 0, pause: 0,
   timer: 0, since: 0, running: null, again: false, retry: 0, fails: 0, asked: true, asking: null, tip: null, progress: null, sure: new Set(), facts: new Map(),
-  can() { return typeof window.showDirectoryPicker === 'function' && Store.ok; },
+  can() { return typeof window.showDirectoryPicker === 'function' && Store.ok && !onPhone(); },
   isOn() { return !!(this.cfg && this.cfg.dir); },
   /* a page opened as a file gets a plain question every time; from a web address the browser also offers an answer for good */
   asksAgain(from = location.protocol) { return from === 'file:' ? browserName() + ' asks once each time you open Inventory. Click “Allow”.' : browserName() + ' asks when you open Inventory. Click “Allow on every visit” and it will not ask again.'; },
@@ -4032,9 +4041,11 @@ const Backup = {
 
   /* ---------- start ---------- */
   async start() {
+    if (!Store.ok) return;
+    try { this.cfg = await Store.getKey('backup'); } catch (e) { this.cfg = null; }
+    if (!this.isOn() && pageIsEmpty()) this.greet();
     if (!this.can()) return;
     this.bind();
-    try { this.cfg = await Store.getKey('backup'); } catch (e) { this.cfg = null; }
     if (!this.isOn()) { this.offer(); return; }
     if (await this.allowed()) { this.set('on'); this.run(); return; }
     this.paused();
@@ -4068,6 +4079,8 @@ const Backup = {
     })().finally(() => { this.asking = null; });
     return this.asking;
   },
+  /* a new device, or a browser whose data was cleared: nothing here yet, so ask at once. Not again in this tab */
+  greet() { try { if (sessionStorage.getItem(LS.hello)) return; } catch (e) {} helloDialog(); },
   offer() {
     if (!S.sections.size) return;
     try { if (Date.now() - (+localStorage.getItem(LS.offer) || 0) < 7 * 864e5) return; } catch (e) { return; }
@@ -4100,6 +4113,7 @@ const Backup = {
       const cfg = this.cfg = await Store.getKey('backup'); // another tab may have chosen another folder, or none
       if (!this.isOn()) { this.set('off'); return; }
       if (!await this.allowed()) { if (this.state !== 'ask') this.paused(); return; }
+      await this.bringLate(cfg);
       await this.write(cfg);
       if (this.state !== 'other') this.set('on');
     } catch (e) { await this.trouble(e); }
@@ -4120,7 +4134,7 @@ const Backup = {
     const { meta, sections } = await Store.loadAll(), photos = [];
     for (const id of photoIdsOf(sections)) {
       if (!this.facts.has(id)) { const r = await Store.getPhoto(id); if (r) this.facts.set(id, { id, file: photoFile(r), name: r.name, type: r.type, size: r.blob.size, w: r.w, h: r.h, added: r.added }); }
-      if (this.facts.has(id)) photos.push(this.facts.get(id));
+      const f = this.facts.get(id) || (cfg.late || []).find(p => p.id === id); if (f) photos.push(f); // one still to come keeps its place in the backup
     }
     const sig = markOf(JSON.stringify([meta, sections, photos.map(p => p.id)]));
     const head = { format: BACKUP_FORMAT, version: 2, app: APP.version, exported: Date.now(), device: cfg.device, sig, meta: meta || freshMeta(), sections, photos };
@@ -4129,7 +4143,8 @@ const Backup = {
   async write(cfg) {
     const { dir } = cfg, p = await this.pack(cfg), had = await fileIn(dir, BK.data);
     const mine = !!(had && cfg.wrote && had.size === cfg.wrote.size && had.lastModified === cfg.wrote.at); // untouched since this page wrote it
-    if (mine && p.sig === cfg.sig && cfg.page === APP.version) return;
+    if (cfg.page) await this.dropPage(cfg);
+    if (mine && p.sig === cfg.sig) return;
     const fewer = cfg.rows > 3 && p.rows < cfg.rows / 2;
     if (had && (!mine || fewer || !sameDay(cfg.at, Date.now()))) {
       const text = await had.text(), old = readBackupText(text);
@@ -4140,11 +4155,15 @@ const Backup = {
       else if (fewer || !old || old.sig !== cfg.sig) await this.keep(dir, text, longDate(when) + fileClock(when));
     }
     await this.writePhotos(dir, p.photos);
-    if (this.page && (cfg.page !== APP.version || !await fileIn(dir, BK.page))) await writeIn(dir, BK.page, this.page);
     const text = JSON.stringify(p.head); await writeIn(dir, BK.data, text);
     const now = await fileIn(dir, BK.data); if (!now || await now.text() !== text) throw new Error('the file does not hold what was written');
-    Object.assign(cfg, { at: p.head.exported, sig: p.sig, rows: p.rows, wrote: { size: now.size, at: now.lastModified }, page: APP.version, take: '', holds: holdsText(p.head.meta, p.head.sections, p.photos.length) });
+    Object.assign(cfg, { at: p.head.exported, sig: p.sig, rows: p.rows, wrote: { size: now.size, at: now.lastModified }, take: '', holds: holdsText(p.head.meta, p.head.sections, p.photos.length) });
     await Store.putKey('backup', cfg);
+  },
+  /* 3.9.0 kept a copy of this page in the folder; it was not wanted, so that one goes, and only that one */
+  async dropPage(cfg) {
+    const f = await fileIn(cfg.dir, 'Inventory.html'); if (f && (await f.text()).includes(APP.db)) await cfg.dir.removeEntry('Inventory.html');
+    delete cfg.page; await Store.putKey('backup', cfg);
   },
   async writePhotos(dir, photos) {
     const todo = []; let to = null;
@@ -4155,6 +4174,33 @@ const Backup = {
       const r = await Store.getPhoto(f.id); if (!r) continue;
       await writeIn(to, f.file, r.blob); this.sure.add(f.id);
     }
+  },
+  /* Photos that OneDrive had not brought to this computer when the backup came in. Looked for with every backup and, until all are here, every now and then in between. */
+  async bringLate(cfg) {
+    clearTimeout(this.later); this.later = 0; if (!cfg.late || !cfg.late.length) return;
+    const from = await folderIn(cfg.dir, BK.photos), still = [], came = new Set(); let shut = 0;
+    for (const p of cfg.late) {
+      if (await Store.getPhoto(p.id)) continue;
+      try { const f = from && shut < 2 && await fileIn(from, p.file); if (f) { await photoFromFile(p, f); came.add(p.id); continue; } } catch (e) { shut++; }
+      still.push(p);
+    }
+    cfg.late = still; await Store.putKey('backup', cfg);
+    if (came.size) { photosCameIn(came); toast(plural(came.size, 'photo', 'photos') + ' came in from the backup.', { sub: still.length ? this.toCome(cfg) : 'All photos are here now.' }); }
+    this.pause = !still.length ? 0 : came.size || !this.pause ? this.every : Math.min(this.pause * 2, 600000); // half a minute, then longer and longer, ten minutes at most
+    if (still.length) this.later = setTimeout(() => this.look(), this.pause);
+  },
+  toCome(cfg) { const n = (cfg.late || []).length; return n ? plural(n, 'photo is', 'photos are') + ' still to come: OneDrive has not brought ' + (n > 1 ? 'them' : 'it') + ' to this computer yet. The page looks again by itself.' : ''; },
+  /* only for late photos, so the sign in the top bar stays as it is */
+  async look() {
+    if (this.running || this.state !== 'on') return; // the backup itself looks too
+    const go = async () => { const cfg = await Store.getKey('backup'); if (cfg && cfg.dir && !this.running && await this.allowed()) { this.cfg = cfg; await this.bringLate(cfg); } };
+    try { await (navigator.locks ? navigator.locks.request('mrr-backup', go) : go()); } catch (e) { this.later = setTimeout(() => this.look(), this.pause || this.every); }
+  },
+  /* an older copy was brought back and some of its photos are not there yet */
+  async wait(list) {
+    if (!list.length) return;
+    const go = async () => { const cfg = await Store.getKey('backup'); if (!cfg || !cfg.dir) return; cfg.late = [...(cfg.late || []).filter(p => !list.some(x => x.id === p.id)), ...list]; await Store.putKey('backup', cfg); this.cfg = cfg; this.pause = 0; };
+    await (navigator.locks ? navigator.locks.request('mrr-backup', go) : go()); toast('Not every photo is here yet.', { kind: 'info', ms: 15000, sub: this.toCome(this.cfg) }); this.run();
   },
   /* a copy that later backups do not write over; the oldest go in time */
   async keep(dir, text, when) {
@@ -4188,41 +4234,64 @@ const Backup = {
     await this.take(this.cfg, old, how);
   },
   /* how: keep (this page is the backup from now on), replace (the backup comes in), add (both) */
-  async take(cfg, old, how) {
+  async take(cfg, old, how, back) {
     const was = this.cfg; cfg.take = old.sig || ''; this.cfg = cfg; this.sure.clear();
-    if (how !== 'keep') { if (!await restoreData(old, { dir: cfg.dir, mode: how })) { this.cfg = was; return; } }
-    await Store.putKey('backup', cfg); this.set('on'); await this.first();
+    if (how !== 'keep') { const late = []; if (!await restoreData(old, { dir: cfg.dir, mode: how, late })) { this.cfg = was; return; } cfg.late = late; this.pause = 0; }
+    await Store.putKey('backup', cfg); this.set('on'); await this.first(back);
   },
-  async first() {
+  async first(back) {
     this.progress = toast('Making the backup…', { kind: 'info', ms: 0, progress: true });
     try { await this.run(); } finally { this.progress.close(); this.progress = null; }
-    if (this.state === 'on') toast('The automatic backup is on.', { ms: 9000, sub: 'In the folder “' + this.cfg.name + '”: ' + this.cfg.holds + '.' });
+    const more = this.toCome(this.cfg);
+    if (this.state === 'on') toast(back ? 'Your data is back.' : 'The automatic backup is on.', { ms: more ? 15000 : 9000, sub: (back ? this.cfg.holds + '. ' + (more ? '' : 'The backup goes on from here, in the same folder.') : 'In the folder “' + this.cfg.name + '”: ' + this.cfg.holds + '. ').trim() + (more ? ' ' + more : '') });
   },
 
   /* ---------- choosing the folder ---------- */
-  /* true when a folder was chosen; the window with the steps stays open when not */
-  async choose() {
-    let top;
+  /* the backup in a picked folder or further in: OneDrive itself may be picked, with the backup in a folder of it.
+     Level by level, so the nearest one is found first; of two on one level the newer one. */
+  async find(top) {
+    let level = [{ dir: top, path: [] }], seen = 0; const end = Date.now() + 15000;
+    for (let deep = 0; deep < 5 && level.length; deep++) {
+      const next = []; let best = null;
+      for (const at of level) {
+        if (++seen > 1500 || Date.now() > end) return best;
+        const f = await fileIn(at.dir, BK.data); if (f && (!best || f.lastModified > best.file.lastModified)) best = { ...at, file: f };
+        try { for await (const [n, e] of at.dir.entries()) if (e.kind === 'directory' && n !== BK.photos && n !== BK.older && n[0] !== '.') next.push({ dir: e, path: [...at.path, at.dir.name] }); } catch (e) { /* a folder that cannot be opened */ }
+      }
+      if (best) return best;
+      level = next;
+    }
+    return null;
+  },
+  /* true when a folder was chosen; the window with the steps stays open when not.
+     bring: the person wants the backup back, so a folder without one will not do */
+  async choose({ bring = false } = {}) {
+    let top; tellHere();
     try { top = await window.showDirectoryPicker({ mode: 'readwrite', id: 'inventory-backup' }); }
-    catch (e) { if (e.name !== 'AbortError') toast('The folder could not be opened.', { kind: 'err', sub: String(e.message || e) }); return false; }
+    catch (e) { if (e.name !== 'AbortError') tellHere('The folder could not be opened.', String(e.message || e)); return false; }
+    const slow = setTimeout(() => tellHere('Looking for your backup in “' + top.name + '”…', '', 'wait'), 500);
     try {
       /* picked OneDrive itself: a folder of its own is made in it, and the page keeps the way to that one only */
-      let dir = top, within = '';
-      if (top.name.toLowerCase() !== BK.folder.toLowerCase() && !await fileIn(top, BK.data)) { dir = await top.getDirectoryHandle(BK.folder, { create: true }); within = top.name; }
-      const old = readBackupText(await fileIn(dir, BK.data).then(f => f ? f.text() : ''));
+      const got = await this.find(top), old = got && readBackupText(await got.file.text()); clearTimeout(slow); tellHere(); let dir = top, within = '';
+      if (bring && !old) {
+        tellHere(got ? 'The backup in “' + top.name + '” could not be read.' : 'No Inventory backup in “' + top.name + '”.', got ? 'OneDrive may still be bringing it to this computer. Try again in a few minutes.' : 'Choose OneDrive itself or the folder “' + BK.folder + '”. On a new computer OneDrive needs a while to show your files, and it must be signed in to the same account.');
+        return false;
+      }
+      if (got) { dir = got.dir; within = got.path.join(' › '); }
+      else if (top.name.toLowerCase() !== BK.folder.toLowerCase()) { dir = await top.getDirectoryHandle(BK.folder, { create: true }); within = top.name; }
       const device = this.cfg && this.cfg.device || uid('d');
-      const cfg = { dir, name: dir.name, within, device, at: 0, sig: '', rows: 0, wrote: null, page: '', take: '' };
-      setTimeout(() => this.begin(cfg, old), 0);
+      const cfg = { dir, name: dir.name, within, device, at: 0, sig: '', rows: 0, wrote: null, take: '' };
+      setTimeout(() => this.begin(cfg, old, bring && pageIsEmpty() ? 'replace' : ''), 0);
       return true;
-    } catch (e) { toast('The page could not write to that folder.', { kind: 'err', sub: String(e.message || e) }); return false; }
+    } catch (e) { clearTimeout(slow); tellHere('The page could not write to that folder.', String(e.message || e)); return false; }
   },
-  async begin(cfg, old) {
+  async begin(cfg, old, back) {
     await Saver.flush();
-    let how = 'keep';
-    if (old && old.device !== cfg.device && !(pageIsEmpty() && !old.sections.length)) { how = await foundDialog(old, {}); if (!how) return; }
+    let how = back || 'keep';
+    if (!back && old && old.device !== cfg.device && !(pageIsEmpty() && !old.sections.length)) { how = await foundDialog(old, {}); if (!how) return; }
     if (this.tip) { this.tip.close(); this.tip = null; }
     if (old && old.device === cfg.device) { cfg.sig = old.sig; cfg.rows = rowsOf(old.sections); } // its own, from before it was switched off
-    await this.take(cfg, old || {}, how);
+    await this.take(cfg, old || {}, how, !!back);
     if (this.state === 'on' && !/onedrive/i.test(cfg.within + cfg.name)) toast('Please check the folder once.', { kind: 'info', ms: 15000, sub: 'The page cannot see whether “' + (cfg.within || cfg.name) + '” is inside your OneDrive. If it is not, choose OneDrive itself: ⋮ menu, Automatic backup.' });
   },
   async off() {
@@ -4235,6 +4304,35 @@ const Backup = {
 function fileClock(t) { const d = new Date(t), hr = d.getHours(); return ' at ' + (hr % 12 || 12) + '.' + String(d.getMinutes()).padStart(2, '0') + (hr < 12 ? ' AM' : ' PM'); }
 
 /* ---------- its windows ---------- */
+/* The pop-up on a device that has nothing yet. What is chosen in it closes it; until then it stays open. */
+let HELLO = null;
+/* A message in the window that is open, where a pop-up message would lie dimmed behind it; without one, a pop-up message.
+   Without words it takes the last one away. */
+function tellHere(say, more = '', kind = 'bad') {
+  const d = $$('dialog[open]').pop(), old = d && d.querySelector('.dlg-tell'); if (old) old.remove();
+  if (!say) return;
+  if (!d) { toast(say, { kind: kind === 'bad' ? 'err' : 'info', ms: 15000, sub: more }); return; }
+  const b = d.querySelector('.dlg-body'); b.prepend(h('div', { class: 'dlg-tell ' + kind, role: kind === 'bad' ? 'alert' : 'status' }, ico(kind === 'bad' ? 'i-alert' : 'i-info'), h('div', {}, h('b', { text: say }), more ? ' ' + more : ''))); b.scrollTop = 0;
+}
+function closeHello() { const f = HELLO; if (f) f(null); return !!f; }
+function helloDialog() {
+  if (HELLO) return;
+  const can = Backup.can(), here = onPhone() ? 'phone' : 'browser', B = (t) => h('b', { text: t });
+  const go = (icon, name, about, run) => h('button', { class: 'bk-copy hello-go', type: 'button', onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { if (await run()) closeHello(); } finally { b.disabled = false; } } }, ico(icon), h('span', {}, B(name), h('small', { text: about })), ico('i-chevron-right'));
+  const body = can ? [
+    h('div', { class: 'bk-list' },
+      go('i-restore', 'Restore my backup', 'Bring back every heading, entry and photo from your OneDrive.', () => Backup.choose({ bring: true })),
+      go('i-shield', 'Start new with a backup', 'Begin with an empty page and keep a copy in your OneDrive from the first entry.', () => Backup.choose())),
+    h('p', { class: 'msg' }, 'A window with your folders opens. On its left side click ', B('OneDrive'), ', then ', B('Select Folder'), ', and then ', B('Allow'), '.'),
+    h('p', { class: 'msg' }, 'OneDrive on this computer must be ', B('signed in to the account that has your backup'), '. This page cannot see which account that is, and it sends nothing.'),
+  ] : [
+    h('div', { class: 'bk-list' }, go('i-restore', 'Restore my backup', 'Choose the file “' + BK.data + '” from your OneDrive, then its photos.', async () => { $('#restore-input').click(); return false; })),
+    h('p', { class: 'msg' }, 'OneDrive must be ', B('signed in to the account that has your backup'), '. The file is in the folder “' + BK.folder + '”. This page cannot see the account, and it sends nothing.'),
+    h('p', { class: 'msg' }, 'What you change here will ', B('stay ' + (here === 'phone' ? 'on this phone' : 'in this browser')), '. The automatic backup works in Chrome or Edge on a computer.'),
+  ];
+  openDialog({ title: 'Welcome to Inventory', sub: 'Nothing is saved on this device yet.', icon: 'i-package', size: 'narrow hello', body, actions: [{ label: 'Not now', value: null }], onOpen: ({ dlg, finish }) => { HELLO = finish; dlg.querySelector('.hello-go').focus(); } })
+    .then(() => { HELLO = null; try { sessionStorage.setItem(LS.hello, '1'); } catch (e) {} });
+}
 const BK_STEPS = () => h('ol', { class: 'bk-steps' },
   h('li', {}, h('span', {}, 'Click ', h('b', { text: 'Choose the OneDrive folder' }), '. A window with your folders opens.')),
   h('li', {}, h('span', {}, 'On its left side click ', h('b', { text: 'OneDrive' }), ', then ', h('b', { text: 'Select Folder' }), '. The page makes a folder “' + BK.folder + '” in it.')),
@@ -4271,7 +4369,7 @@ function backupDialog() {
       h('div', { class: 'bk-more' },
         bad ? null : h('button', { class: 'btn btn-sm', type: 'button', 'data-bk': 'choose' }, ico('i-drive'), h('span', { text: 'Choose another folder' })),
         h('button', { class: 'btn btn-sm', type: 'button', 'data-bk': 'off' }, ico('i-x'), h('span', { text: 'Turn it off' })))],
-    actions: bad ? [{ label: 'Try again', run: async () => { await Backup.run(); if (Backup.state === 'on') return true; toast('It still does not work.', { kind: 'err', sub: Backup.why }); return false; } }, chooseAction('Choose the folder')]
+    actions: bad ? [{ label: 'Try again', run: async () => { await Backup.run(); if (Backup.state === 'on') return true; tellHere('It still does not work.', Backup.why); return false; } }, chooseAction('Choose the folder')]
       : [{ label: 'Bring back a copy…', icon: 'i-restore', run: async () => { if (Backup.state === 'ask' && !await Backup.allow()) return false; copiesDialog(); return false; } },
         { label: 'Back up now', kind: 'primary', icon: 'i-shield', run: async () => { if (Backup.state === 'ask' && !await Backup.allow()) return false; await Saver.flush(); await Backup.run(); if (Backup.state === 'on') toast('Backed up.', { sub: Backup.cfg.holds + '.' }); return true; } }],
     onOpen: ({ dlg, finish }) => dlg.addEventListener('click', async (e) => {
@@ -4283,11 +4381,11 @@ function backupDialog() {
 /* the copies in the folder, to bring one back */
 async function copiesDialog() {
   const { dir } = Backup.cfg; let list = [], now = null;
-  try { now = await fileIn(dir, BK.data); list = await Backup.copies(dir); } catch (e) { toast('The folder could not be read.', { kind: 'err', sub: String(e.message || e) }); return; }
+  try { now = await fileIn(dir, BK.data); list = await Backup.copies(dir); } catch (e) { tellHere('The folder could not be read.', String(e.message || e)); return; }
   const row = (file, name, about) => h('button', { class: 'bk-copy', type: 'button', onclick: async (e) => {
     const b = e.currentTarget; b.disabled = true; let d = null; try { d = readBackupText(await (await file()).text()); } catch (x) {} b.disabled = false;
-    if (!d) { toast('That copy could not be read.', { kind: 'err', sub: 'If OneDrive keeps it only online, check the internet connection and try again.' }); return; }
-    if (await restoreData(d, { dir })) for (const x of $$('dialog[open]')) x.querySelector('.dlg-x').click();
+    if (!d) { tellHere('That copy could not be read.', 'If OneDrive keeps it only online, check the internet connection and try again.'); return; }
+    const late = []; if (await restoreData(d, { dir, late })) { for (const x of $$('dialog[open]')) x.querySelector('.dlg-x').click(); await Backup.wait(late); }
   } }, ico('i-restore'), h('span', {}, h('b', { text: name }), h('small', { text: about })), ico('i-chevron-right'));
   return openDialog({
     title: 'Bring back a copy', icon: 'i-restore', size: 'narrow', sub: 'Choose one to see what it holds. Nothing changes before you confirm.',
@@ -4472,23 +4570,42 @@ async function downloadBackup() {
 }
 function b64Blob(b64, type) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: type || 'application/octet-stream' }); }
 async function restoreBackup(file) {
-  let data = null, dir = null;
+  let data = null, dir = null, files = null;
   try { data = readBackupText(await file.text()); } catch (e) {}
   if (!data) { toast('That file is not a backup from this page.', { kind: 'err', sub: 'Pick a .json file made with “Download a backup file”.' }); return; }
+  const quick = !!HELLO && pageIsEmpty(); // chosen in the pop-up of a new device: nothing here that could be replaced
   const apart = (data.photos || []).filter(p => p && !p.data && p.file).length;
   if (apart) { // the data file of the automatic backup: its photos are files of their own
     const can = Backup.can(), how = await openDialog({
       title: 'Where are its photos?', icon: 'i-image', size: 'narrow',
-      body: h('p', { class: 'msg' }, 'This file comes from the automatic backup. Its ', h('b', { text: plural(apart, 'photo', 'photos') }), can ? ' are in the same folder, in “Photos”. Choose the folder “' + BK.folder + '” to bring them in too.' : ' are in the folder beside it, which this browser cannot open. Chrome or Edge on a computer can.'),
-      actions: [{ label: 'Go on without photos', value: 'without' }, can ? { label: 'Choose the folder', kind: 'primary', icon: 'i-drive', run: async () => { try { dir = await window.showDirectoryPicker({ id: 'inventory-backup' }); return 'with'; } catch (e) { return false; } } } : { label: 'Cancel', value: null }],
+      body: h('p', { class: 'msg' }, 'This file comes from the automatic backup. Its ', h('b', { text: plural(apart, 'photo', 'photos') }), can ? ' are in the same folder, in “Photos”. Choose the folder “' + BK.folder + '” to bring them in too.' : ' are in the folder “Photos” beside it. Open that folder and select all of them.'),
+      actions: [{ label: 'Go on without photos', value: 'without' }, can ? { label: 'Choose the folder', kind: 'primary', icon: 'i-drive', run: async () => { try { dir = await window.showDirectoryPicker({ id: 'inventory-backup' }); return 'with'; } catch (e) { return false; } } } : { label: 'Choose the photos', kind: 'primary', icon: 'i-image', run: async () => { files = await pickPhotos(); return files ? 'with' : false; } }],
+      onOpen: ({ dlg }) => dlg.querySelector('.btn-primary').focus(),
     });
     if (!how) return;
     if (dir) dir = await folderIn(dir, BK.folder) || dir;
   }
-  return restoreData(data, { dir });
+  if (!quick) return restoreData(data, { dir, files });
+  closeHello();
+  if (await restoreData(data, { dir, files, mode: 'add' })) toast('Your data is back.', { sub: hereText() + '.' });
 }
-/* mode: replace or add, asked when it is not given; dir: the backup folder with its photos. Tells whether it was done. */
-async function restoreData(data, { dir = null, mode = '' } = {}) {
+/* several photos from the device, or null when none were chosen */
+function pickPhotos() {
+  return new Promise((resolve) => {
+    const i = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true }), end = (v) => { i.remove(); resolve(v); };
+    i.addEventListener('change', () => end(i.files.length ? [...i.files] : null)); i.addEventListener('cancel', () => end(null));
+    ($$('dialog[open]').pop() || document.body).append(i); i.click();
+  });
+}
+/* a photo out of a file of its own, kept as if it had been added here */
+async function photoFromFile(p, f) {
+  const blob = new File([await f.arrayBuffer()], p.name || 'photo', { type: p.type || 'image/jpeg' });
+  const made = await makePhotoRecord(blob).catch(() => ({ blob, thumb: null, size: blob.size, w: p.w || 0, h: p.h || 0 }));
+  await Store.putPhoto({ ...made, id: p.id, name: p.name || 'photo', type: p.type || 'image/jpeg', added: p.added || Date.now() });
+}
+/* mode: replace or add, asked when it is not given; dir: the backup folder with its photos, or files: the photos themselves;
+   late: a list that gets the photos that are not there yet, for the backup to bring in later. Tells whether it was done. */
+async function restoreData(data, { dir = null, files = null, mode = '', late = null } = {}) {
   const secs = data.sections.filter(s => s && s.id).map(s => normalizeSection(clone(s))); // one from before 2.0.0 gets its subheading here
   const blocks = blocksFor(data.meta && data.meta.blocks, secs); // before 3.0.0 there were two lists: each that holds something becomes a main block
   const nSubs = secs.reduce((n, s) => n + s.subs.length, 0), nRows = secs.reduce((n, s) => n + headStats(s).rows, 0);
@@ -4506,17 +4623,16 @@ async function restoreData(data, { dir = null, mode = '' } = {}) {
   if (!mode) return false;
   const prog = toast('Restoring…', { kind: 'info', ms: 0, progress: true });
   try {
-    let k = 0, lost = 0; const from = dir && (await folderIn(dir, BK.photos) || dir);
+    let k = 0, lost = 0, shut = 0; const from = dir && (await folderIn(dir, BK.photos) || dir);
     if (mode === 'replace') { try { await Backup.aside(); } catch (e) { if (told) throw e; } } // its own window promised the copy
     for (const p of data.photos || []) {
       k++; prog.set('Restoring photos… ' + k + ' of ' + nP, k / Math.max(1, nP));
       if (!p || !p.id) continue;
       const exists = await Store.getPhoto(p.id); if (exists) continue;
       if (!p.data) { // a file in the backup folder
-        const f = p.file && from && await fileIn(from, p.file); if (!f) { lost++; continue; }
-        const blob = new File([await f.arrayBuffer()], p.name || 'photo', { type: p.type || 'image/jpeg' });
-        const made = await makePhotoRecord(blob).catch(() => ({ blob, thumb: null, size: blob.size, w: p.w || 0, h: p.h || 0 }));
-        await Store.putPhoto({ ...made, id: p.id, name: p.name || 'photo', type: p.type || 'image/jpeg', added: p.added || Date.now() });
+        const f = p.file && (files ? files.find(x => x.name === p.file) || files.find(x => x.size === p.size) : from && await fileIn(from, p.file)); let is = false;
+        if (f && shut < 2) try { await photoFromFile(p, f); is = true; } catch (e) { if (e.name === 'QuotaExceededError') throw e; shut++; } // kept online only and no way to it now: after two the others are not waited for
+        if (!is) { if (late && p.file) late.push(p); else lost++; }
         continue;
       }
       await Store.putPhoto({ id: p.id, blob: b64Blob(p.data, p.type), thumb: p.thumb ? b64Blob(p.thumb, 'image/jpeg') : null, name: p.name || 'photo', type: p.type || 'image/jpeg', size: p.size || 0, w: p.w || 0, h: p.h || 0, added: p.added || Date.now() });
@@ -4542,7 +4658,7 @@ async function restoreData(data, { dir = null, mode = '' } = {}) {
     await Saver.flush();
     prog.close();
     dropSearch(); renderAll(); syncHash(); scanDups();
-    if (lost) toast(plural(lost, 'photo', 'photos') + ' could not be brought in.', { kind: 'err', ms: 12000, sub: dir ? 'They are not in the folder “Photos” of the backup.' : 'They are in the folder “Photos” of the automatic backup.' });
+    if (lost) toast(plural(lost, 'photo', 'photos') + ' could not be brought in.', { kind: 'err', ms: 12000, sub: files ? 'They are not among the photos you chose. Restore the backup again to add them.' : dir ? 'They are not in the folder “Photos” of the backup, or cannot be read now.' : 'They are in the folder “Photos” of the automatic backup.' });
     if (!told) toast(mode === 'replace' ? 'Replaced everything with the backup.' : 'Added the backup alongside what was here.', { sub: plural(blocks.length, 'main block', 'main blocks') + ', ' + plural(secs.length, 'heading', 'headings') + ' and ' + plural(nSubs, 'subheading', 'subheadings') + ' restored.' });
     return true;
   } catch (err) { prog.close(); toast('The backup could not be restored.', { kind: 'err', sub: String(err && err.message || err) }); return false; }
@@ -7712,7 +7828,6 @@ async function exportPdf(opts, progress) {
    09 · start: load what this computer has saved, then draw the page
    =================================================================== */
 async function boot() {
-  Backup.page = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; // before anything is drawn: the backup folder keeps the page too
   loadUi();
   for (const el of $$('.yr')) el.textContent = String(new Date().getFullYear());
   const ok = await Store.open();
