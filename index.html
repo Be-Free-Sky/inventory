@@ -1162,7 +1162,7 @@ dialog::backdrop{background:rgba(1,44,80,.4)}
     <span>Copyright &copy; <span class="yr">2026</span> <b>Rahul Kumbhar</b>. All rights reserved.</span>
     <span class="sf-tm">Inventory&trade; by Rahul Kumbhar. SKYWORTH, <span class="keep">创维</span> and the SKYWORTH logo are trademarks of Skyworth Group.</span>
   </div>
-  <div class="sf-ver">Version <b>4.0.0</b></div>
+  <div class="sf-ver">Version <b>4.1.0</b></div>
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -1178,7 +1178,7 @@ dialog::backdrop{background:rgba(1,44,80,.4)}
    =================================================================== */
 const APP = {
   name: 'Inventory', // before 2.2.0: Material & RSN Register. db and the backup's format keep that name, so nothing saved is lost
-  version: '4.0.0',
+  version: '4.1.0',
   owner: 'Rahul Kumbhar',
   db: 'skyworth-material-rsn-register',
 };
@@ -5108,6 +5108,13 @@ function hasOwnTotal(it) {
   return own.length > 0 && own.every(([n, s]) => s != null && Math.abs(n - s) < 1e-6);
 }
 
+/* ---------- the look of a heading, in both downloads ---------- */
+/* The page's own fade, from its second blue to its third (--flow in the styles), under white words. A heading that was given a colour has that instead. */
+const FLOW = [[0, '#02457a'], [0.36, '#02568d'], [0.7, '#0172a6'], [1, '#018abe']], LOGO_BLUE = '#0069C8';
+const headInk = (fill) => fill ? inkOn(fill) : '#ffffff';
+/* the logo on it: white on the fade; on a colour its own blue where that reads well, else as the name is */
+const logoInk = (fill) => fill && contrast(LOGO_BLUE, fill) >= 4.5 ? LOGO_BLUE : headInk(fill);
+
 /* ---------- images used by both downloads ---------- */
 async function logoPng(color, widthPx) {
   const sym = document.getElementById('i-skyworth');
@@ -5270,13 +5277,14 @@ const XL = {
   font: 'Segoe UI', oldCode: 'Consolas', // up to 3.3.0 codes were written in Consolas, which told them apart in an upload
   text: '@', // now it is their number format: Text, which also keeps a long RSN whole when somebody types one in Excel
   dateFmt: '[$-409]dddd, mmmm d, yyyy',
-  /* dark words on white paper, a thin black line round every cell; blue is for links */
-  ink: 'FF1B1F24', logo: '#0069C8', ink2: 'FF454D57', link: 'FF02457A', grid: 'FF000000', head: '#F2F4F6',
+  /* dark words on white paper, a thin black line round every cell; the blues are for the names of headings and for links */
+  ink: 'FF1B1F24', ink2: 'FF454D57', link: 'FF02457A', grid: 'FF000000', head: '#F2F4F6',
   /* a photo in a cell fills this box; Excel hands other programs a copied
      picture at the size it is shown, so the box is also the quality of a copy */
   photo: [320, 240], gap: 8, across: 2, maxInCell: 4,
-  /* on the Photos sheet */
-  large: [1120, 840],
+  /* on the Photos sheet, which opens at this size */
+  large: [1120, 840], zoom: 55,
+  sight: 1160, // as much of a sheet, in pixels, is in sight at once on a laptop
 };
 const photoSlots = (n) => Math.min(n, XL.maxInCell);
 const fitBox = (j, [bw, bh]) => { const s = Math.min(bw / j.w, bh / j.h); return { width: Math.round(j.w * s * 10) / 10, height: Math.round(j.h * s * 10) / 10 }; };
@@ -5309,10 +5317,9 @@ async function exportXlsx(opts, progress) {
   wb.title = APP.name; wb.subject = scopeText(opts.scope);
 
   progress('Making the Excel file… drawing the logo', 0.02);
-  const logoB = wb.addImage({ base64: (await logoPng(XL.logo, 640)).dataUrl, extension: 'png' });
-  /* on a heading's own colour the logo stays blue where that reads well, else it is drawn as the name is */
-  const logos = new Map([[XL.logo, logoB]]), logoInk = (fill) => !fill || contrast(XL.logo, fill) >= 4.5 ? XL.logo : inkOn(fill);
-  for (const H of heads) { const ink = logoInk(H.fill); if (!logos.has(ink)) logos.set(ink, wb.addImage({ base64: (await logoPng(ink, 640)).dataUrl, extension: 'png' })); }
+  const logos = new Map(), logo = (fill) => logos.get(logoInk(fill)); // one picture for each colour it is drawn in
+  for (const ink of new Set([LOGO_BLUE, logoInk(''), ...heads.map(H => logoInk(H.fill))])) logos.set(ink, wb.addImage({ base64: (await logoPng(ink, 640)).dataUrl, extension: 'png' }));
+  const logoB = logos.get(LOGO_BLUE);
 
   /* photos: each file goes in once, however many places show it */
   const all = photosOf(items), pics = new Map(); // photo id -> { img, w, h }
@@ -5371,9 +5378,9 @@ async function exportXlsx(opts, progress) {
     const widths = tables.length ? [] : [40];
     for (const it of tables) it.cols.forEach((c, i) => { widths[i] = Math.max(widths[i] || 0, xlWidth(it, c, opts)); });
     /* a sheet narrower than its titles (an RSN sheet has three narrow
-       columns) gets its text columns widened, so a full name shows; past
-       1100 px the title wraps instead */
-    const need = Math.min(1100, Math.max(...p.heads.map(bannerPx), ...tables.map(subPx)) + 30);
+       columns) gets its text columns widened, so a full name shows, with
+       the logo beside it; past 1100 px the title wraps instead */
+    const need = Math.min(1100, Math.max(...p.heads.map(H => namePx(headBanner(H), 15) + LOGO.w + 2 * LOGO.gap), ...tables.map(it => it.name ? namePx(subBanner(it), 12) + 30 : 0)));
     const have = widths.reduce((a, w) => a + colPx(w), 0);
     if (have < need) {
       let grow = widths.map((_, i) => i).filter(i => tables.some(it => it.cols[i] && ['text', 'longtext', 'code', 'date'].includes(it.cols[i].type)));
@@ -5385,7 +5392,7 @@ async function exportXlsx(opts, progress) {
     let r = 1;
     for (const H of p.heads) {
       where.set(H.head.id, { sheet: p.name, row: r });
-      r = writeHead(ws, H, r, widths, logos.get(logoInk(H.fill)));
+      r = writeHead(ws, H, r, widths, logo(H.fill));
       for (const it of H.items) {
         where.set(it.sec.id, { sheet: p.name, row: r });
         r = writeTable(ws, it, r, widths, { pics, opts, large, where, sheet: p.name, alone: !!lone }) + 1;
@@ -5403,8 +5410,8 @@ async function exportXlsx(opts, progress) {
       foot.font = { name: XL.font, size: 8.5, italic: true, color: { argb: XL.ink2 } };
     }
   }
-  if (large) writeLarge(wb.addWorksheet(large.name, { views: [{ state: 'frozen', ySplit: 1, topLeftCell: 'A2', activeCell: 'A2', showGridLines: false, zoomScale: 55 }], ...page('') }), large, pics, where, logoB);
-  if (ov) writeOverview(ov, groups, where, { logoB, now, large, photos: all.length });
+  if (large) writeLarge(wb.addWorksheet(large.name, { views: [{ state: 'frozen', ySplit: 1, topLeftCell: 'A2', activeCell: 'A2', showGridLines: false, zoomScale: XL.zoom }], ...page('') }), large, pics, where, logo);
+  if (ov) writeOverview(ov, groups, where, { logo: logo(''), logoB, now, large, photos: all.length });
 
   progress('Making the Excel file… packing it', 0.94);
   await yieldNow();
@@ -5462,12 +5469,13 @@ function estLines(text, w, o = {}) {
   return n;
 }
 function textPx(s, o = {}) { let w = 0; for (const ch of String(s)) w += chPx(ch.codePointAt(0), o.bold); return w * (o.size || 10) / 10; }
-const bannerPx = (H) => textPx(headBanner(H), { bold: true, size: 15 }) + 26; // 15 pt bold, with its indent
-const subPx = (it) => it.name ? textPx(subBanner(it), { bold: true, size: 12 }) + 26 : 0;
+const namePx = (text, size) => textPx(text, { bold: true, size }) + 26; // bold, with its indent
 const XL_MAX_ROW = 409; // Excel's tallest row, in points
-/* plain white, but stored as a shading from white to white: nothing to see, and an upload knows a heading's name by it */
-const paper = { type: 'gradient', gradient: 'angle', degree: 0, stops: [{ position: 0, color: { argb: 'FFFFFFFF' } }, { position: 1, color: { argb: 'FFFFFFFF' } }] };
+const LOGO = { w: 150, h: 13.5, gap: 14 }; // on a name of 15 pt, in pixels; the gap is at both its ends
 const solid = (hex) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: argb(hex) } });
+/* A heading's cell: the page's fade, by which an upload also knows that nobody chose a colour, or the colour it was given; and the words on it. */
+const headFill = (fill) => fill ? solid(fill) : { type: 'gradient', gradient: 'angle', degree: 0, stops: FLOW.map(([position, c]) => ({ position, color: { argb: argb(c) } })) };
+const onHead = (fill) => ({ argb: argb(headInk(fill)) });
 /* the words on a colour somebody chose, or on none */
 const onFill = (fill, usual = XL.ink) => ({ argb: fill ? argb(inkOn(fill)) : usual });
 /* the line round a cell; a total has a thicker one on top, by which an upload tells it from an entry called Total */
@@ -5479,27 +5487,13 @@ const boxRow = (ws, r, c0, c1) => { for (let i = c0; i <= c1; i++) ws.getCell(r,
    eMMC when it has a name besides them, and its note. */
 const headRowsOf = (H) => 1 + (H.combo ? 1 : 0) + (H.note ? 1 : 0);
 function writeHead(ws, H, r0, widths, logo) {
-  const n = widths.length;
-  // the name, on the colour the heading was given if it has one, with the SKYWORTH logo at its right end when there is room
-  ws.mergeCells(r0, 1, r0, n);
-  const b = ws.getCell(r0, 1);
-  b.value = headBanner(H);
-  b.font = { name: XL.font, size: 15, bold: true, color: onFill(H.fill) };
-  b.fill = H.fill ? solid(H.fill) : paper;
-  boxRow(ws, r0, 1, n);
-  b.alignment = { vertical: 'middle', horizontal: 'left', indent: 1, wrapText: true };
-  const pxs = widths.map(colPx), total = pxs.reduce((a, x) => a + x, 0), tpx = bannerPx(H);
-  // a name longer than the sheet is wide wraps rather than being cut off
-  ws.getRow(r0).height = tpx <= total ? 34 : Math.min(XL_MAX_ROW, estLines(b.value, 0, { px: total, bold: true, size: 15 }) * 20.5 + 13);
-  if (logo != null && total - 190 > tpx) {
-    const a = pxAnchor(pxs, total - 150 - 14);
-    ws.addImage(logo, { tl: { nativeCol: a.col, nativeColOff: px2emu(a.off), nativeRow: r0 - 1, nativeRowOff: px2emu(16) }, ext: { width: 150, height: 13.5 }, editAs: 'oneCell' });
-  }
+  const n = widths.length, total = widths.reduce((a, w) => a + colPx(w), 0);
+  boxRow(ws, r0, 1, n); writeName(ws, r0, 1, widths, headBanner(H), 15, H.fill, logo, 34);
   let r = r0 + 1;
   const line = (text, font, size) => {
     ws.mergeCells(r, 1, r, n);
     const c = ws.getCell(r, 1);
-    c.value = text; c.font = { name: XL.font, size, color: onFill(H.fill, XL.ink2), ...font }; if (H.fill) c.fill = solid(H.fill);
+    c.value = text; c.font = { name: XL.font, size, color: onHead(H.fill), ...font }; c.fill = headFill(H.fill);
     boxRow(ws, r, 1, n);
     c.alignment = { vertical: 'middle', horizontal: 'left', indent: 1, wrapText: true };
     ws.getRow(r).height = Math.min(XL_MAX_ROW, Math.max(20, estLines(text, 0, { px: total, bold: font.bold, size }) * 13.5 + 8));
@@ -5508,6 +5502,22 @@ function writeHead(ws, H, r0, widths, logo) {
   if (H.combo) line(H.combo, { bold: true }, 10.5);
   if (H.note) line('Note: ' + H.note, { italic: true }, 9.5);
   return r;
+}
+
+/* The name of a heading or a sheet, in one merged cell from column c0 to the end, with the SKYWORTH logo at its right end: the sheet's, or that of what
+   is in sight without scrolling. The logo never stands on the name: where no room is left beside it, it gets a line of its own under it. */
+function writeName(ws, r, c0, widths, text, size, fill, logo, high, sight = XL.sight) {
+  const pxs = widths.map(colPx), sum = (l) => l.reduce((a, x) => a + x, 0), total = sum(pxs), from = sum(pxs.slice(0, c0 - 1)), k = size / 15, w = Math.round(LOGO.w * k), hgt = w * LOGO.h / LOGO.w, need = namePx(text, size);
+  ws.mergeCells(r, c0, r, widths.length);
+  const c = ws.getCell(r, c0); c.value = text;
+  c.font = { name: XL.font, size, bold: true, color: onHead(fill) }; c.fill = headFill(fill);
+  c.alignment = { vertical: 'middle', horizontal: 'left', indent: 1, wrapText: true };
+  const end = Math.min(total, sight) - w - LOGO.gap, x = Math.max(end, from + need + LOGO.gap), beside = x + w + LOGO.gap / 2 <= total;
+  // a name longer than the sheet is wide wraps rather than being cut off
+  if (!beside) high = Math.min(XL_MAX_ROW, estLines(text, 0, { px: total - from, bold: true, size }) * 20.5 * k + 13 + 34 * k);
+  ws.getRow(r).height = high;
+  const a = pxAnchor(pxs, beside ? x : end), y = beside ? (high / 0.75 - hgt) / 2 : high / 0.75 - hgt - 9 * k;
+  ws.addImage(logo, { tl: { nativeCol: a.col, nativeColOff: px2emu(a.off), nativeRow: r - 1, nativeRowOff: px2emu(y) }, ext: { width: w, height: hgt }, editAs: 'oneCell' });
 }
 
 /* One table: its subheading's name in one merged cell across its columns,
@@ -5646,26 +5656,17 @@ function planLarge(all, heads) {
   return { list, at, end: r };
 }
 function writeLarge(ws, large, pics, where, logo) {
-  const [bw] = XL.large, edge = 8, wide = (bw + 2 * edge - 5) / 7; // the photo stands clear of the line round it
-  [2, wide, 3, wide].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
-  ws.mergeCells(1, 1, 1, 4);
-  const b = ws.getCell(1, 1);
-  b.value = '📷  Photos'; b.font = { name: XL.font, size: 26, bold: true, color: { argb: XL.ink } };
-  b.fill = paper;
-  b.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
-  ws.getRow(1).height = 56;
-  { const a = pxAnchor([2, wide, 3, wide].map(colPx), 2 * (bw + 2 * edge) - 280); ws.addImage(logo, { tl: { nativeCol: a.col, nativeColOff: px2emu(a.off), nativeRow: 0, nativeRowOff: px2emu(26) }, ext: { width: 260, height: 23.4 }, editAs: 'oneCell' }); }
+  const [bw] = XL.large, edge = 8, wide = (bw + 2 * edge - 5) / 7, widths = [2, wide, 3, wide], sight = XL.sight / XL.zoom * 100; // the photo stands clear of the line round it
+  widths.forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+  writeName(ws, 1, 1, widths, '📷  Photos', 26, '', logo(''), 56, sight);
   const tip = ws.getCell(2, 2);
   tip.value = 'Right-click a photo and choose Copy to use it somewhere else, or Save as Picture to keep it as a file. A caption leads back to its entry.';
   tip.font = { name: XL.font, size: 15, color: { argb: XL.ink2 } }; tip.alignment = { vertical: 'middle' };
   ws.getRow(2).height = 34;
   for (const x of large.blocks.list) {
     if (x.kind === 'head') {
-      ws.mergeCells(x.r, 2, x.r, 4); boxRow(ws, x.r, 2, 4);
-      const c = ws.getCell(x.r, 2);
-      c.value = headBanner(x.H) + '   ·   ' + plural(x.n, 'photo', 'photos');
-      c.font = { name: XL.font, size: 20, bold: true, color: onFill(x.H.fill) }; c.fill = solid(x.H.fill || XL.head); c.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
-      ws.getRow(x.r).height = 40; ws.getRow(x.r + 1).height = 14;
+      boxRow(ws, x.r, 2, 4); writeName(ws, x.r, 2, widths, headBanner(x.H) + '   ·   ' + plural(x.n, 'photo', 'photos'), 20, x.H.fill, logo(x.H.fill), 40, sight);
+      ws.getRow(x.r + 1).height = 14;
       continue;
     }
     let tallest = 0;
@@ -5693,7 +5694,7 @@ function writeLarge(ws, large, pics, where, logo) {
    its sheet, when it last changed and how much it holds. The name of a main
    block stands in column B with two spaces after its emoji: that is where an
    upload finds the emoji again. */
-function writeOverview(ws, groups, where, { logoB, now, large, photos }) {
+function writeOverview(ws, groups, where, { logo, logoB, now, large, photos }) {
   const lists = groups.filter(g => g.heads.length), hasQty = (g) => g.heads.some(H => H.st.qtyCols), qty = lists.some(hasQty);
   const nameOf = (H) => withEmoji(H.head, H.title + (H.combo ? ' · ' + H.combo : ''), ' ');
   const longest = Math.max(0, ...lists.flatMap(g => [g.M.label.length * 1.15 + 4, ...g.heads.map(H => nameOf(H).length)]));
@@ -5705,12 +5706,12 @@ function writeOverview(ws, groups, where, { logoB, now, large, photos }) {
   ws.mergeCells(1, L, 1, last);
   const b = ws.getCell(1, L);
   b.value = APP.name + '   ';
-  b.font = { name: XL.font, size: 18, bold: true, color: { argb: XL.ink } };
-  b.fill = paper;
+  b.font = { name: XL.font, size: 18, bold: true, color: onHead('') };
+  b.fill = headFill('');
   boxRow(ws, 1, L, last);
   b.alignment = { horizontal: 'right', vertical: 'middle' };
   ws.getRow(1).height = 50;
-  ws.addImage(logoB, { tl: { nativeCol: L - 1, nativeColOff: px2emu(14), nativeRow: 0, nativeRowOff: px2emu(24) }, ext: { width: 240, height: 22 }, editAs: 'oneCell' });
+  ws.addImage(logo, { tl: { nativeCol: L - 1, nativeColOff: px2emu(14), nativeRow: 0, nativeRowOff: px2emu(24) }, ext: { width: 240, height: 22 }, editAs: 'oneCell' });
   const s = ws.getCell(2, L);
   s.value = 'Downloaded ' + longDateTime(now);
   s.font = { name: XL.font, size: 10.5, color: { argb: XL.ink2 } };
@@ -7209,12 +7210,13 @@ async function readXlsx(buf, fileName = '') {
   const sheets = wb.worksheets.map(ws => ws.state && ws.state !== 'visible' ? { ws, why: 'hidden' } : { ws, sh: readSheet(wb, ws) });
   const photos = sheets.find(q => q.sh && isPhotoSheet(q.sh)), large = photos ? readLarge(photos.sh) : [];
   for (const q of sheets) if (q.sh) q.blocks = q === photos ? [] : registerBlocks(q.sh, large);
-  const register = IMP.creator.test(String(wb.creator || '')) || sheets.some(q => q.blocks && q.blocks.length);
+  const register = IMP.creator.test(String(wb.creator || '')) || sheets.some(q => q.blocks && (q.blocks.length || q.blocks.bare));
   const tables = [], skipped = [];
   for (const q of sheets) {
     if (q.why) { skipped.push({ sheet: q.ws.name, why: q.why }); continue; }
     if (q === photos) { skipped.push({ sheet: q.ws.name, why: 'its photos come with their entries' }); continue; }
     if (register && q.ws.name === 'Overview') { skipped.push({ sheet: q.ws.name, why: 'the summary sheet' }); continue; }
+    if (!q.blocks.length && q.blocks.bare) { skipped.push({ sheet: q.ws.name, why: 'a heading with no subheadings yet' }); continue; }
     const found = q.blocks.length ? q.blocks : genericTables(q.sh, { file: fileName });
     if (!found.length) { skipped.push({ sheet: q.ws.name, why: 'no table' }); continue; }
     tables.push(...found);
@@ -7444,11 +7446,11 @@ function photosOfCell(sh, r, c, large) {
   return { pics: small, n: Math.max(n, small.length) };
 }
 function registerBlocks(sh, large = []) {
-  const out = [];
+  const out = []; out.bare = 0; // headings with nothing under them
   for (let r = 1; r <= sh.nRows; r++) {
     if (!isBanner(sh, r)) continue;
     const b = registerHead(sh, r, large);
-    out.push(...b.tables); r = b.next - 1;
+    out.push(...b.tables); if (b.bare) out.bare++; r = b.next - 1;
   }
   return out;
 }
@@ -7485,7 +7487,7 @@ function registerHead(sh, r0, large) {
   if (head.title === 'Untitled heading') head.title = '';
   const list = title ? { title } : null;
   for (const t of tables) { Object.assign(t, { module, head, list, group: sh.name + '#' + r0 }); rolesFor(t.columns, module); }
-  return { tables, next: Math.max(r, r0 + 1) };
+  return { tables, bare: !tables.length && loneText(sh, r) === 'No subheadings yet.', next: Math.max(r, r0 + 1) };
 }
 function registerTable(sh, hr, large) {
   if (!sh.named(hr, 1)) return null;
@@ -7754,7 +7756,7 @@ function genericType(name, vals, pics, order) {
    transparent picture in the same spot and at the same size.
    =================================================================== */
 const PDFC = {
-  /* dark words on white paper, a thin black line round every cell; blue only for the logo */
+  /* dark words on white paper, a thin black line round every cell; blue only for the logo and the names of headings */
   ink: '#1b1f24', ink2: '#454d57', line: '#dde1e6', grid: '#000000', head: '#f2f4f6',
   warn: '#8a5300', warnTag: '#ffe2a6',
 };
@@ -7972,7 +7974,8 @@ async function exportPdf(opts, progress) {
   const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   progress('Making the PDF… drawing the logo', 0.02);
-  const logoB = await logoPng('#0069C8', 900);
+  const logoB = await logoPng(LOGO_BLUE, 900), logos = new Map(); // and in the colours it has on the headings
+  for (const ink of new Set(heads.map(H => logoInk(H.fill)))) logos.set(ink, ink === LOGO_BLUE ? logoB : await logoPng(ink, 900));
 
   /* photos: each file goes in once, for the tables and the photo pages alike */
   const everyPhoto = opts.photos || opts.photoPages ? photosOf(items) : [];
@@ -8000,6 +8003,15 @@ async function exportPdf(opts, progress) {
   function box(top, h, xs = []) {
     doc.setDrawColor(PDFC.grid); doc.setLineWidth(0.6); doc.rect(M, top, CW, h, 'S');
     for (const x of xs) doc.line(x, top, x, top + h);
+  }
+
+  /* the page's fade over a box: one shading for the whole file, stretched to it, so it stays smooth however large it is shown */
+  let faded = false;
+  function fade(x, top, w, h) {
+    doc.advancedAPI((d) => {
+      if (!faded) { d.addShadingPattern('flow', new d.ShadingPattern('axial', [0, 0, 1, 0], FLOW.map(([offset, c]) => ({ offset, color: hexRgb(c) })))); faded = true; }
+      d.rect(x, top, w, h, null).fill({ key: 'flow', matrix: new d.Matrix(w, 0, 0, 1, x, 0) });
+    });
   }
 
   /* ---------- pages ---------- */
@@ -8247,18 +8259,21 @@ async function exportPdf(opts, progress) {
   const headPage = new Map(), secPage = new Map(), modPage = new Map();
   let photosPage = 0, done = 0;
   const HST = () => ST({ s: 'bold', z: 14.5 }), SST = ST({ s: 'bold', z: 11 }), NST = ST({ c: PDFC.ink2 });
+  const LW = 100, TILE = 22; // the logo at the end of a heading, and the square its emoji stands on, as on the page
   function planHead(H) {
-    const w = CW - 2 * BAND, ink = H.fill ? { c: inkOn(H.fill) } : {}, nst = { ...NST, ...ink };
-    const lines = pen.wrap(headBanner(H), HST(), w), labelW = pen.width('Note: ', { ...NST, s: 'bold' });
+    const w = CW - 2 * BAND, ink = { c: headInk(H.fill) }, nst = { ...NST, ...ink }, tx = H.head.emoji ? TILE + 6 : 0;
+    const lines = pen.wrap(H.title, HST(), w - tx - LW - 14), labelW = pen.width('Note: ', { ...NST, s: 'bold' });
     const note = H.note ? pen.wrap(H.note, NST, w - labelW) : [];
     const h1 = lines.length * 18 + 11, h2 = H.combo ? 21 : 0, h3 = note.length ? note.length * 13.5 + 8 : 0;
-    return { lines, note, labelW, w, ink, nst, h1, h2, h3, h: h1 + h2 + h3 };
+    return { lines, note, labelW, w, tx, ink, nst, h1, h2, h3, h: h1 + h2 + h3 };
   }
-  /* each in a box as wide as the table, white or in the colour the heading was given */
+  /* each in a box as wide as the table, on the page's fade or in the colour the heading was given */
   function drawHeadName(H, p) {
-    const x = M + BAND;
-    if (H.fill) { doc.setFillColor(H.fill); doc.rect(M, y, CW, p.h, 'F'); }
-    p.lines.forEach((t, k) => pen.draw(t, x, y + 19 + k * 18, { ...HST(), ...p.ink }));
+    const x = M + BAND, mid = y + p.h1 / 2, ink = logoInk(H.fill), e = H.head.emoji, est = ST({ z: 12.5 });
+    if (H.fill) { doc.setFillColor(H.fill); doc.rect(M, y, CW, p.h, 'F'); } else fade(M, y, CW, p.h);
+    if (e) { doc.setFillColor(H.fill ? '#d3e8ef' : mixHex(FLOW[0][1], '#ffffff', 0.2)); doc.roundedRect(x - 3, mid - TILE / 2, TILE, TILE, 6.5, 6.5, 'F'); pen.draw(e, x - 3 + (TILE - pen.width(e, est)) / 2, mid + 12.5 * 0.36, est); }
+    p.lines.forEach((t, k) => pen.draw(t, x + p.tx, y + 19 + k * 18, { ...HST(), ...p.ink }));
+    doc.addImage(logos.get(ink).dataUrl, 'PNG', M + CW - BAND - LW, mid - LW * LOGO_R / 2, LW, LW * LOGO_R, 'logo' + ink, 'FAST');
     box(y, p.h1); y += p.h1;
     if (H.combo) { pen.text(H.combo, x, y + 14, { ...p.nst, s: 'bold' }, { maxW: p.w }); box(y, p.h2); y += p.h2; }
     if (!p.h3) return;
